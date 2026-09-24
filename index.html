@@ -1,0 +1,828 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Groundwork Funnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --ground:#FAF7F2; --surface:#FFFFFF; --surface-2:#F3EEE6;
+    --ink:#1C1A17; --muted:#6E6862; --faint:#948C82;
+    --accent:#E8481B; --accent-deep:#B83A12; --accent-wash:#FDEEE8;
+    --border:#E4DED4; --border-strong:#CFC6B8;
+    --ok:#2E7D5B;
+    --r-sm:8px; --r-md:14px; --r-lg:20px;
+    --fs-xs:.75rem; --fs-sm:.875rem; --fs-base:1.0625rem; --fs-lg:1.1875rem;
+    --fs-xl:1.5rem; --fs-2xl:2rem; --fs-3xl:2.75rem;
+    --sans:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+    --shadow:0 1px 2px rgba(28,26,23,.04),0 8px 24px -12px rgba(28,26,23,.12);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#141210; --surface:#1D1A16; --surface-2:#252119;
+      --ink:#F1ECE3; --muted:#A29A8E; --faint:#7C746A;
+      --accent:#FF6A3D; --accent-deep:#FF8A63; --accent-wash:#2B1A12;
+      --border:#2E2921; --border-strong:#443D32;
+      --ok:#5FBF92;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#141210; --surface:#1D1A16; --surface-2:#252119;
+    --ink:#F1ECE3; --muted:#A29A8E; --faint:#7C746A;
+    --accent:#FF6A3D; --accent-deep:#FF8A63; --accent-wash:#2B1A12;
+    --border:#2E2921; --border-strong:#443D32;
+    --ok:#5FBF92;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box}
+  body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:var(--fs-base);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{margin:0;text-wrap:balance;line-height:1.12;letter-spacing:-.02em;font-weight:600}
+  p{margin:0}
+  button{font:inherit;color:inherit}
+
+  .shell{min-height:100vh;display:flex;flex-direction:column}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:18px 24px;border-bottom:1px solid var(--border);background:var(--ground)}
+  .brand{display:flex;align-items:baseline;gap:10px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;font-size:var(--fs-xs)}
+  .brand .mark{font-family:var(--serif);font-size:1.55rem;letter-spacing:0;text-transform:none;color:var(--accent)}
+  .refbadge{font-size:var(--fs-xs);color:var(--faint);border:1px solid var(--border);
+    padding:4px 10px;border-radius:99px;white-space:nowrap}
+
+  .stage{flex:1;display:flex;justify-content:center;padding:40px 24px 72px}
+  .col{width:100%;max-width:640px}
+  .col.wide{max-width:1000px}
+
+  .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:var(--fs-xs);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .track{height:3px;background:var(--border);border-radius:99px;margin:10px 0 36px;overflow:hidden}
+  .fill{height:100%;background:var(--accent);border-radius:99px;transition:width .45s cubic-bezier(.4,0,.2,1)}
+
+  .qtitle{font-size:var(--fs-2xl);margin-bottom:8px}
+  .qhelp{color:var(--muted);font-size:var(--fs-sm);margin-bottom:28px}
+
+  .opts{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);
+    padding:16px 18px;cursor:pointer;transition:border-color .15s,background .15s;color:var(--ink)}
+  .opt:hover{border-color:var(--border-strong)}
+  .opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .dot{width:19px;height:19px;border-radius:50%;border:1.5px solid var(--border-strong);
+    flex:0 0 auto;display:grid;place-items:center;transition:border-color .15s}
+  .opt[aria-checked="true"]{background:var(--accent-wash);border-color:var(--accent)}
+  .opt[aria-checked="true"] .dot{border-color:var(--accent)}
+  .opt[aria-checked="true"] .dot::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .opt.sq .dot{border-radius:5px}
+  .opt.sq[aria-checked="true"] .dot::after{border-radius:2px}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .back{background:none;border:0;color:var(--muted);cursor:pointer;padding:8px 0;font-size:var(--fs-sm)}
+  .back:hover{color:var(--ink)}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;
+    border:0;border-radius:var(--r-sm);padding:14px 24px;font-weight:600;cursor:pointer;
+    box-shadow:var(--shadow);transition:background .15s}
+  .cta:hover{background:var(--accent-deep)}
+  .cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--border-strong);box-shadow:none}
+  .cta.ghost:hover{background:var(--surface-2)}
+  .cta[disabled]{opacity:.4;cursor:not-allowed}
+  .hint{color:var(--faint);font-size:var(--fs-sm);margin-top:14px}
+
+  /* ---- screen 0 : static field ---- */
+  .s0{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2);
+    border:1px solid var(--border);padding:56px 40px;margin-bottom:32px}
+  .s0 canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+  .s0 .inner{position:relative}
+  .tuning{font-size:var(--fs-xs);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .bars{display:inline-flex;gap:3px;align-items:flex-end;height:13px}
+  .bars i{width:3px;background:var(--accent);border-radius:1px;animation:pulse 1.4s ease-in-out infinite}
+  .bars i:nth-child(1){height:35%;animation-delay:0s}
+  .bars i:nth-child(2){height:60%;animation-delay:.15s}
+  .bars i:nth-child(3){height:85%;animation-delay:.3s}
+  .bars i:nth-child(4){height:100%;animation-delay:.45s}
+  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+  .s0 p{font-size:var(--fs-lg);max-width:36ch}
+
+  /* ---- reinforcement ---- */
+  .rein{display:flex;flex-direction:column;gap:18px;margin-bottom:34px}
+  .rein .lead{font-size:var(--fs-xl);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+  .rein p{color:var(--ink)}
+  .proof{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+    background:var(--surface);border:1px solid var(--border);border-radius:99px;
+    padding:9px 16px;font-size:var(--fs-sm);color:var(--muted)}
+  .proof b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  .stat{font-family:var(--serif);font-size:var(--fs-3xl);line-height:1;color:var(--accent);
+    font-variant-numeric:tabular-nums}
+
+  .cites{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);
+    border-radius:var(--r-md);background:var(--surface);overflow:hidden}
+  .cite{padding:16px 18px;border-bottom:1px solid var(--border)}
+  .cite:last-child{border-bottom:0}
+  .cite .who{font-weight:600}
+  .cite .where{color:var(--muted);font-size:var(--fs-sm)}
+  .cite .ref{color:var(--faint);font-size:var(--fs-xs);margin-top:6px;line-height:1.45}
+  .cite .gloss{font-size:var(--fs-sm);margin-top:8px;color:var(--ink)}
+  .sig{font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+    font-weight:600;margin-bottom:6px}
+  .candid{border-left:2px solid var(--accent);padding-left:16px;color:var(--muted)}
+
+  /* ---- reveal ---- */
+  .reveal{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);
+    padding:24px;display:flex;flex-direction:column;gap:14px;margin-bottom:30px;box-shadow:var(--shadow)}
+  .reveal .big{font-size:var(--fs-xl);font-weight:600;letter-spacing:-.02em}
+  .reveal .sub{color:var(--muted);font-size:var(--fs-sm)}
+
+  /* ---- priming ---- */
+  .breathe{width:74px;height:74px;border-radius:50%;border:1.5px solid var(--accent);
+    margin:8px 0 22px;animation:breathe 5.5s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(.72);opacity:.45}50%{transform:scale(1);opacity:1}}
+  .words{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 26px}
+  .word{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);
+    padding:13px 22px;cursor:pointer;font-weight:500;transition:border-color .15s,background .15s}
+  .word:hover{border-color:var(--accent);background:var(--accent-wash)}
+  .skip{background:none;border:0;color:var(--faint);cursor:pointer;font-size:var(--fs-sm);
+    text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+  .skip:hover{color:var(--muted)}
+  .checkrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+
+  /* ---- loading ---- */
+  .load{display:flex;flex-direction:column;gap:16px;padding:60px 0}
+  .lrow{display:flex;align-items:center;gap:13px;color:var(--faint);transition:color .4s}
+  .lrow.on{color:var(--ink)}
+  .lrow .tick{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--border-strong);
+    flex:0 0 auto;display:grid;place-items:center;font-size:11px;color:#fff}
+  .lrow.on .tick{background:var(--ok);border-color:var(--ok)}
+
+  /* ---- gates ---- */
+  input[type=email],input[type=text],input[type=number]{
+    width:100%;padding:15px 16px;border:1px solid var(--border-strong);border-radius:var(--r-sm);
+    background:var(--surface);color:var(--ink);font:inherit;margin-bottom:14px}
+  input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+
+  /* ---- result ---- */
+  .rgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}
+  @media(max-width:860px){.rgrid{grid-template-columns:1fr;gap:30px}}
+  .rblocks{display:flex;flex-direction:column;gap:34px;min-width:0}
+  .rlead{font-size:var(--fs-lg);line-height:1.5}
+  .rlead .pct{font-family:var(--serif);font-size:var(--fs-3xl);color:var(--accent);
+    display:block;line-height:1;margin-bottom:10px;font-variant-numeric:tabular-nums}
+  .pattern{font-family:var(--serif);font-size:var(--fs-3xl);line-height:1.05;letter-spacing:-.01em}
+  .rsec{display:flex;flex-direction:column;gap:14px}
+  .rlabel{font-size:var(--fs-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  .quote{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:20px}
+  .stars{color:var(--accent);letter-spacing:2px;font-size:var(--fs-sm)}
+  .quote q{display:block;margin:9px 0 10px;font-style:italic;color:var(--ink)}
+  .quote .src{font-size:var(--fs-xs);color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+  .rail{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);
+    padding:22px;position:sticky;top:24px;display:flex;flex-direction:column;gap:18px;box-shadow:var(--shadow)}
+  .rail h3{font-size:var(--fs-lg)}
+  .rrow{border-top:1px solid var(--border);padding-top:14px}
+  .rrow .k{font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+  .rrow .v{font-weight:500}
+  .yes{display:flex;flex-direction:column;gap:12px}
+  .ybtn{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);
+    padding:16px 18px;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+  .ybtn:hover{border-color:var(--border-strong)}
+  .ybtn[aria-pressed="true"]{background:var(--accent-wash);border-color:var(--accent)}
+  .ybtn .tag{font-size:var(--fs-sm);color:var(--accent);font-weight:600;white-space:nowrap}
+  .offer{background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:var(--r-md);padding:24px;
+    display:flex;flex-direction:column;gap:12px}
+  .price{font-family:var(--serif);font-size:var(--fs-2xl);font-variant-numeric:tabular-nums}
+
+  figure{margin:0}
+  .chartwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--r-md);padding:20px}
+  figcaption{font-size:var(--fs-sm);color:var(--muted);margin-top:12px;display:flex;gap:18px;flex-wrap:wrap}
+  .key{display:inline-flex;align-items:center;gap:7px}
+  .key i{width:16px;height:2px;border-radius:2px;display:inline-block}
+
+  /* ---- jump drawer ---- */
+  .jump{position:fixed;right:16px;bottom:16px;z-index:20}
+  .jump summary{list-style:none;cursor:pointer;background:var(--ink);color:var(--ground);
+    border-radius:99px;padding:9px 16px;font-size:var(--fs-xs);letter-spacing:.08em;
+    text-transform:uppercase;font-weight:600;box-shadow:var(--shadow)}
+  .jump summary::-webkit-details-marker{display:none}
+  .jump .menu{position:absolute;right:0;bottom:44px;background:var(--surface);
+    border:1px solid var(--border);border-radius:var(--r-md);padding:8px;width:212px;
+    max-height:56vh;overflow:auto;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
+  .jump button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;
+    cursor:pointer;font-size:var(--fs-sm);color:var(--muted)}
+  .jump button:hover{background:var(--surface-2);color:var(--ink)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+  @media(max-width:600px){
+    :root{--fs-2xl:1.6rem;--fs-3xl:2.1rem}
+    .stage{padding:28px 18px 64px}
+    .s0{padding:38px 24px}
+  }
+</style>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="mark">◍</span><span id="brandName">Groundwork</span></div>
+    <span class="refbadge">Groundwork build — Trilho 1, vocabulário atualizado</span>
+  </header>
+  <main class="stage"><div class="col" id="col"></div></main>
+</div>
+
+<details class="jump">
+  <summary>Screens</summary>
+  <div class="menu" id="jumpMenu"></div>
+</details>
+
+<script>
+(function(){
+/* =========================================================================
+   TOKENS — brand is provisional, mechanism is decided.
+   Change here only; never hardcode a name in a screen.
+   ========================================================================= */
+const T = {
+  BRAND: "Groundwork",              // decided — ver PARECER_NOME_MARCA_E_PRODUTO.md
+  MECHANISM: "Blocked Signal",      // decided
+  SOLUTION_MECHANISM: "Open Antenna", // decided — par de Blocked Signal, ver AUDITORIA_ESTEIRA_VS_ACERVO.md
+  PRODUCT: "Groundwork",             // BRAND = PRODUCT
+  CORPUS_N: "12,783",
+  STAT: "97.87%",
+  PRICE: "CAD$57.99"
+};
+var _bn=document.getElementById("brandName"); if(_bn) _bn.textContent=T.BRAND;
+
+const M = T.MECHANISM;
+const OA = T.SOLUTION_MECHANISM;
+
+/* ============================ CONTENT ============================ */
+const Q = {
+  q1:{ sec:"Your experience", t:"What’s pushing you to fix this now?",
+    o:[
+      {id:"work",  l:"Getting my work or my career unstuck",          persona:"professional", w:1},
+      {id:"family",l:"Being more present for my family",              persona:"family", w:1},
+      {id:"rel",   l:"Stopping the way I wreck my own relationships", persona:"relational", w:1},
+      {id:"money", l:"Ending the feeling that money never lasts",     villain:"concrete_lack", w:1},
+      {id:"why",   l:"Understanding why nothing I try works"}
+    ]},
+  q2:{ sec:"Your experience", t:"Have you tried to change your life before, and felt like it didn’t take?",
+    o:[{id:"many",l:"Yes, plenty of times"},{id:"once",l:"Yes, once"},{id:"first",l:"No, this is my first real shot"}]},
+  q3:{ sec:"Your experience", t:"Has this been hitting any of these?", help:"Choose everything that fits.", multi:true,
+    o:[
+      {id:"alone", l:"Feeling alone — like nobody gets it", p:"feeling alone"},
+      {id:"self",  l:"How I see myself",                    p:"how you see yourself", villain:"internal_block", w:1},
+      {id:"money", l:"Money or work",                       p:"money or work",        villain:"concrete_lack", w:1},
+      {id:"health",l:"My health — body or mind",            p:"your health",          villain:"health_burnout", w:1},
+      {id:"rel",   l:"Relationships or my social life",     p:"your relationships",   persona:"relational", w:1}
+    ]},
+  q4:{ sec:"Your experience", t:"Deep down, what do you think is really holding you back?",
+    o:[
+      {id:"pain",   l:"Old pain I still carry",               p:"old pain you still carry",        villain:"internal_block", w:2},
+      {id:"fear",   l:"Constant fear or worry",               p:"constant fear or worry"},
+      {id:"money",  l:"No money, or shaky work",              p:"no money, or shaky work",         villain:"concrete_lack", w:2},
+      {id:"wornout",l:"I’m worn out — body and mind",         p:"being worn out",                  villain:"health_burnout", w:2},
+      {id:"kid",    l:"Something I picked up as a kid",       p:"something you picked up as a kid",villain:"internal_block", w:2},
+      {id:"bored",  l:"Boredom, or no real point to any of it",p:"boredom"}
+    ]},
+  q5:{ sec:"What would help", t:"Has any of this ever run through your head?", help:"Choose one you recognize, or none.",
+    o:[
+      {id:"enough",l:"“I’m not enough. That’s why it never works.”",                villain:"internal_block", w:1},
+      {id:"lose",  l:"“I’m scared to get it and lose it again.”",                   villain:"internal_block", w:1},
+      {id:"same",  l:"“No matter what I do, I end up back in the same place.”",     villain:"internal_block", w:1},
+      {id:"alone", l:"“Even with people around, I’m alone in this.”",               villain:"internal_block", w:1},
+      {id:"none",  l:"None of these — honestly, I don’t know what it is"}
+    ]},
+  q6:{ sec:"What would help", t:"Right now, do you feel like you’ve got real support for this?",
+    o:[
+      {id:"close", l:"Yes — family and close friends",     persona:"family", w:1},
+      {id:"online",l:"Yes — groups or communities online"},
+      {id:"alone", l:"No — I’m doing this on my own"}
+    ]},
+  q8:{ sec:"Getting started", t:"If this really got fixed, what would change the most?",
+    o:[
+      {id:"career",l:"I’d finally move on the career I want",                          p:"to finally move on the career you want", persona:"professional", w:2},
+      {id:"love",  l:"I’d be there, for real, with the people I love",                 p:"to be there, for real, with the people you love", persona:"family", w:2},
+      {id:"rel",   l:"I’d have relationships that work, without the same old loop",    p:"relationships that work", persona:"relational", w:2},
+      {id:"calm",  l:"I’d feel calm and sure of myself again",                         p:"to feel calm and sure of yourself again", villain:"internal_block", w:2}
+    ]},
+  q9:{ sec:"Getting started", t:"Have you heard of belief or subconscious reprogramming?",
+    o:[
+      {id:"believer",l:"Yes, and I think it works",             ledge:"I figured. This already makes sense to you."},
+      {id:"doubter", l:"I’ve heard of it, but I have my doubts",ledge:"Doubt makes sense. Most people start right there."},
+      {id:"skeptic", l:"No, this is new to me",                 ledge:"Fair enough. Prove it wrong today. If the doubt’s still there tomorrow, you’ve lost nothing."}
+    ]},
+  q10:{ sec:"Getting started", t:"Say this is already handled. How would you celebrate?",
+    o:[
+      {id:"dinner",l:"A good dinner, just me",                         p:"a good dinner, just for you"},
+      {id:"trip",  l:"The trip I keep putting off",                    p:"the trip you keep putting off"},
+      {id:"gift",  l:"Something that marks the turn",                  p:"something that marks the turn"},
+      {id:"quiet", l:"I’d rather not say — but I know what it’d be",   p:"the thing you’d rather not say out loud"}
+    ]}
+};
+
+const PRIMING_LINE = {
+  believer:"During the visualization, when you tried to catch that scent — that wasn’t just an exercise. People who pick up on that kind of thing usually run more sensitive to this kind of signal. That’s why, in your case, the "+M+" tends to be easier to clear.",
+  doubter:"You’re not the type to take things on faith — and that helps here, it doesn’t get in the way. That tension you caught a minute ago wasn’t a coincidence. It’s where this kind of block shows up first, before the mind catches on.",
+  skeptic:"Remember that quick word test, a minute ago? The word that came out without thinking matches the pattern below, exactly. You didn’t have to believe a thing for that to happen. It just happened."
+};
+
+const WIFI = "I know that sounds strange the first time you read it. But before the doubt kicks in: you don’t have to “believe” any of this for it to be real. You already live surrounded by invisible signals running real things, every single day. Your Wi-Fi fills every room in the house with internet, and no wire ties you to the router. You’ve said “there’s no signal in here” plenty of times. And you never once doubted the signal was real. It just wasn’t landing right in that spot. The remote turns on your TV the same way. No wire. Nobody questions those signals, only because someone named them and explained them. Your "+M+" is that same thing. A real signal that wasn’t landing right, and now it has a name.";
+
+const R = {
+  concrete_lack:{
+    name:"Cutoff Noise",
+    barnum:"Before I show you the full read, three things I picked up about you. You’re harder on yourself than you let anyone see. Part of you already knows the answer, but doesn’t trust it yet. And after all of it, you didn’t quit. You’re just tired of doing this alone.",
+    mech:"Here’s what I mean by that. The "+M+" hits hardest right where money and stability should be. Not because you don’t work hard. Because there’s interference that got installed early, before you had any say. It blocks the ask before it ever lands. From what you told me ({q4}), that’s the exact pattern I found across "+T.CORPUS_N+" real accounts. People doing everything right, and still watching the money run out.",
+    meta:"It’s kind of like a radio tuned to a station full of static. The music — the money, the stability — is there, trying to reach you. But the interference twists the signal before it turns into anything real. The problem was never the music. It was the retuning — what we call your "+OA+".",
+    tesla:"None of this is new, by the way. Back in 1898, Nikola Tesla showed off the first radio-controlled boat in history. At the time it looked like pure magic. Today we just call it a remote.",
+    chartOn:"Financial results, flat or swinging across 8 weeks — same effort going in.",
+    chartOff:"Financial results climbing, same effort — the interference that blocked the ask is gone.",
+    yaxis:"Money",
+    pace:"Before you picture anything, let me be straight about one thing. This isn’t about motivation. It’s about taking one thing out of the way. Now picture a few weeks from here: {q10}. Not because you “got more motivated”. Because the "+M+" that kept the money from ever lasting isn’t there anymore.",
+    layer:"You weren’t born with this noise. It got put there by repetition, before you were seven or eight. By adults running their own noise, without even knowing. It isn’t who you are. It’s something that got installed. And this isn’t theory. I watched the same pattern repeat, almost word for word, across thousands of real accounts. From people trying exactly what you’re trying now. And if it counts for anything: you’re not alone in this.",
+    auth:"I went through this same pattern myself, before I could put a name on it. Then I led the analysis of "+T.CORPUS_N+" real accounts, until I saw it wasn’t just me. What I found lines up with Dweck (Stanford, 1988), Seligman (UPenn, 1975), and Ainsworth (Johns Hopkins, 1970). Decades of research on one thing: beliefs picked up early hold back results, even when the effort is all there.",
+    quote:"Lost my job, my brand new car got totaled while being parked, my 7 year relationship ended...",
+    scene:{professional:"At work, this shows up as money worry bleeding into every career decision you delay.",
+           family:"With your family, this shows up as never feeling able to give them what they deserve.",
+           relational:"In your relationships, this shows up as money trouble wearing down the people closest to you."}
+  },
+  health_burnout:{
+    name:"Overload Noise",
+    barnum:"Before I show you the full read, three things I picked up about you. You give a lot more than you get back. Part of you knows you need to stop, and won’t let yourself. And even worn out like this, you’re still here, still trying. That says plenty.",
+    mech:"Here’s what I mean by that. In your case, the "+M+" runs as a loop of effort with nothing coming back. You try, you spend, and the result never matches what went in. The interference eats what should have been put back. From what you told me ({q4}), that lines up with a pattern I saw over and over across the "+T.CORPUS_N+" real accounts. People running on empty, body and mind, while doing everything “right”.",
+    meta:"It’s kind of like a radio tuned to a station full of static. The signal is trying to get through, but the interference burns the power before it turns into sound. That’s why you feel spent even when you do everything right. The problem was never the effort. It was the retuning — what we call your "+OA+".",
+    tesla:"Back in 1898, Nikola Tesla showed off the first radio-controlled boat in history. Same idea — an invisible signal moving something real, with no name for it yet.",
+    chartOn:"Energy dropping across 8 weeks, no matter the effort.",
+    chartOff:"Energy steadying, then climbing — effort starts putting something back.",
+    yaxis:"Energy",
+    pace:"Before you picture anything, let me be straight about one thing. This isn’t about motivation. It’s about taking one thing out of the way. Now picture a few weeks from here: {q10}. Not because you “found energy out of nowhere”. Because the "+M+" that was eating it isn’t there anymore.",
+    layer:"You weren’t born with this noise. It got put there by repetition, before you were seven or eight. By adults running their own noise, without even knowing. It isn’t who you are. It’s something that got installed. And this isn’t theory. I watched the same pattern repeat, almost word for word, across thousands of real accounts. From people trying exactly what you’re trying now. And you’re not alone in this.",
+    auth:"I went through this same pattern myself, before I could put a name on it. Then I led the analysis of "+T.CORPUS_N+" real accounts. What I found lines up with Dweck (Stanford, 1988), Seligman (UPenn, 1975), and Ainsworth (Johns Hopkins, 1970).",
+    quote:"2022 has been very hard, I've lost some family members, some have gotten some grim diagnosis, and I'll be losing a second job due to covid pay issues.",
+    scene:{professional:"At work, this shows up as burnout you keep pushing through instead of naming.",
+           family:"With your family, this shows up as giving everything and keeping almost nothing for yourself.",
+           relational:"In your relationships, this shows up as carrying everyone else’s weight alone."}
+  },
+  internal_block:{
+    name:"Origin Noise",
+    barnum:"Before I show you the full read, three things I picked up about you. You’re harder on yourself than you let anyone see. Part of you already knows the answer, but doesn’t trust it yet. And even so, you didn’t quit. You’re just tired of doing this alone.",
+    mech:"Here’s what I mean by that. In your case, the "+M+" didn’t come from outside. It got put in early, from the inside, before you had any say. From what you told me ({q4}), that matches the most common pattern I found in all "+T.CORPUS_N+" real accounts. An inherited belief, repeated almost word for word — “I’m not enough”, “I’m scared to get it and lose it again”. Cutting in before the try even starts.",
+    meta:"It’s kind of like a radio that came with static built in at the factory. Nobody chose that static. It shipped that way. But a radio with static isn’t broken. It just needs to be tuned again. The problem was never you. It was the retuning — what we call your "+OA+".",
+    tesla:"Back in 1898, Nikola Tesla showed off the first radio-controlled boat in history. Same idea — an invisible signal moving something real, with no name for it yet.",
+    chartOn:"Confidence dipping every time a good result gets close.",
+    chartOff:"Confidence holding steady near the result — the interference that cut in at the last step is gone.",
+    yaxis:"Confidence",
+    pace:"Before you picture anything, let me be straight about one thing. This isn’t about motivation. It’s about taking one thing out of the way. Now picture a few weeks from here: {q10}. Not because you “decided to believe in yourself more”. Because the "+M+" that kept you second-guessing isn’t there anymore.",
+    layer:"You weren’t born with this noise. It got put there by repetition, before you were seven or eight. By adults running their own noise, without even knowing. It isn’t who you are. It’s something that got installed. The kind of thing nobody picks, and everybody carries, until someone shows them it can be switched off. And this isn’t theory. I watched the same pattern repeat, almost word for word, across thousands of real accounts. From people trying exactly what you’re trying now. And you’re not alone in this.",
+    auth:"I went through this same pattern myself, before I could put a name on it. Then I led the analysis of "+T.CORPUS_N+" real accounts. What I found lines up with Dweck (Stanford, 1988), Seligman (UPenn, 1975), and Ainsworth (Johns Hopkins, 1970). That last one is the closest fit for your result: patterns set in childhood repeat later, without the person seeing where they came from.",
+    quote:"Even if I'm in company, I feel completely alone, and like I don't 'fit in'.",
+    scene:{professional:"At work, this shows up as sabotage right at the edge of something going well.",
+           family:"With your family, this shows up as not letting yourself be present and happy.",
+           relational:"In your relationships, this shows up as fear of opening up for real."}
+  }
+};
+
+/* ============================ STATE ============================ */
+const S = { a:{}, name:"", email:"", age:"", priming:null, primingHit:false, yes:[] };
+
+function tally(){
+  const p={professional:0,family:0,relational:0};
+  const v={concrete_lack:0,health_burnout:0,internal_block:0};
+  for(const k in Q){
+    const ans=S.a[k]; if(!ans) continue;
+    const ids=Array.isArray(ans)?ans:[ans];
+    ids.forEach(id=>{
+      const o=Q[k].o.find(x=>x.id===id); if(!o) return;
+      if(o.persona) p[o.persona]+=o.w||1;
+      if(o.villain) v[o.villain]+=o.w||1;
+    });
+  }
+  return {p,v};
+}
+function top(obj){
+  const m=Math.max(...Object.values(obj));
+  if(m===0) return null;
+  const win=Object.keys(obj).filter(k=>obj[k]===m);
+  return win.length===1?win[0]:win;
+}
+// Teto teórico de cada eixo-vilão (soma dos pesos máximos que cada eixo pode receber
+// somando todas as perguntas que apontam pra ele). Usado pra normalizar antes de comparar,
+// porque internal_block tem mais perguntas que apontam pra ele (Q3,Q4,Q5,Q8) do que
+// concrete_lack (Q1,Q3,Q4) ou health_burnout (Q3,Q4) — sem isso, internal_block venceria
+// desproporcionalmente só por ter mais chances de pontuar, não por sinal mais forte.
+const VILLAIN_MAX = { concrete_lack:4, health_burnout:3, internal_block:6 };
+// Fallback: quando NINGUÉM pontuou no eixo-vilão (raro — só ~0,5% dos casos possíveis,
+// e mesmo aí a persona está zerada em 0% deles), usamos a persona líder como pista
+// secundária, porque toda pergunta de persona também aponta pra uma "tendência" de causa.
+const PERSONA_LEAN = { professional:"concrete_lack", family:"health_burnout", relational:"internal_block" };
+function villainWinner(){
+  const {p,v}=tally();
+  const norm={}; for(const k in v) norm[k]=v[k]/VILLAIN_MAX[k];
+  const w=top(norm);
+  if(!w){
+    const pw=top(p);
+    if(!pw) return "internal_block";                    // fallback cego — nunca deve ocorrer na prática
+    const leadPersona=typeof pw==="string"?pw:pw[0];
+    return PERSONA_LEAN[leadPersona]||"internal_block";
+  }
+  if(typeof w==="string") return w;
+  const q4=Q.q4.o.find(o=>o.id===S.a.q4);               // tie-break: Q4 rules
+  return (q4&&q4.villain&&w.includes(q4.villain))?q4.villain:w[0];
+}
+function personaWinner(){
+  const {p}=tally(); const w=top(p);
+  if(!w) return null;                                   // no scene adjustment
+  if(typeof w==="string") return w;
+  const q8=Q.q8.o.find(o=>o.id===S.a.q8);               // tie-break: Q8 rules
+  return (q8&&q8.persona&&w.includes(q8.persona))?q8.persona:w[0];
+}
+// Self-consistency engine. Design hypothesis — weights 0.3/0.15 unvalidated.
+const LEAN={concrete_lack:{professional:.3},health_burnout:{professional:.15,family:.15},
+            internal_block:{relational:.3,family:.15}};
+function predictVillain(){
+  const s={concrete_lack:0,health_burnout:0,internal_block:0};
+  ["q3","q4"].forEach(k=>{
+    const ans=S.a[k]; if(!ans) return;
+    (Array.isArray(ans)?ans:[ans]).forEach(id=>{
+      const o=Q[k].o.find(x=>x.id===id); if(o&&o.villain) s[o.villain]+=o.w||1;
+    });
+  });
+  const w=top(s); return typeof w==="string"?w:null;
+}
+function predictPersona(){
+  const s={professional:0,family:0,relational:0};
+  const o1=Q.q1.o.find(x=>x.id===S.a.q1);
+  if(o1&&o1.persona) s[o1.persona]+=1;
+  const pv=predictVillain();
+  if(pv) for(const k in LEAN[pv]) s[k]+=LEAN[pv][k];
+  const w=top(s); return typeof w==="string"?w:null;
+}
+function phrase(k,fallback){
+  const ans=S.a[k]; if(!ans) return fallback;
+  const id=Array.isArray(ans)?ans.find(i=>{const o=Q[k].o.find(x=>x.id===i);return o&&(o.villain||o.persona);})||ans[0]:ans;
+  const o=Q[k].o.find(x=>x.id===id);
+  return (o&&(o.p||o.l))||fallback;
+}
+
+/* ============================ FLOW ============================ */
+const FLOW=["s0","q1","q2","q3","q4","r1","q5","rev5","q6","r2","q7","q8","rev8","q9","prime","r3","q10","load","email","name","result"];
+const LABEL={s0:"0 · Priming",q1:"Q1 Motivation",q2:"Q2 Prior failure",q3:"Q3 Life impact",q4:"Q4 Root cause",
+  r1:"— Reinforcement 1",q5:"Q5 Beliefs",rev5:"— Engine reveal",q6:"Q6 Support",r2:"— Reinforcement 2",
+  q7:"Q7 Age",q8:"Q8 Life vision",rev8:"— Engine reveal",q9:"Q9 Skepticism",prime:"— Priming 2",
+  r3:"— Reinforcement 3",q10:"Q10 Future pace",load:"— Loading",email:"Gate · email",name:"Gate · name",result:"Result"};
+let i=0;
+const QKEYS=["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10"];
+const col=document.getElementById("col");
+
+function answeredCount(){return QKEYS.filter(k=>S.a[k]!==undefined&&S.a[k]!==null&&(!Array.isArray(S.a[k])||S.a[k].length)).length;}
+function go(n){ i=Math.max(0,Math.min(FLOW.length-1,n)); render(); }
+function next(){
+  let n=i+1;
+  while(n<FLOW.length){
+    const s=FLOW[n];
+    if(s==="rev5"&&!(predictVillain()==="internal_block"&&S.a.q5&&S.a.q5!=="none")){n++;continue;}
+    if(s==="rev8"){
+      const pp=predictPersona(), o8=Q.q8.o.find(x=>x.id===S.a.q8);
+      if(!(pp&&o8&&o8.persona===pp)){n++;continue;}
+    }
+    break;
+  }
+  go(n);
+}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function head(label){
+  const done=answeredCount();
+  return '<div class="meta"><span>'+label+'</span><span>'+(Q[FLOW[i]]?Q[FLOW[i]].sec:"Your result")+'</span></div>'+
+         '<div class="track"><div class="fill" style="width:'+(done/10*100)+'%"></div></div>';
+}
+function navHTML(cta,dis){
+  return '<div class="nav"><button class="back" id="back">Back</button>'+
+    '<button class="cta" id="go"'+(dis?" disabled":"")+'>'+cta+' <span aria-hidden="true">→</span></button></div>';
+}
+function wire(){
+  const b=document.getElementById("back"); if(b) b.onclick=()=>go(i-1);
+  const g=document.getElementById("go"); if(g) g.onclick=next;
+}
+
+/* ---------- renderers ---------- */
+function question(key){
+  const q=Q[key], multi=!!q.multi;
+  const cur=S.a[key]||(multi?[]:null);
+  const isOn=id=>multi?cur.includes(id):cur===id;
+  col.className="col";
+  col.innerHTML=head("Question "+(QKEYS.indexOf(key)+1)+" of 10")+
+    '<h1 class="qtitle">'+esc(q.t)+'</h1>'+
+    (q.help?'<p class="qhelp">'+esc(q.help)+'</p>':'<div style="height:20px"></div>')+
+    '<div class="opts" role="group">'+q.o.map(o=>
+      '<button class="opt'+(multi?" sq":"")+'" role="checkbox" aria-checked="'+isOn(o.id)+'" data-id="'+o.id+'">'+
+      '<span class="dot"></span><span>'+esc(o.l)+'</span></button>').join("")+'</div>'+
+    navHTML(key==="q10"?"See my result":"Continue", multi?!cur.length:!cur);
+  col.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{
+    const id=el.dataset.id;
+    if(multi){
+      const set=new Set(S.a[key]||[]); set.has(id)?set.delete(id):set.add(id);
+      S.a[key]=[...set];
+    } else S.a[key]=id;
+    question(key); wire();
+  });
+  wire();
+}
+
+const V={
+  s0(){
+    col.className="col";
+    col.innerHTML='<div class="s0"><canvas id="noise"></canvas><div class="inner">'+
+      '<div class="tuning"><span class="bars"><i></i><i></i><i></i><i></i></span> Tuning in</div>'+
+      '<p>I have to tell you something before we start. I got stuck the same way you’re stuck. '+
+      'There’s a question you probably haven’t asked yourself yet. I think you’ll know it the second you see it.</p>'+
+      '</div></div>'+
+      '<div class="nav"><span></span><button class="cta" id="go">Tap to start <span aria-hidden="true">→</span></button></div>';
+    wire(); staticField();
+  },
+  r1(){
+    col.className="col";
+    col.innerHTML=head("Reinforcement")+
+      '<div class="rein">'+
+      '<p class="lead">I know what it’s like to do everything right and watch nothing move.</p>'+
+      '<p>Thousands of people gave answers almost exactly like yours. They felt the same thing, at this same point.</p>'+
+      '<p><strong>Here’s what they found: this isn’t about effort.</strong></p>'+
+      '<p>When you try and it doesn’t work, the easy story is “I must be doing it wrong.” But the data says something else, over and over, in almost the same words. The method isn’t what fails. Something cuts in before the method ever gets a shot. No blame here. None.</p>'+
+      '<span class="proof">Based on <b>'+T.CORPUS_N+'</b> real accounts</span>'+
+      '</div>'+navHTML("Got it");
+    wire();
+  },
+  r2(){
+    col.className="col";
+    col.innerHTML=head("Reinforcement")+
+      '<div class="rein">'+
+      '<p class="lead">Based on your answers, you’re not alone in this. Not even close.</p>'+
+      '<span class="stat">'+T.STAT+'</span>'+
+      '<p>of people who answer the way you did report the same thing: doing everything right, and still feeling like something invisible blocks the result. If that sounds too familiar to be a coincidence — that’s because it isn’t.</p>'+
+      '</div>'+navHTML("Continue");
+    wire();
+  },
+  r3(){
+    col.className="col";
+    const cites=[
+      ["Carol Dweck","Stanford University","Dweck, C. S., &amp; Leggett, E. L. (1988). A Social-Cognitive Approach to Motivation and Personality. Psychological Review, 95(2), 256–273.","Beliefs formed early hold back performance, even when the effort is there."],
+      ["Martin Seligman","University of Pennsylvania","Hiroto, D. S., &amp; Seligman, M. E. P. (1975). Generality of Learned Helplessness in Man. Journal of Personality and Social Psychology, 31(2), 311–327.","A “nothing I do changes anything” pattern can be conditioned, and it holds even after the situation changes."],
+      ["Mary Ainsworth","Johns Hopkins University","Ainsworth, M. D. S., &amp; Bell, S. M. (1970). Attachment, Exploration, and Separation. Child Development, 41(1), 49–67.","Patterns set in childhood repeat in adult life, without the person seeing where they came from."]
+    ].map(c=>'<div class="cite"><div class="who">'+c[0]+'</div><div class="where">'+c[1]+'</div>'+
+      '<div class="ref">'+c[2]+'</div><div class="gloss">'+c[3]+'</div></div>').join("");
+    col.innerHTML=head("Reinforcement")+
+      '<div class="rein">'+
+      '<p class="lead">This isn’t theory.</p>'+
+      '<div><div class="sig">Signal 1 · first hand</div><p>I went through this same pattern myself, before I could put a name on it. Then I led the analysis of '+T.CORPUS_N+' real accounts, until I saw it wasn’t just me. It was a pattern, and it repeats.</p></div>'+
+      '<div><div class="sig">Signal 2 · the research</div><p style="margin-bottom:12px">What we found lines up with decades of serious academic work:</p><div class="cites">'+cites+'</div></div>'+
+      '<div><div class="sig">Signal 3 · the corpus</div><p>We went through '+T.CORPUS_N+' real accounts, with a cross-check for bias. The pattern repeats way too clean to be a coincidence.</p></div>'+
+      '<p class="candid">One thing I want to be straight about: this isn’t willpower, and it isn’t instant. It’s about pulling out one specific interference. We’re not promising a miracle. We’re promising to show you exactly what’s blocking you.</p>'+
+      '</div>'+navHTML("Continue");
+    wire();
+  },
+  rev5(){
+    col.className="col";
+    col.innerHTML=head("Reinforcement")+
+      '<div class="reveal">'+
+      '<p class="sub">It might feel strange that we called that one. A lot of people feel the same way right here. But it’s the exact pattern we keep running into.</p>'+
+      '<p class="big">Something here… we kind of knew you’d pick that one.</p>'+
+      '<p class="sub">That’s not a coincidence. It’s the kind of thing that only lands if you’re actually living it.</p>'+
+      '</div>'+navHTML("Continue");
+    wire();
+  },
+  rev8(){
+    col.className="col";
+    col.innerHTML=head("Reinforcement")+
+      '<div class="reveal">'+
+      '<p class="big">That confirms what we’ve suspected since your very first answer.</p>'+
+      '<p class="sub">And if we can see this much from a handful of answers, picture what happens when we pin down exactly what’s holding you back, and shut it off for good.</p>'+
+      '</div>'+navHTML("Continue");
+    wire();
+  },
+  q7(){
+    col.className="col";
+    col.innerHTML=head("Question 7 of 10")+
+      '<h1 class="qtitle">One quick last thing — how old are you?</h1><div style="height:24px"></div>'+
+      '<input type="number" id="age" min="16" max="99" placeholder="Your age" value="'+esc(S.age)+'">'+
+      navHTML("Continue",!S.age);
+    const inp=document.getElementById("age");
+    inp.oninput=()=>{S.age=inp.value;S.a.q7=inp.value||null;document.getElementById("go").disabled=!inp.value;};
+    wire();
+  },
+  prime(){
+    const kind=S.a.q9||"believer";
+    const ledge=Q.q9.o.find(o=>o.id===kind).ledge;
+    col.className="col";
+    let body="";
+    if(kind==="believer"){
+      body='<div class="breathe"></div><p>Before we go on, close your eyes for a second. Picture yourself lighting an incense stick. Watch the smoke come up, slow. Try to catch the scent — floral, soft, whatever that means to you. It doesn’t have to be perfect. Just catch it.</p>'+
+        checks("Could you catch the scent?");
+    } else if(kind==="doubter"){
+      body='<div class="breathe"></div><p>It makes sense that you’ve still got doubts. Most of the people we looked at did too, at the start. What they found was that the body catches it first, before any belief does.</p>'+
+        '<p style="margin-top:14px">Close your eyes for a second. Notice your breathing. Don’t change it. See if there’s tension somewhere — your shoulders, your jaw, your chest. You don’t have to do anything with it. Just notice.</p>'+
+        checks("Could you feel any tension?");
+    } else {
+      body='<p>Don’t think about it — tap the first word that hits you when you read this one: <strong>“stuck”</strong>.</p>'+
+        '<div class="words">'+["Money","Fear","Tired","Empty"].map(w=>'<button class="word" data-w="'+w+'">'+w+'</button>').join("")+'</div>'+
+        '<div id="afterTap"></div>';
+    }
+    col.innerHTML=head("Priming")+
+      '<p class="qhelp" style="margin-bottom:22px">'+esc(ledge)+'</p>'+
+      '<div class="rein">'+body+'</div>'+
+      '<div class="nav"><button class="skip" id="skipp">Skip this</button>'+
+      '<button class="cta" id="go">Continue <span aria-hidden="true">→</span></button></div>';
+    document.getElementById("skipp").onclick=()=>{S.priming=null;S.primingHit=false;next();};
+    col.querySelectorAll(".word").forEach(el=>el.onclick=()=>{
+      S.primingHit=true;S.priming="skeptic";
+      document.getElementById("afterTap").innerHTML=
+        '<div class="reveal" style="margin:0"><p>Interesting. You picked <strong>'+esc(el.dataset.w)+
+        '</strong> in under two seconds, without thinking. That wasn’t random. It’s the kind of automatic answer we keep running into in the accounts we go through.</p>'+
+        checks("Did it feel strange, coming out that fast?")+'</div>';
+      bindChecks(kind);
+    });
+    bindChecks(kind);
+    wire();
+  },
+  load(){
+    col.className="col";
+    const lines=["Reading your answers…","Finding your "+M+" pattern…","Putting your result together…"];
+    col.innerHTML='<div class="load">'+lines.map((l,n)=>
+      '<div class="lrow" data-n="'+n+'"><span class="tick">✓</span><span>'+esc(l)+'</span></div>').join("")+'</div>';
+    const rows=[...col.querySelectorAll(".lrow")];
+    const reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if(reduce){rows.forEach(r=>r.classList.add("on"));setTimeout(next,400);return;}
+    rows.forEach((r,n)=>setTimeout(()=>r.classList.add("on"),500+n*750));
+    setTimeout(next,2900);
+  },
+  email(){
+    col.className="col";
+    col.innerHTML=head("Almost there")+
+      '<h1 class="qtitle">Where should I send your result?</h1>'+
+      '<p class="qhelp">Your read is ready. I’ll keep a copy for you.</p>'+
+      '<input type="email" id="em" placeholder="you@email.com" value="'+esc(S.email)+'">'+
+      navHTML("Continue",!S.email);
+    const inp=document.getElementById("em");
+    inp.oninput=()=>{S.email=inp.value;document.getElementById("go").disabled=!inp.value.includes("@");};
+    wire();
+  },
+  name(){
+    col.className="col";
+    col.innerHTML=head("Almost there")+
+      '<h1 class="qtitle">And what should I call you?</h1>'+
+      '<p class="qhelp">Your result is written to you, not to a category.</p>'+
+      '<input type="text" id="nm" placeholder="Your first name" value="'+esc(S.name)+'">'+
+      navHTML("See my result",!S.name);
+    const inp=document.getElementById("nm");
+    inp.oninput=()=>{S.name=inp.value;document.getElementById("go").disabled=!inp.value.trim();};
+    wire();
+  },
+  result(){ renderResult(); }
+};
+
+function checks(q){
+  return '<div style="margin-top:18px"><p class="qhelp" style="margin-bottom:10px">'+esc(q)+'</p>'+
+    '<div class="checkrow">'+["Yes","Sort of","No"].map(a=>'<button class="word ck" data-a="'+a+'">'+a+'</button>').join("")+'</div></div>';
+}
+function bindChecks(kind){
+  col.querySelectorAll(".ck").forEach(el=>el.onclick=()=>{
+    const a=el.dataset.a;
+    S.primingHit = (kind==="skeptic") ? (a==="Yes"||a==="Sort of") : (a==="Yes");
+    S.priming = S.primingHit ? kind : null;
+    col.querySelectorAll(".ck").forEach(x=>x.style.borderColor="");
+    el.style.borderColor="var(--accent)";
+  });
+}
+
+function staticField(){
+  const c=document.getElementById("noise"); if(!c) return;
+  const ctx=c.getContext("2d"); const W=160,H=90; c.width=W;c.height=H;
+  const reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const dark=getComputedStyle(document.body).backgroundColor;
+  const isDark=/^rgb\((\d+)/.exec(dark)&&+RegExp.$1<100;
+  let t=0,raf;
+  function frame(){
+    const img=ctx.createImageData(W,H); const d=img.data;
+    const fade=Math.max(0,1-t/150);
+    for(let k=0;k<d.length;k+=4){
+      const n=Math.random()*255;
+      d[k]=d[k+1]=d[k+2]= isDark? n*0.55 : 255-n*0.35;
+      d[k+3]=Math.random()<fade*0.9?90*fade+18:0;
+    }
+    ctx.putImageData(img,0,0);
+    t++; if(t<150) raf=requestAnimationFrame(frame);
+  }
+  if(reduce){ const img=ctx.createImageData(W,H);const d=img.data;
+    for(let k=0;k<d.length;k+=4){const n=Math.random()*255;d[k]=d[k+1]=d[k+2]=isDark?n*.55:255-n*.35;d[k+3]=26;}
+    ctx.putImageData(img,0,0); return; }
+  frame();
+}
+
+function chart(r){
+  const on=[62,58,63,55,60,52,57,50], off=[40,44,49,53,60,66,73,80];
+  const W=560,H=190,PL=42,PR=14,PT=16,PB=34;
+  const x=n=>PL+n*(W-PL-PR)/7, y=v=>PT+(100-v)*(H-PT-PB)/100;
+  const path=a=>a.map((v,n)=>(n?"L":"M")+x(n).toFixed(1)+" "+y(v).toFixed(1)).join(" ");
+  let ticks="";
+  for(let n=0;n<8;n+=1) ticks+='<text x="'+x(n)+'" y="'+(H-12)+'" fill="var(--faint)" font-size="10" text-anchor="middle">'+(n+1)+'</text>';
+  return '<figure><div class="chartwrap"><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" '+
+    'aria-label="Eight weeks with the '+M+' active versus cleared">'+
+    '<line x1="'+PL+'" y1="'+y(0)+'" x2="'+(W-PR)+'" y2="'+y(0)+'" stroke="var(--border)" stroke-width="1"/>'+
+    '<line x1="'+PL+'" y1="'+y(100)+'" x2="'+(W-PR)+'" y2="'+y(100)+'" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>'+
+    '<text x="6" y="'+(y(100)+4)+'" fill="var(--faint)" font-size="10">high</text>'+
+    '<text x="6" y="'+(y(0)+4)+'" fill="var(--faint)" font-size="10">low</text>'+
+    '<text x="'+(PL)+'" y="10" fill="var(--faint)" font-size="10">'+r.yaxis+'</text>'+
+    '<path d="'+path(on)+'" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="5 4"/>'+
+    '<path d="'+path(off)+'" fill="none" stroke="var(--accent)" stroke-width="2.5"/>'+
+    '<circle cx="'+x(7)+'" cy="'+y(off[7])+'" r="4" fill="var(--accent)"/>'+
+    ticks+
+    '<text x="'+((W)/2)+'" y="'+(H-1)+'" fill="var(--faint)" font-size="9" text-anchor="middle">weeks</text>'+
+    '</svg></div><figcaption>'+
+    '<span class="key"><i style="background:var(--faint)"></i>'+esc(r.chartOn)+'</span>'+
+    '<span class="key"><i style="background:var(--accent)"></i>'+esc(r.chartOff)+'</span>'+
+    '</figcaption></figure>';
+}
+
+function renderResult(){
+  const vk=villainWinner(), pk=personaWinner(), r=R[vk];
+  const nm=S.name||"there";
+  const q4p=phrase("q4","what you told me"), q3p=phrase("q3","the part of life you marked"),
+        q8p=phrase("q8","what you want"), q10p=phrase("q10","the thing you’d celebrate");
+  const fill=s=>s.replace("{q4}",q4p).replace("{q10}",q10p);
+  col.className="col wide";
+  col.innerHTML=
+  '<div class="rgrid"><div class="rblocks">'+
+    '<div class="rsec"><p class="rlead"><span class="pct">'+T.STAT+'</span>'+esc(nm)+', based on your answers, that’s your chance of finding and clearing your '+M+'.</p>'+
+      '<p>'+esc(r.barnum)+'</p></div>'+
+
+    '<div class="rsec"><div class="rlabel">Your pattern</div>'+
+      '<h2 class="pattern">'+esc(nm)+', your '+M+' is:<br>'+esc(r.name)+'</h2>'+
+      '<p>'+esc(fill(r.mech))+'</p></div>'+
+
+    '<div class="rsec"><p>'+esc(r.meta)+'</p></div>'+
+    '<div class="rsec"><p>'+esc(WIFI)+'</p><p style="color:var(--muted)">'+esc(r.tesla)+'</p></div>'+
+
+    '<div class="rsec"><div class="rlabel">What changes</div>'+chart(r)+'</div>'+
+
+    (pk?'<div class="rsec"><div class="rlabel">In your case</div><p>'+esc(r.scene[pk])+'</p></div>':"")+
+    (S.priming?'<div class="rsec"><p>'+esc(PRIMING_LINE[S.priming])+'</p></div>':"")+
+
+    '<div class="rsec"><div class="rlabel">A few weeks from here</div><p>'+esc(fill(r.pace))+'</p></div>'+
+    '<div class="rsec"><div class="rlabel">Where it came from</div><p>'+esc(r.layer)+'</p></div>'+
+    '<div class="rsec"><div class="rlabel">Why I can say that</div><p>'+esc(r.auth)+'</p></div>'+
+
+    '<div class="rsec"><div class="quote"><div class="stars">★★★★★</div><q>'+esc(r.quote)+'</q>'+
+      '<div class="src">Real account, analyzed</div></div></div>'+
+
+    '<div class="rsec"><div class="rlabel">Before you go</div><div class="yes" id="yes">'+
+      ybtn(0,"From what you told me, "+q4p+" is what holds you back most right now. Sound right?")+
+      ybtn(1,"And while that runs, "+q3p+" keeps taking the hit. That tracks too, right?")+
+      ybtn(2,"If there was a way to find that exact "+M+" and shut it off, is that what you’ve been looking for?")+
+      '</div>'+
+      '<p style="margin-top:6px">You want '+esc(q8p)+', because '+esc(q4p)+', and you don’t have it yet because the '+M+' is in the way. That’s exactly what I built for you: your '+OA+'.</p></div>'+
+
+    '<div class="offer"><div class="rlabel">Checkout — not built here</div>'+
+      '<span class="price">'+T.PRICE+'</span>'+
+      '<p style="color:var(--muted);font-size:var(--fs-sm)">One-time. This is where the third-party checkout goes, with the two order bumps on the same screen. Price locked in <code>PRECIFICACAO_PRODUTO_PRINCIPAL.md</code>; the ladder is in <code>ESTEIRA_DE_OFERTAS_ARQUITETURA_FINAL.md</code>.</p></div>'+
+
+  '</div>'+
+  '<aside class="rail"><h3>Your read</h3>'+
+    '<div class="rrow"><div class="k">Pattern</div><div class="v">'+esc(r.name)+'</div></div>'+
+    '<div class="rrow"><div class="k">Where it hits</div><div class="v">'+esc(q3p)+'</div></div>'+
+    '<div class="rrow"><div class="k">Root</div><div class="v">'+esc(q4p)+'</div></div>'+
+    (pk?'<div class="rrow"><div class="k">Shows up as</div><div class="v" style="font-weight:400;font-size:var(--fs-sm)">'+esc(r.scene[pk])+'</div></div>':"")+
+    '<div class="rrow"><div class="k">Based on</div><div class="v">'+T.CORPUS_N+' real accounts</div></div>'+
+    '<div class="rrow"><button class="back" id="again">Start over</button></div>'+
+  '</aside></div>';
+
+  col.querySelectorAll(".ybtn").forEach(el=>el.onclick=()=>{el.setAttribute("aria-pressed","true");});
+  document.getElementById("again").onclick=()=>{
+    S.a={};S.name="";S.email="";S.age="";S.priming=null;go(0);
+  };
+}
+function ybtn(n,txt){
+  return '<button class="ybtn" aria-pressed="false"><span>'+esc(txt)+'</span><span class="tag">Yes</span></button>';
+}
+
+/* ---------- boot ---------- */
+function render(){
+  const s=FLOW[i];
+  if(Q[s]&&s!=="q7") question(s); else V[s]();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+const menu=document.getElementById("jumpMenu");
+FLOW.forEach((s,n)=>{
+  const b=document.createElement("button");
+  b.textContent=LABEL[s];
+  b.onclick=()=>{go(n);const j=document.querySelector(".jump");if(j)j.open=false;};
+  menu.appendChild(b);
+});
+try{ render(); }
+catch(err){
+  col.innerHTML='<div class="rein"><p class="lead">This screen failed to render.</p>'+
+    '<p class="candid">'+esc(err&&err.message||String(err))+'</p></div>';
+  throw err;
+}
+})();
+</script>
+
+</body></html>
