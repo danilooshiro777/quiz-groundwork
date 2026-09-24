@@ -464,6 +464,28 @@ function phrase(k,fallback){
   const o=Q[k].o.find(x=>x.id===id);
   return (o&&(o.p||o.l))||fallback;
 }
+// Junta TODAS as opções marcadas numa pergunta multi-select (hoje só usada pra Q3),
+// em vez de pegar só a primeira — mesmo dado que já era coletado, só não estava sendo usado.
+function phraseAll(k,fallback){
+  const ans=S.a[k]; if(!ans) return fallback;
+  const ids=Array.isArray(ans)?ans:[ans];
+  const labels=ids.map(id=>{const o=Q[k].o.find(x=>x.id===id); return o&&(o.p||o.l);}).filter(Boolean);
+  if(!labels.length) return fallback;
+  if(labels.length===1) return labels[0];
+  return labels.slice(0,-1).join(", ")+", and "+labels[labels.length-1];
+}
+// Q6 (apoio real ou sozinho nisso) — coletada desde sempre, sem uso no resultado até agora.
+const SUPPORT_LINE={
+  alone:"You told me you're doing this on your own right now. That makes the block heavier to carry — not because you're weaker, but because you're carrying it without backup. That's exactly why clearing it matters more, not less.",
+  close:"You told me you've got real people around you for this. Good — that support doesn't fix the block by itself, but it means you won't be carrying the work of clearing it alone.",
+  online:"You told me you've got real people around you for this. Good — that support doesn't fix the block by itself, but it means you won't be carrying the work of clearing it alone."
+};
+// Q2 (quantas vezes já tentou) — calibra o tom de abertura do bloco "Where it came from".
+const RETRY_OPENER={
+  many:"I know you've been at this more than once.",
+  once:"I know this isn't your first try at this.",
+  first:"This being your first real shot actually works in your favor."
+};
 
 /* ============================ FLOW ============================ */
 const FLOW=["s0","q1","q2","q3","q4","r1","q5","rev5","q6","r2","q7","q8","rev8","q9","prime","r3","q10","load","email","name","result"];
@@ -745,9 +767,11 @@ function chart(r){
 function renderResult(){
   const vk=villainWinner(), pk=personaWinner(), r=R[vk];
   const nm=S.name||"there";
-  const q4p=phrase("q4","what you told me"), q3p=phrase("q3","the part of life you marked"),
+  const q4p=phrase("q4","what you told me"), q3p=phraseAll("q3","the part of life you marked"),
         q8p=phrase("q8","what you want"), q10p=phrase("q10","the thing you’d celebrate");
   const fill=s=>s.replace("{q4}",q4p).replace("{q10}",q10p);
+  const retryOpener=RETRY_OPENER[S.a.q2]||"";
+  const supportLine=SUPPORT_LINE[S.a.q6]||"";
   col.className="col wide";
   col.innerHTML=
   '<div class="rgrid"><div class="rblocks">'+
@@ -767,11 +791,13 @@ function renderResult(){
     (S.priming?'<div class="rsec"><p>'+esc(PRIMING_LINE[S.priming])+'</p></div>':"")+
 
     '<div class="rsec"><div class="rlabel">A few weeks from here</div><p>'+esc(fill(r.pace))+'</p></div>'+
-    '<div class="rsec"><div class="rlabel">Where it came from</div><p>'+esc(r.layer)+'</p></div>'+
+    '<div class="rsec"><div class="rlabel">Where it came from</div><p>'+(retryOpener?'<strong>'+esc(retryOpener)+'</strong> ':'')+esc(r.layer)+'</p></div>'+
     '<div class="rsec"><div class="rlabel">Why I can say that</div><p>'+esc(r.auth)+'</p></div>'+
 
     '<div class="rsec"><div class="quote"><div class="stars">★★★★★</div><q>'+esc(r.quote)+'</q>'+
       '<div class="src">Real account, analyzed</div></div></div>'+
+
+    (supportLine?'<div class="rsec"><p>'+esc(supportLine)+'</p></div>':"")+
 
     '<div class="rsec"><div class="rlabel">Before you go</div><div class="yes" id="yes">'+
       ybtn(0,"From what you told me, "+q4p+" is what holds you back most right now. Sound right?")+
