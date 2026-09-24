@@ -231,13 +231,9 @@
   <main class="stage"><div class="col" id="col"></div></main>
 </div>
 
-<details class="jump">
-  <summary>Screens</summary>
-  <div class="menu" id="jumpMenu"></div>
-</details>
-
 <script>
 (function(){
+const DEBUG = new URLSearchParams(location.search).has("debug");
 /* =========================================================================
    TOKENS — brand is provisional, mechanism is decided.
    Change here only; never hardcode a name in a screen.
@@ -835,13 +831,24 @@ function render(){
   if(Q[s]&&s!=="q7") question(s); else V[s]();
   window.scrollTo({top:0,behavior:"instant"});
 }
-const menu=document.getElementById("jumpMenu");
-FLOW.forEach((s,n)=>{
-  const b=document.createElement("button");
-  b.textContent=LABEL[s];
-  b.onclick=()=>{go(n);const j=document.querySelector(".jump");if(j)j.open=false;};
-  menu.appendChild(b);
-});
+if(DEBUG){
+  const jump=document.createElement("details");
+  jump.className="jump";
+  const summary=document.createElement("summary");
+  summary.textContent="Screens";
+  const menu=document.createElement("div");
+  menu.className="menu";
+  menu.id="jumpMenu";
+  FLOW.forEach((s,n)=>{
+    const b=document.createElement("button");
+    b.textContent=LABEL[s];
+    b.onclick=()=>{go(n);jump.open=false;};
+    menu.appendChild(b);
+  });
+  jump.appendChild(summary);
+  jump.appendChild(menu);
+  document.body.appendChild(jump);
+}
 try{ render(); }
 catch(err){
   col.innerHTML='<div class="rein"><p class="lead">This screen failed to render.</p>'+
