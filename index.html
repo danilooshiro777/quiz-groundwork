@@ -873,7 +873,7 @@ function renderResult(){
     const cnt=document.getElementById("yesCount"); if(cnt) cnt.textContent=yesCount+"/3";
   });
   document.getElementById("again").onclick=()=>{
-    S.a={};S.name="";S.email="";S.age="";S.priming=null;go(0);
+    S.a={};S.name="";S.email="";S.age="";S.priming=null;hintShown=false;go(0);
   };
 }
 function ybtn(n,txt){
@@ -905,8 +905,11 @@ function showHintToast(text){
   clearTimeout(hintTimer);
   hintTimer=setTimeout(()=>{el.classList.remove("show");},2600);
 }
+let hintShown=false;
 function maybeShowHint(){
+  if(hintShown) return;
   const hint=correlationHint(); if(!hint) return;
+  hintShown=true;
   setTimeout(()=>{
     showHintToast("Something's coming through — "+hint.n+" of your last "+hint.of+" answers line up.");
   },900);
