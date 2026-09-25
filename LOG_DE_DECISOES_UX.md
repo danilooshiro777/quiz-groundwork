@@ -107,7 +107,7 @@ anteriores pra calcular essa média, ou se o item fica descartado por falta de f
 
 ### 2.3 — Popups de insight parcial em intervalos dinâmicos (Dynamic Reward Milestones)
 
-**Status:** 🔁 Substituído (proposta alternativa apresentada, ainda não aprovada)
+**Status:** ✅ Aplicado — commit `a92ae41`
 
 **Mecanismo:** popups de insight parcial disparados em intervalos dinâmicos durante o
 bloco de perguntas.
@@ -129,11 +129,31 @@ de não fabricar dado sobre terceiros.
 
 **Atualização 2026-09-25:** no pedido do "Bloco 1" (Mecanismo 01), o usuário usou
 espontaneamente o mesmo exemplo auto-referente ("3 of your last 4 inputs correlate") —
-confirma alinhamento com a alternativa proposta em vez do formato original (estatística de
-terceiros). Mockup formal + mentoria a ser apresentado nesta mesma rodada, junto com o
-Mecanismo 04.
+confirmou alinhamento com a alternativa proposta em vez do formato original (estatística de
+terceiros). Texto final entregue pelo usuário em `PROMPT_TOAST_CORRELACAO.md` (verbatim,
+"não reescrever, não parafrasear"): **"Something's coming through — {n} of your last {of}
+answers line up."** — evita as palavras "pattern" e "Noise" (já reservadas em outros pontos
+da copy) e qualquer rótulo estilo "Analysis:"/dashboard, pra manter o tom de leitura pessoal
+do resto do produto.
 
-**Próximo passo:** apresentar mockup formal combinado com o Mecanismo 04 (em andamento).
+**Regra extra de não-redundância (definida pelo usuário):** o toast só dispara em `r1`
+(logo após `q4`) se `predictVillain()!=="internal_block"` — a única trilha que pode levar
+a `rev5` mais adiante — e só dispara em `q8` (logo após `q7`) se `predictPersona()===null`
+— só quando não há persona líder que poderia disparar `rev8`. Nunca os dois reveals
+(toast leve vs. reveal em tela cheia) ao mesmo tempo.
+
+**Decisão:** aplicado e testado ao vivo em `localhost:5173`, dois cenários:
+1. Trilha sem `internal_block` (Q1/Q3/Q4 = "money"): toast disparou ~900ms após chegar em
+   `r1`, com texto exato confirmado via inspeção do DOM: "Something's coming through — 3 of
+   your last 4 answers line up." (n e of 100% reais, calculados de `S.a`).
+2. Trilha `internal_block` (Q3="How I see myself", Q4="Old pain I still carry"): toast NÃO
+   disparou (elemento nem chega a ser criado no DOM) — e `rev5` disparou normalmente logo
+   depois, confirmando que a regra de não-redundância funciona e que o T3 não foi quebrado.
+
+Zero erro de console nos dois cenários.
+
+**Onde entrou:** `correlationHint()`, `showHintToast()`, `maybeShowHint()` (novas funções)
+e hook em `render()`, sem alterar `tally()`/`predictVillain()`/`predictPersona()`.
 
 ---
 
@@ -156,18 +176,22 @@ screenshot em ambos os pontos, zero erro de console.
 
 ---
 
-### 2.5 — Seletores interativos fluidos a 60fps
+### 2.5 — Seletores interativos fluidos a 60fps (Mecanismo 04)
 
-**Status:** 🔲 Pendente — mencionado, mockup detalhado ainda não apresentado
+**Status:** ✅ Aplicado — commit `a92ae41`
 
 **Mecanismo:** extensão do pulso tátil já aplicado no T2, adicionando resposta visual
 também durante o toque (`:active`), não só depois do clique confirmado.
 
-**Pedido original:** Módulo 1, item 3.
+**Pedido original:** Módulo 1, item 3 (repetido como Mecanismo 04 no "Bloco 1").
 
-**Onde entraria:** `.opt` (botões de pergunta), mesma área do T2.
+**Decisão:** `.opt:active{transform:scale(.985);transition:transform .08s ease-out}` — puro
+CSS, zero copy. Efeito é sutil demais pra aparecer em screenshot estático (por natureza, dura
+~80ms); validado com uma demo lado-a-lado exagerada (15%) num arquivo de preview separado
+(fora do `index.html`) antes da aprovação, só pra confirmar o conceito visualmente — a
+versão real aplicada usa o valor sutil (1.5%) mesmo.
 
-**Próximo passo:** detalhar mockup Antes/Depois quando o usuário quiser retomar esse item.
+**Onde entrou:** `.opt` (CSS), mesma área do T2.
 
 ---
 
@@ -331,3 +355,5 @@ de uma auditoria rápida de altura real dos `.opt`/inputs e teste de autofoco em
 | T3 | Janela de antecipação (900ms) em `rev5`/`rev8` | `4c4c1bd` |
 | T4 | Contador de compromisso `0/3`→`3/3` antes do checkout | `4ea3560` |
 | Mecanismo 02 | Goal-Gradient UI — marcos 25/50/75% na barra de progresso | `e934d8e` |
+| Mecanismo 04 | `:active` scale (1.5%) nas opções de pergunta | `a92ae41` |
+| Mecanismo 01 | Toast de correlação real ("Something's coming through…") após Q4/Q7, sem redundância com rev5/rev8 | `a92ae41` |
