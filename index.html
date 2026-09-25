@@ -76,6 +76,8 @@
   .opt[aria-checked="true"] .dot::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
   .opt.sq .dot{border-radius:5px}
   .opt.sq[aria-checked="true"] .dot::after{border-radius:2px}
+  @keyframes tapPulse{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}
+  .opt.tap{animation:tapPulse .32s cubic-bezier(.34,1.56,.64,1)}
 
   .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
   .back{background:none;border:0;color:var(--muted);cursor:pointer;padding:8px 0;font-size:var(--fs-sm)}
@@ -538,11 +540,18 @@ function question(key){
     navHTML(key==="q10"?"See my result":"Continue", multi?!cur.length:!cur);
   col.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{
     const id=el.dataset.id;
+    let turnedOn;
     if(multi){
-      const set=new Set(S.a[key]||[]); set.has(id)?set.delete(id):set.add(id);
+      const set=new Set(S.a[key]||[]);
+      turnedOn=!set.has(id);
+      set.has(id)?set.delete(id):set.add(id);
       S.a[key]=[...set];
-    } else S.a[key]=id;
+    } else { S.a[key]=id; turnedOn=true; }
     question(key); wire();
+    if(turnedOn){
+      const tapped=col.querySelector('.opt[data-id="'+id+'"]');
+      if(tapped) tapped.classList.add("tap");
+    }
   });
   wire();
 }
