@@ -57,8 +57,12 @@
 
   .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
     font-size:var(--fs-xs);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-  .track{height:3px;background:var(--border);border-radius:99px;margin:10px 0 36px;overflow:hidden}
+  .track{position:relative;height:3px;background:var(--border);border-radius:99px;margin:10px 0 36px;overflow:visible}
   .fill{height:100%;background:var(--accent);border-radius:99px;transition:width .45s cubic-bezier(.4,0,.2,1)}
+  .track .tick{position:absolute;top:-2px;width:7px;height:7px;border-radius:50%;
+    background:var(--ground);border:1.5px solid var(--border-strong);transform:translateX(-50%);
+    transition:background .3s,border-color .3s}
+  .track .tick.hit{border-color:var(--accent);background:var(--accent)}
 
   .qtitle{font-size:var(--fs-2xl);margin-bottom:8px}
   .qhelp{color:var(--muted);font-size:var(--fs-sm);margin-bottom:28px}
@@ -512,9 +516,10 @@ function next(){
 }
 function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
 function head(label){
-  const done=answeredCount();
+  const done=answeredCount(), pct=done/10*100;
+  const ticks=[25,50,75].map(p=>'<span class="tick'+(pct>=p?' hit':'')+'" style="left:'+p+'%"></span>').join("");
   return '<div class="meta"><span>'+label+'</span><span>'+(Q[FLOW[i]]?Q[FLOW[i]].sec:"Your result")+'</span></div>'+
-         '<div class="track"><div class="fill" style="width:'+(done/10*100)+'%"></div></div>';
+         '<div class="track">'+ticks+'<div class="fill" style="width:'+pct+'%"></div></div>';
 }
 function navHTML(cta,dis){
   return '<div class="nav"><button class="back" id="back">Back</button>'+
