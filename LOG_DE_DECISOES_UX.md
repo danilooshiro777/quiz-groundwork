@@ -155,6 +155,25 @@ Zero erro de console nos dois cenários.
 **Onde entrou:** `correlationHint()`, `showHintToast()`, `maybeShowHint()` (novas funções)
 e hook em `render()`, sem alterar `tally()`/`predictVillain()`/`predictPersona()`.
 
+**Bug encontrado e corrigido (2026-09-25, commit `f8a8c51`):** ao testar um combo de
+respostas que passa pela `q7`, `correlationHint()` quebrava com `TypeError: Cannot read
+properties of undefined (reading 'o')` — `q7` é a única pergunta sem objeto de opções em
+`Q` (é um campo livre de idade, renderizado por `V.q7()`), e a função tentava ler
+`Q[k].o` pra toda pergunta respondida sem prever esse caso. Na prática, isso deixava o
+toast pós-Q7 **sempre quebrado em silêncio** (a tela continuava funcionando normal, só o
+toast nunca aparecia). Corrigido pulando perguntas sem `.o` no cálculo do eixo, mantendo
+elas contadas no total de "respondidas".
+
+**Descoberta de UX (2026-09-25):** as duas condições de disparo (`r1` e `q8`) são
+independentes entre si — é possível responder de um jeito que aciona as duas na mesma
+sessão. Testado ao vivo: Q1="why" (neutro), Q3="health", Q4="wornout" (ambas eixo
+`health_burnout`) faz `predictVillain()="health_burnout"` (≠ internal_block, libera o
+toast de Q4) E cria empate entre `professional`/`family` em `predictPersona()` (libera o
+toast de Q7, já que empate = `null`). Usuário levantou a preocupação de que repetir a
+mesma frase (só trocando os números) soaria robótico e quebraria a ilusão de leitura
+pessoal — decisão: **toast dispara no máximo 1x por sessão** (commit `9c1850c`), via flag
+`hintShown` resetada no botão "Start over".
+
 ---
 
 ### 2.4 — Goal-Gradient UI (barra de progresso com marcos)
