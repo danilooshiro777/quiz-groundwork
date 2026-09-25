@@ -127,26 +127,32 @@ de não fabricar dado sobre terceiros.
 
 **Onde entraria:** meio do bloco de perguntas, ex. depois de `q4` ou `q6`.
 
-**Próximo passo:** usuário aprovar (ou não) a proposta alternativa e validar o texto exato
-antes de qualquer implementação.
+**Atualização 2026-09-25:** no pedido do "Bloco 1" (Mecanismo 01), o usuário usou
+espontaneamente o mesmo exemplo auto-referente ("3 of your last 4 inputs correlate") —
+confirma alinhamento com a alternativa proposta em vez do formato original (estatística de
+terceiros). Mockup formal + mentoria a ser apresentado nesta mesma rodada, junto com o
+Mecanismo 04.
+
+**Próximo passo:** apresentar mockup formal combinado com o Mecanismo 04 (em andamento).
 
 ---
 
 ### 2.4 — Goal-Gradient UI (barra de progresso com marcos)
 
-**Status:** 🔲 Pendente — mockup formal já entregue no chat, aguardando aprovação
+**Status:** ✅ Aplicado — commit `e934d8e`
 
 **Mecanismo:** marcos visuais fixos (25/50/75%) sobre a barra `.track/.fill` existente,
 acendendo conforme o usuário avança nas 10 perguntas.
 
-**Pedido original:** Módulo 1, item 2.
+**Pedido original:** Módulo 1, item 2 (repetido como Mecanismo 02 no "Bloco 1" de
+2026-09-25).
 
 **Decisão:** proposta 100% baseada em dado real (`answeredCount()` já existente), sem copy
-nova além de elementos visuais. Mockup Antes/Depois (CSS + JS) já apresentado.
+nova além de elementos visuais. Aplicado e testado ao vivo em `localhost:5173`: marco de
+25% acende após a 3ª resposta, marco de 50% após a 5ª — comportamento confirmado por
+screenshot em ambos os pontos, zero erro de console.
 
-**Onde entraria:** `head()`, usada em todas as telas `q1`–`q10`.
-
-**Próximo passo:** aprovação do usuário para implementar.
+**Onde entrou:** `.track`/`.fill` (CSS) e `head()` (JS), usada em todas as telas `q1`–`q10`.
 
 ---
 
@@ -227,6 +233,95 @@ persuasão isolada.
 
 ---
 
+---
+
+## 2026-09-25 — Bloco 1: Mecanismos 01 a 09 (pedido novo, triagem inicial)
+
+Contexto: pedido para implementar "Bloco 1" da estratégia de LTV/Completion/Engajamento,
+9 mecanismos nomeados. Os itens 01, 02 e 04 já estavam mapeados nas seções acima (2.3, 2.4,
+2.5). Os itens abaixo são novos nesta rodada.
+
+### 3.1 — Ajuste de Referência Base (Baseline Anchoring) — Mecanismo 03
+
+**Status:** ⚠️ Pendente — mesma trava do item 2.2, ainda sem fonte de dado real
+
+**Mecanismo:** exibir benchmark histórico do setor (ex.: "Média histórica do setor: 45%")
+como âncora visual antes do escore pessoal.
+
+**Observação:** o pedido nomeia isso como "métricas e benchmarks históricos reais", mas
+nenhuma fonte real foi indicada — o número de exemplo ("45%") é ilustrativo. Rotular algo
+de "real" no pedido não o torna real; seguimos precisando de uma base de dado verificável
+antes de implementar. Mesma trava do item 2.2 (Sinalização vs. média de mercado) — são
+essencialmente o mesmo mecanismo pedido duas vezes com nomes diferentes.
+
+**Onde entraria:** provavelmente `r2` (já usa `T.STAT`) ou `result`.
+
+**Próximo passo:** usuário indicar fonte real de dado, ou o item fica descartado por falta
+de base.
+
+### 3.2 — Fluxo Contínuo Síncrono (Frictionless Kinetic Flow) — Mecanismo 05
+
+**Status:** 🔲 Pendente — não implementado nesta rodada, precisa de mockup próprio
+
+**Mecanismo:** auto-avanço de tela após seleção em perguntas de escolha única (latência
+sub-180ms), removendo o botão "Continue" redundante.
+
+**Observação:** só pode se aplicar a perguntas de escolha única (`multi:false`) — em
+perguntas multi-select (ex. `q3`) o auto-avanço quebraria a possibilidade de marcar mais de
+uma opção. Precisa de mockup específico separando os dois casos.
+
+**Onde entraria:** `question()`, perguntas de escolha única (`q1`, `q2`, `q4`, `q5`, `q6`,
+`q8`, `q9`).
+
+**Próximo passo:** mockup Antes/Depois quando o usuário quiser retomar.
+
+### 3.3 — Ancoragem de Alívio Cognitivo (Cognitive Relief Framing) — Mecanismo 06
+
+**Status:** 🔲 Pendente — provavelmente exige copy nova
+
+**Mecanismo:** reformular headers/chamadas pra posicionar o avanço do fluxo como "única via
+de alívio" de um ponto de atrito identificado.
+
+**Observação:** pela descrição, esse mecanismo depende de **texto novo** (headers, CTAs) —
+cai direto na Trava de Copy. Preciso saber se o usuário quer que eu proponha frases
+(sujeitas a aprovação de texto) ou se isso fica só como reorganização visual/estrutural sem
+nova palavra.
+
+**Onde entraria:** headers de tela (`.qtitle`, `.qhelp`), possivelmente em `q4`/`q5`.
+
+**Próximo passo:** usuário definir se topa discutir copy nova pra esse item.
+
+### 3.4 — Reengajamento Direcionado (Owned Engagement Triggers) — Mecanismo 07
+
+**Status:** 🔲 Pendente — mesmo mecanismo do item 2.8, sem ressalva ética
+
+**Mecanismo:** salvar progresso incompleto (via `localStorage`) pra permitir retomar
+exatamente de onde parou em visita futura.
+
+**Observação:** mesmo item já registrado em 2.8 — funcionalidade real, sem ressalva ética,
+só falta mockup detalhado.
+
+**Onde entraria:** estado global `S`, boot do app.
+
+**Próximo passo:** mockup Antes/Depois quando o usuário quiser retomar.
+
+### 3.5 — Matriz de Simplicidade de Fogg (FBM) — Mecanismos 08 e 09
+
+**Status:** 🔲 Pendente — auditoria ainda não feita
+
+**Mecanismo:** uma ação por tela (já é assim hoje), cards com no mínimo 56px de altura,
+autofoco automático em campos de input, eliminação de scroll.
+
+**Observação:** parte disso já pode estar OK (o funil já é uma decisão por tela). Precisa
+de uma auditoria rápida de altura real dos `.opt`/inputs e teste de autofoco em `q7`
+(idade), `email`, `name` antes de propor mudança.
+
+**Onde entraria:** `.opt` (CSS), `V.q7`/`V.email`/`V.name` (JS, autofoco).
+
+**Próximo passo:** auditoria + mockup quando o usuário quiser retomar.
+
+---
+
 ## Itens já aplicados (referência — não fazem parte do backlog, só contexto)
 
 | Transição | Mecanismo | Commit |
@@ -235,3 +330,4 @@ persuasão isolada.
 | T2 | Pulso tátil (`tap`) ao selecionar opção | `7e3ee4d` |
 | T3 | Janela de antecipação (900ms) em `rev5`/`rev8` | `4c4c1bd` |
 | T4 | Contador de compromisso `0/3`→`3/3` antes do checkout | `4ea3560` |
+| Mecanismo 02 | Goal-Gradient UI — marcos 25/50/75% na barra de progresso | `e934d8e` |
