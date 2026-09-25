@@ -421,9 +421,17 @@ alternativas honestas propostas (A/B/C) ou não implementar.
 
 ### 16 — Fricção progressiva
 
-Auditoria confirmou que o funil já está correto: `email` e `name` já são as duas últimas
-telas antes do resultado, bem depois de todas as perguntas de baixa fricção. Nada a
-construir.
+**Auditoria formal (2026-09-25):** mapeei as 21 telas do `FLOW` ([index.html:514](../quiz-groundwork/index.html)) por
+nível de fricção/sensibilidade:
+- Posições 1–17: só múltipla escolha, opinião e auto-avaliação — zero campo de texto livre
+  ou dado identificável
+- Posição 11 (`q7`, idade): único dado demográfico leve no meio do percurso — não
+  identifica ninguém sozinho
+- Posição 18 (`email`) e 19 (`name`): únicos campos de texto livre / PII do funil inteiro,
+  nas duas últimas telas antes do resultado (90% e 95% do percurso)
+
+**Veredito:** o funil já está 100% alinhado com o mecanismo. Nenhuma reordenação
+necessária.
 
 ### 17 — Tags de coautoria
 
