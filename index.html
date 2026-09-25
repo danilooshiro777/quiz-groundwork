@@ -833,6 +833,9 @@ function renderResult(){
       '</div>'+
       '<p style="margin-top:6px">You want '+esc(q8p)+', because '+esc(q4p)+', and you don’t have it yet because the '+M+' is in the way. That’s exactly what I built for you: your '+OA+'.</p></div>'+
 
+    '<div class="rsec"><div class="track" style="margin:0 0 6px"><div class="fill" id="yesFill" style="width:0%"></div></div>'+
+      '<p class="hint" style="margin:0" id="yesCount">0/3</p></div>'+
+
     '<div class="offer"><div class="rlabel">Checkout — not built here</div>'+
       '<span class="price">'+T.PRICE+'</span>'+
       '<p style="color:var(--muted);font-size:var(--fs-sm)">One-time. This is where the third-party checkout goes, with the two order bumps on the same screen. Price locked in <code>PRECIFICACAO_PRODUTO_PRINCIPAL.md</code>; the ladder is in <code>ESTEIRA_DE_OFERTAS_ARQUITETURA_FINAL.md</code>.</p></div>'+
@@ -847,7 +850,14 @@ function renderResult(){
     '<div class="rrow"><button class="back" id="again">Start over</button></div>'+
   '</aside></div>';
 
-  col.querySelectorAll(".ybtn").forEach(el=>el.onclick=()=>{el.setAttribute("aria-pressed","true");});
+  let yesCount=0;
+  col.querySelectorAll(".ybtn").forEach(el=>el.onclick=()=>{
+    if(el.getAttribute("aria-pressed")==="true") return;
+    el.setAttribute("aria-pressed","true");
+    yesCount++;
+    const fill=document.getElementById("yesFill"); if(fill) fill.style.width=(yesCount/3*100)+"%";
+    const cnt=document.getElementById("yesCount"); if(cnt) cnt.textContent=yesCount+"/3";
+  });
   document.getElementById("again").onclick=()=>{
     S.a={};S.name="";S.email="";S.age="";S.priming=null;go(0);
   };
