@@ -609,22 +609,44 @@ const V={
   },
   rev5(){
     col.className="col";
-    col.innerHTML=head("Reinforcement")+
-      '<div class="reveal">'+
+    const body='<div class="reveal">'+
       '<p class="sub">It might feel strange that we called that one. A lot of people feel the same way right here. But it’s the exact pattern we keep running into.</p>'+
       '<p class="big">Something here… we kind of knew you’d pick that one.</p>'+
       '<p class="sub">That’s not a coincidence. It’s the kind of thing that only lands if you’re actually living it.</p>'+
       '</div>'+navHTML("Continue");
-    wire();
+    if(window.matchMedia("(prefers-reduced-motion:reduce)").matches){
+      col.innerHTML=head("Reinforcement")+body; wire(); return;
+    }
+    col.innerHTML=head("Reinforcement")+
+      '<div class="tuning" id="tuningRow"><span class="bars"><i></i><i></i><i></i><i></i></span> Tuning in</div>'+
+      '<div id="revealSlot" style="opacity:0;transition:opacity .45s ease"></div>';
+    setTimeout(()=>{
+      const tuning=document.getElementById("tuningRow"); if(tuning) tuning.remove();
+      const slot=document.getElementById("revealSlot"); if(!slot) return;
+      slot.innerHTML=body;
+      requestAnimationFrame(()=>{slot.style.opacity="1";});
+      wire();
+    },900);
   },
   rev8(){
     col.className="col";
-    col.innerHTML=head("Reinforcement")+
-      '<div class="reveal">'+
+    const body='<div class="reveal">'+
       '<p class="big">That confirms what we’ve suspected since your very first answer.</p>'+
       '<p class="sub">And if we can see this much from a handful of answers, picture what happens when we pin down exactly what’s holding you back, and shut it off for good.</p>'+
       '</div>'+navHTML("Continue");
-    wire();
+    if(window.matchMedia("(prefers-reduced-motion:reduce)").matches){
+      col.innerHTML=head("Reinforcement")+body; wire(); return;
+    }
+    col.innerHTML=head("Reinforcement")+
+      '<div class="tuning" id="tuningRow"><span class="bars"><i></i><i></i><i></i><i></i></span> Tuning in</div>'+
+      '<div id="revealSlot" style="opacity:0;transition:opacity .45s ease"></div>';
+    setTimeout(()=>{
+      const tuning=document.getElementById("tuningRow"); if(tuning) tuning.remove();
+      const slot=document.getElementById("revealSlot"); if(!slot) return;
+      slot.innerHTML=body;
+      requestAnimationFrame(()=>{slot.style.opacity="1";});
+      wire();
+    },900);
   },
   q7(){
     col.className="col";
