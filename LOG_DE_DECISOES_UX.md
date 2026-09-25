@@ -214,19 +214,10 @@ versão real aplicada usa o valor sutil (1.5%) mesmo.
 
 ---
 
-### 2.6 — Revelação progressiva com efeito de máscara (blur)
+### 2.6 — Revelação progressiva com efeito de máscara (blur) — ver seção "Bloco 2" abaixo
 
-**Status:** 🔲 Pendente — mencionado como evolução do T3, mockup detalhado ainda não
-apresentado
-
-**Mecanismo:** trocar o fade de opacidade puro (aplicado no T3) por um blur→foco na
-transição de `rev5`/`rev8`.
-
-**Pedido original:** Módulo 2, item de "Progressive Reveal".
-
-**Onde entraria:** `rev5`, `rev8` (mesmas telas do T3).
-
-**Próximo passo:** detalhar mockup Antes/Depois quando o usuário quiser retomar esse item.
+**Status:** ✅ Aplicado (na versão corrigida) — commit `ddd1eb9`. Detalhes completos em
+"2026-09-25 — Bloco 2, item 12" mais abaixo neste arquivo.
 
 ---
 
@@ -365,6 +356,91 @@ de uma auditoria rápida de altura real dos `.opt`/inputs e teste de autofoco em
 
 ---
 
+---
+
+## 2026-09-25 — Bloco 2: Mecanismos 10 a 18 (veredito final)
+
+Contexto: pedido de mais 9 mecanismos, triagem completa feita, vários demonstrados ao vivo
+(inclusive os recusados, mostrados exatamente como pedidos, e depois os aprovados, também
+sem filtro, pra decisão informada). Resumo dos 9:
+
+| # | Mecanismo | Status | Commit |
+|---|---|---|---|
+| 10 | Alinhamento de drivers motivacionais (banner "system status: structural error") | 🚫 Rejeitado | — |
+| 11 | Cohort social proof ("300 profissionais hoje") | 🚫 Rejeitado | — |
+| 12 | Progressive reveal (blur) | ✅ Aplicado (versão corrigida) | `ddd1eb9` |
+| 13 | Dynamic competence chart (radar SVG) | ✅ Aplicado | `ddd1eb9` |
+| 14 | Endowed progress na `s0` (barra 15%) | ⚠️ Pendente — conceito ok, legenda original rejeitada | — |
+| 15 | Session capacity counter ("3/50 vagas") | 🚫 Rejeitado | — |
+| 16 | Fricção progressiva (ordem das perguntas) | ✅ Já compatível, sem mudança necessária | — |
+| 17 | Tags de coautoria | ✅ Aplicado | `ddd1eb9` |
+| 18 | Badges + persistência local | ⚠️ Pendente — bug real encontrado (ver abaixo) | — |
+
+### 10, 11, 15 — Rejeitados (mesma categoria: dado fabricado)
+
+Todos os três foram demonstrados ao vivo **exatamente como pedidos**, sem meu filtro, pra
+o usuário decidir com clareza:
+- **10:** banner fixo "System status: structural error active in your profile..." — não
+  depende de nenhuma resposta real, aparece igual pra qualquer pessoa.
+- **11:** mesmo problema do Bloco 1 item 2.1, nome diferente.
+- **15:** contador "Janelas de processamento imediato restantes: 3/50" — decrementa via
+  `setInterval` sem nenhuma base real; reseta pra 7 a cada reload, expondo a fabricação.
+
+Todos ficam fora por fabricarem estado/dado que não existe, mesmo sob aprovação.
+
+### 12 — Progressive reveal (blur) — história da correção
+
+**Primeira versão** (timer fixo, blur→foco automático em 450ms) foi identificada pelo
+usuário como sem sentido: "blur" deveria reter informação, mas um blur que se resolve
+sozinho sem nenhuma ação do usuário não retém nada — é só decoração com um nome
+científico emprestado (Zeigarnik) que não se aplicava de verdade.
+
+**Correção (o que foi aplicado):** o blur agora só se desfaz quando a pessoa clica em
+**"Reveal my read"** (texto aprovado pelo usuário) — um botão diferente do "Continue", que
+só aparece depois. Fluxo real: texto nasce borrado (ilegível de propósito) → pessoa marca
+tags opcionais (Mecanismo 17) → clica "Reveal my read" → blur desaparece → um botão
+"Continue" novo aparece → pessoa avança. Agora sim é Zeigarnik de verdade: a informação
+fica genuinamente retida até uma ação real.
+
+Aplicado em `rev5` (com tags) e `rev8` (sem tags, mesmo gate). Testado ao vivo nas duas
+telas, zero erro de console.
+
+### 13 — Dynamic Competence Chart
+
+Radar SVG com os 3 eixos-vilão (`concrete_lack`/`health_burnout`/`internal_block`),
+calculado 100% de `tally()` real, sem alterar a função. Rótulo aprovado: **"Your signal
+map so far"**. Aplicado em `r2`.
+
+### 14 — Endowed Progress — ainda pendente
+
+Conceito (barra nascer em 15%) seria aplicável, mas a legenda original pedida
+("Inicialização estrutural concluída") foi recusada por inventar um evento técnico falso
+pra justificar o número — mesma categoria dos itens 10/11/15, só que sobre o próprio
+progresso do usuário em vez de sobre terceiros. Aguardando o usuário escolher entre as
+alternativas honestas propostas (A/B/C) ou não implementar.
+
+### 16 — Fricção progressiva
+
+Auditoria confirmou que o funil já está correto: `email` e `name` já são as duas últimas
+telas antes do resultado, bem depois de todas as perguntas de baixa fricção. Nada a
+construir.
+
+### 17 — Tags de coautoria
+
+Combinado com o Mecanismo 12 (ver acima) — as tags "Mornings"/"Work calls"/"Late at
+night"/"Around family" sob a pergunta "When does it hit hardest?" (texto mantido como
+estava, aprovado pelo usuário sem mudança). Aplicado em `rev5`.
+
+### 18 — Badges + persistência — bug real encontrado, ainda pendente
+
+Demo ao vivo revelou que a implementação inicial **grava** no `localStorage` mas **não lê
+de volta** no boot — um reload zera os badges visualmente mesmo com dado salvo. Precisa de
+uma camada extra (ler o `localStorage` antes de calcular o estado inicial) antes de poder
+ir pro `index.html` real. Além disso, "badges" é um conceito novo que não existe no
+produto hoje — precisa definir quais existem antes de implementar.
+
+---
+
 ## Itens já aplicados (referência — não fazem parte do backlog, só contexto)
 
 | Transição | Mecanismo | Commit |
@@ -376,3 +452,6 @@ de uma auditoria rápida de altura real dos `.opt`/inputs e teste de autofoco em
 | Mecanismo 02 | Goal-Gradient UI — marcos 25/50/75% na barra de progresso | `e934d8e` |
 | Mecanismo 04 | `:active` scale (1.5%) nas opções de pergunta | `a92ae41` |
 | Mecanismo 01 | Toast de correlação real ("Something's coming through…") após Q4/Q7, sem redundância com rev5/rev8 | `a92ae41` |
+| Mecanismo 12 | Progressive reveal (blur), gated por ação real ("Reveal my read") | `ddd1eb9` |
+| Mecanismo 13 | Dynamic competence chart (radar SVG, dado real) | `ddd1eb9` |
+| Mecanismo 17 | Tags de coautoria em `rev5` | `ddd1eb9` |
