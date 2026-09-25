@@ -886,9 +886,10 @@ function correlationHint(){
   const answered=QKEYS.filter(k=>S.a[k]!==undefined&&S.a[k]!==null&&(!Array.isArray(S.a[k])||S.a[k].length));
   const axisCount={concrete_lack:0,health_burnout:0,internal_block:0};
   answered.forEach(k=>{
+    const q=Q[k]; if(!q) return; /* q7 e' campo livre (idade), sem opcoes pra cruzar eixo */
     const ans=S.a[k]; const ids=Array.isArray(ans)?ans:[ans];
     const hit=new Set();
-    ids.forEach(id=>{const o=Q[k].o.find(x=>x.id===id); if(o&&o.villain) hit.add(o.villain);});
+    ids.forEach(id=>{const o=q.o.find(x=>x.id===id); if(o&&o.villain) hit.add(o.villain);});
     hit.forEach(v=>axisCount[v]++);
   });
   const max=Math.max(...Object.values(axisCount));
