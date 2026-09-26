@@ -1,0 +1,57 @@
+# Mapa de Telas — Groundwork Funnel
+
+Inventário de tudo que pode renderizar em cada tela do `FLOW` ([index.html:514](index.html)),
+construído por auditoria estática do código (busca por todo `if(s==="...")` e toda função
+de tela). Objetivo: antes de propor um mecanismo novo numa tela, checar a linha dessa tela
+aqui — evita descobrir sobreposição só depois de já ter montado o mockup.
+
+**Como manter atualizado:** toda vez que um mecanismo novo for aplicado a uma tela, rodar
+`grep -n 's==="<tela>"' index.html` e `grep -n "^  <tela>(){" -A 20 index.html`, e
+atualizar a linha correspondente aqui.
+
+`FLOW = ["s0","q1","q2","q3","q4","r1","q5","rev5","q6","r2","q7","q8","rev8","q9","prime","r3","q10","load","email","name","result"]`
+
+| # | Tela | Conteúdo base | Mecanismos condicionais | Condição de disparo |
+|---|---|---|---|---|
+| 1 | `s0` | Intro + "Tap to start" | **Mecanismo 14** (barra 15% + "A head start, on us.") | Sempre |
+| 2 | `q1` | Pergunta 1/10 | **Mecanismo 02** (marcos 25/50/75% em `head()`), **Mecanismo 04** (`:active` scale), **T2** (pulso ao marcar) | Sempre (marcos dependem de `answeredCount()`) |
+| 3 | `q2` | Pergunta 2/10 | Mesmos de `q1` | — |
+| 4 | `q3` | Pergunta 3/10 (multi-select) | Mesmos de `q1` | — |
+| 5 | `q4` | Pergunta 4/10 | Mesmos de `q1` | — |
+| 6 | `r1` | Texto de reforço + selo "12,783 real accounts" | **Mecanismo 01** (toast de correlação) | `predictVillain()!=="internal_block"` E correlação real (`n>=2`) — dispara ~900ms depois de chegar |
+| 7 | `q5` | Pergunta 5/10 | Mesmos de `q1` | — |
+| 8 | `rev5` | Reveal "we kind of knew you'd pick that one" | **T3** (900ms "Tuning in"), **Mecanismo 12** (blur + "Reveal my read"), **Mecanismo 17** (tags "When does it hit hardest?") | Só existe se `predictVillain()==="internal_block"` E `q5` respondida ≠ "none" |
+| 9 | `q6` | Pergunta 6/10 | Mesmos de `q1` | — |
+| 10 | `r2` | Stat 97.87% | **Mecanismo 13** (radar de sinal, "Your signal map so far") | Sempre |
+| 11 | `q7` | Campo de idade (não é multi-choice) | **Mecanismo 02** (marcos, via `head()` em `V.q7()`) | — |
+| 12 | `q8` | Pergunta 8/10 | Mesmos de `q1` + **Mecanismo 01** (toast) | Toast: `predictPersona()===null` E correlação real |
+| 13 | `rev8` | Reveal "confirms what we've suspected" | **T3**, **Mecanismo 12** (blur + "Reveal my read", **sem** tags) | Só existe se persona prevista bater com a persona de `q8` |
+| 14 | `q9` | Pergunta 9/10 | Mesmos de `q1` | — |
+| 15 | `prime` | Priming (respiração/palavra) | Nenhum mecanismo extra | — |
+| 16 | `r3` | Citações acadêmicas | Nenhum mecanismo extra | — |
+| 17 | `q10` | Pergunta 10/10 | Mesmos de `q1` | — |
+| 18 | `load` | Animação de carregamento | Nenhum mecanismo extra (já tem a própria animação) | — |
+| 19 | `email` | Gate de e-mail | Nenhum mecanismo extra | — |
+| 20 | `name` | Gate de nome | Nenhum mecanismo extra | — |
+| 21 | `result` | Resultado final | **T4** (contador `0/3`→`3/3`) | Sempre |
+
+---
+
+## Conflitos conhecidos (ainda sem resolução)
+
+### `r1` — Mecanismo 01 (toast) vs. Mecanismo 10 (banner, ainda não aplicado)
+
+Se o Mecanismo 10 (banner "This takes about 3 minutes...") for pra `r1` sem nenhuma
+condição própria, ele vai coexistir com o toast do Mecanismo 01 sempre que a condição do
+toast também for verdadeira — dois elementos extras na mesma tela, que já é parte do
+trecho `r1→q5→rev5` sinalizado como potencialmente pesado (ver
+[LOG_MECANISMOS_PENDENTES.md](LOG_MECANISMOS_PENDENTES.md)).
+
+**Opções em aberto:**
+1. Deixar coexistir
+2. Tornar mutuamente exclusivos (mesma lógica de não-redundância já usada entre o toast e
+   `rev5`/`rev8`)
+3. Mover o Mecanismo 10 pra outra tela sem esse cruzamento (`r2` é a candidata mais limpa —
+   hoje só tem o Mecanismo 13, sem nenhum elemento dinâmico/condicional)
+
+**Status:** aguardando decisão do usuário.
