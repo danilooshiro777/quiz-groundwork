@@ -229,28 +229,11 @@ versão real aplicada usa o valor sutil (1.5%) mesmo.
 
 ---
 
-### 2.7 — Endowed Progress na tela inicial (`s0`)
+### 2.7 — Endowed Progress na tela inicial (`s0`) — ver seção "Bloco 2" abaixo
 
-**Status:** 🔲 Pendente — mockup detalhado ainda não apresentado
-
-**Mecanismo:** a barra de progresso nascer com um "bônus" inicial antes mesmo da primeira
-pergunta ser respondida (efeito de progresso dotado, Nunes & Drèze 2006).
-
-**Pedido original:** Módulo 3 — "Como configurar a barra de carregamento inicial para que
-o usuário comece com um bônus de progresso de inicialização?"
-
-**Observação importante levantada, ainda não resolvida:** esse mecanismo é eticamente mais
-suave que os itens 2.1/2.2 (não fabrica dado sobre terceiros, só reformula o que a barra do
-próprio usuário representa), mas exige uma decisão consciente: se a barra passa a mostrar
-um valor que não corresponde a perguntas de fato respondidas, isso precisa ser transparente
-o suficiente pra não virar, na prática, a mesma categoria de "número enganoso" — só que
-sobre o próprio progresso do usuário em vez de sobre terceiros. Vale alinhar isso antes de
-implementar.
-
-**Onde entraria:** tela `s0`, função `head()`/`.track`.
-
-**Próximo passo:** detalhar mockup Antes/Depois quando o usuário quiser retomar, incluindo
-a resposta pra essa ressalva ética.
+**Status:** ✅ Aplicado — commit `5c30e10`. Detalhes completos em "2026-09-25 — Bloco 2,
+item 14" mais abaixo neste arquivo (inclusive as opções A/B/C descartadas e o texto final
+"A head start, on us.").
 
 ---
 
