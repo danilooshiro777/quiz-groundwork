@@ -641,7 +641,7 @@ const V={
       const nextKey=QKEYS.find(k=>!(resumeSnapshot.a[k]!==undefined&&resumeSnapshot.a[k]!==null&&(!Array.isArray(resumeSnapshot.a[k])||resumeSnapshot.a[k].length)));
       const n=QKEYS.indexOf(nextKey)+1;
       col.innerHTML=
-        '<div class="resumeBanner"><p>Pick up where the signal left off — question '+n+'?</p>'+
+        '<div class="resumeBanner"><p>You were this close to the signal — pick up where you left off, question '+n+'?</p>'+
         '<div class="nav"><button class="back" id="resumeClear">Clear it and restart</button>'+
         '<button class="cta" id="resumeGo">Continue <span aria-hidden="true">→</span></button></div></div>';
       document.getElementById("resumeGo").onclick=()=>{
