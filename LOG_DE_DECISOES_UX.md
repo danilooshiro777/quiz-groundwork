@@ -370,7 +370,7 @@ sem filtro, pra decisão informada). Resumo dos 9:
 | 11 | Cohort social proof ("300 profissionais hoje") | 🚫 Rejeitado | — |
 | 12 | Progressive reveal (blur) | ✅ Aplicado (versão corrigida) | `ddd1eb9` |
 | 13 | Dynamic competence chart (radar SVG) | ✅ Aplicado | `ddd1eb9` |
-| 14 | Endowed progress na `s0` (barra 15%) | ⚠️ Pendente — conceito ok, legenda original rejeitada | — |
+| 14 | Endowed progress na `s0` (barra 15%) | ✅ Aplicado — legenda "A head start, on us." | `5c30e10` |
 | 15 | Session capacity counter ("3/50 vagas") | 🚫 Rejeitado | — |
 | 16 | Fricção progressiva (ordem das perguntas) | ✅ Já compatível, sem mudança necessária | — |
 | 17 | Tags de coautoria | ✅ Aplicado | `ddd1eb9` |
@@ -411,13 +411,25 @@ Radar SVG com os 3 eixos-vilão (`concrete_lack`/`health_burnout`/`internal_bloc
 calculado 100% de `tally()` real, sem alterar a função. Rótulo aprovado: **"Your signal
 map so far"**. Aplicado em `r2`.
 
-### 14 — Endowed Progress — ainda pendente
+### 14 — Endowed Progress
 
-Conceito (barra nascer em 15%) seria aplicável, mas a legenda original pedida
-("Inicialização estrutural concluída") foi recusada por inventar um evento técnico falso
+**Status:** ✅ Aplicado — commit `5c30e10`
+
+Conceito (barra nascer em 15%) foi aplicado, mas com a legenda original pedida
+("Inicialização estrutural concluída") **recusada** por inventar um evento técnico falso
 pra justificar o número — mesma categoria dos itens 10/11/15, só que sobre o próprio
-progresso do usuário em vez de sobre terceiros. Aguardando o usuário escolher entre as
-alternativas honestas propostas (A/B/C) ou não implementar.
+progresso do usuário em vez de sobre terceiros.
+
+**Texto final aprovado pelo usuário:** "A head start, on us." — reconhece que a pessoa já
+deu um passo real (abriu o link, chegou até ali) sem inventar nenhum processo técnico.
+
+**Implementação:** a tela `s0` (que antes não tinha nenhuma barra de progresso) ganhou uma
+barra `.track/.fill` nascendo em 15%, com a legenda logo abaixo. A partir daí, `head()`
+comprime a escala real de respostas (0–10) dentro dos 85% restantes da barra
+(`pct = 15 + (done/10)*85`), terminando em 100% quando as 10 perguntas são respondidas. Os
+marcos do Mecanismo 02 (25/50/75%) foram recalculados pra continuar marcando o progresso
+real de perguntas (não a posição visual comprimida). Testado ao vivo: com 1/10 respondida,
+barra em 23.5% — confere com a fórmula.
 
 ### 16 — Fricção progressiva
 
@@ -463,3 +475,4 @@ produto hoje — precisa definir quais existem antes de implementar.
 | Mecanismo 12 | Progressive reveal (blur), gated por ação real ("Reveal my read") | `ddd1eb9` |
 | Mecanismo 13 | Dynamic competence chart (radar SVG, dado real) | `ddd1eb9` |
 | Mecanismo 17 | Tags de coautoria em `rev5` | `ddd1eb9` |
+| Mecanismo 14 | Endowed Progress — barra nasce em 15% na `s0` ("A head start, on us.") | `5c30e10` |
