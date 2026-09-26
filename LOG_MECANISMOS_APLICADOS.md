@@ -178,6 +178,73 @@ radar de sinal, layout sem quebra, zero erro de console.
 
 ---
 
+## Mecanismo 18 — Badges de progresso real + persistência/retomada
+
+**Commit:** `0962489`
+
+**Histórico:** pedido 3x com nomes diferentes ("Persistent Data Sinking", "Owned Engagement
+Triggers"/Mecanismo 07, persistência do T4) — fundidos num único item pendente. Ficou
+bloqueado por (1) badges serem um conceito sem definição no produto e (2) um bug real
+encontrado numa demo: a implementação gravava no `localStorage` mas nunca lia de volta no
+boot, zerando o progresso visualmente a cada reload mesmo com dado salvo.
+
+**Texto final (fornecido pelo usuário via chat de copy, 2026-09-26):** 4 badges ligados a
+marcos reais de `answeredCount()` — nunca e-mail/nome, que o próprio chat de copy apontou
+como dado interno de sistema, não conquista da pessoa:
+
+| Marco | Badge | Toast |
+|---|---|---|
+| 25% das perguntas | Static Thinning | "Static thinning — 25% read." |
+| 50% das perguntas | Signal Tuning In | "Tuning in — 50% read." |
+| 75% das perguntas | Signal Coming Into Focus | "Coming into focus — 75% read." |
+| 100% das perguntas | Signal Read | "Signal read — diagnosis complete." |
+
+**Vocabulário evitado, por regra explícita do chat de copy:** nada de "lock/locked" (o
+produto já usa "Blocked Signal" pro problema — travar não pode soar como conquista) nem
+"clear/cleared" nos badges/toast (quem limpa o sinal é a oferta paga, não o quiz gratuito).
+
+**Onde dispara:** toast em tempo real, a cada resposta, calculado sobre `answeredCount()`
+real — nunca uma tela de recap. Dispara 1x por marco (`shownBadges`, um `Set` persistido).
+Toast reaproveita o mesmo componente visual do Mecanismo 01 (`#hintToast`); se os dois
+puderem disparar na mesma resposta, o badge tem prioridade (`toastBusy`) e o toast do
+Mecanismo 01 é adiado pro próximo gatilho elegível, sem marcar `hintShown`.
+
+**Bug corrigido:** boot agora lê o `localStorage` (`loadProgress()`) antes do primeiro
+`render()`, calcula quantas perguntas o snapshot salvo já tem respondidas, e só then decide
+se oferece retomada — nunca aplica o snapshot em `S` sem o usuário escolher.
+
+**Retomada — não é silenciosa (decisão explícita do chat de copy):** se existir progresso
+salvo incompleto (`0 < done < 10`), a tela `s0` troca o conteúdo padrão por um banner:
+> "Pick up where the signal left off — question {n}?"
+
+com botão **"Continue"** (aplica o snapshot em `S`, restaura `shownBadges`, pula direto pra
+próxima pergunta não respondida) e **"Clear it and restart"** (`clearProgress()`, `S` e
+`shownBadges` resetados, tela `s0` volta ao normal).
+
+**Limpeza automática:** `localStorage` é limpo no "Start over" (botão `again` em `result`) e
+assim que a tela `result` é alcançada — evita oferecer retomada de uma sessão já concluída.
+
+**Escopo cortado:** a persistência do contador `0/3→3/3` do T4 (um dos 3 pedidos originais)
+não fazia parte da especificação final e ficou de fora — ver
+[LOG_MECANISMOS_PENDENTES.md](LOG_MECANISMOS_PENDENTES.md).
+
+**Testado ao vivo:** servidor local, `?debug=1` — badge de 25% disparou exatamente ao
+responder a 3ª pergunta (`q3`), badge de 50% ao responder a 5ª (`q5`), `localStorage`
+confirmado gravando `{a, name, email, age, badges}` após cada resposta. Reload no meio do
+quiz mostrou o banner de retomada com o número de pergunta correto ("question 4"), "Continue"
+recolocou exatamente em `q4` sem re-disparar o badge de 25% já visto, e "Clear it and
+restart" voltou ao `s0` padrão com `localStorage` confirmado vazio. Zero erro de console em
+todos os passos.
+
+**Onde entrou:** `loadProgress()`/`saveProgress()`/`clearProgress()`/`computeDoneFrom()`
+(novas), `BADGES`, `shownBadges`, `resumeSnapshot` (novos), `checkBadges()` (nova),
+`showHintToast()` renomeada para `showToast()` com `toastBusy` adicionado, `s0()` (branch de
+retomada), `question()`/`V.q7` (chamadas a `checkBadges()`/`saveProgress()`), `render()`
+(limpeza ao chegar em `result`), botão `again` (limpeza ao reiniciar). `tally()` e as demais
+funções do motor de pontuação não foram alteradas.
+
+---
+
 ## Mecanismo 16 — Fricção Progressiva (auditoria, sem mudança de código)
 
 **Data:** 2026-09-25

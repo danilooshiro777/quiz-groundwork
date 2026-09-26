@@ -13,27 +13,27 @@ atualizar a linha correspondente aqui.
 
 | # | Tela | Conteúdo base | Mecanismos condicionais | Condição de disparo |
 |---|---|---|---|---|
-| 1 | `s0` | Intro + "Tap to start" | **Mecanismo 14** (barra 15% + "A head start, on us.") | Sempre |
-| 2 | `q1` | Pergunta 1/10 | **Mecanismo 02** (marcos 25/50/75% em `head()`), **Mecanismo 04** (`:active` scale), **T2** (pulso ao marcar) | Sempre (marcos dependem de `answeredCount()`) |
+| 1 | `s0` | Intro + "Tap to start" | **Mecanismo 14** (barra 15% + "A head start, on us."); **Mecanismo 18** (banner de retomada, substitui o conteúdo padrão) | Mecanismo 14 sempre; Mecanismo 18 só se existir `localStorage` com progresso incompleto (`0<done<10`) |
+| 2 | `q1` | Pergunta 1/10 | **Mecanismo 02** (marcos 25/50/75% em `head()`), **Mecanismo 04** (`:active` scale), **T2** (pulso ao marcar), **Mecanismo 18** (toast de badge) | Marcos/badge dependem de `answeredCount()`; badge dispara ao cruzar 25/50/75/100% |
 | 3 | `q2` | Pergunta 2/10 | Mesmos de `q1` | — |
 | 4 | `q3` | Pergunta 3/10 (multi-select) | Mesmos de `q1` | — |
 | 5 | `q4` | Pergunta 4/10 | Mesmos de `q1` | — |
-| 6 | `r1` | Texto de reforço + selo "12,783 real accounts" | **Mecanismo 01** (toast de correlação) | `predictVillain()!=="internal_block"` E correlação real (`n>=2`) — dispara ~900ms depois de chegar |
+| 6 | `r1` | Texto de reforço + selo "12,783 real accounts" | **Mecanismo 01** (toast de correlação) | `predictVillain()!=="internal_block"` E correlação real (`n>=2`) — dispara ~900ms depois de chegar. Cede o toast pro Mecanismo 18 se os dois disputarem o mesmo instante (guarda `toastBusy`; hoje nunca colide de fato, ver nota abaixo) |
 | 7 | `q5` | Pergunta 5/10 | Mesmos de `q1` | — |
 | 8 | `rev5` | Reveal "we kind of knew you'd pick that one" | **T3** (900ms "Tuning in"), **Mecanismo 12** (blur + "Reveal my read"), **Mecanismo 17** (tags "When does it hit hardest?") | Só existe se `predictVillain()==="internal_block"` E `q5` respondida ≠ "none" |
 | 9 | `q6` | Pergunta 6/10 | Mesmos de `q1` | — |
 | 10 | `r2` | Stat 97.87% | **Mecanismo 13** (radar de sinal, "Your signal map so far"), **Mecanismo 10** (status banner, "You're already through more than half of this...") | Sempre |
-| 11 | `q7` | Campo de idade (não é multi-choice) | **Mecanismo 02** (marcos, via `head()` em `V.q7()`) | — |
-| 12 | `q8` | Pergunta 8/10 | Mesmos de `q1` + **Mecanismo 01** (toast) | Toast: `predictPersona()===null` E correlação real |
+| 11 | `q7` | Campo de idade (não é multi-choice) | **Mecanismo 02** (marcos, via `head()` em `V.q7()`), **Mecanismo 18** (toast de badge, via `oninput`) | Mesma regra de marco dos demais `q*` |
+| 12 | `q8` | Pergunta 8/10 | Mesmos de `q1` + **Mecanismo 01** (toast) | Toast: `predictPersona()===null` E correlação real. Mesma regra de prioridade do Mecanismo 18 que em `r1` |
 | 13 | `rev8` | Reveal "confirms what we've suspected" | **T3**, **Mecanismo 12** (blur + "Reveal my read", **sem** tags) | Só existe se persona prevista bater com a persona de `q8` |
 | 14 | `q9` | Pergunta 9/10 | Mesmos de `q1` | — |
 | 15 | `prime` | Priming (respiração/palavra) | Nenhum mecanismo extra | — |
 | 16 | `r3` | Citações acadêmicas | Nenhum mecanismo extra | — |
-| 17 | `q10` | Pergunta 10/10 | Mesmos de `q1` | — |
+| 17 | `q10` | Pergunta 10/10 | Mesmos de `q1` (badge de 100% dispara aqui) | — |
 | 18 | `load` | Animação de carregamento | Nenhum mecanismo extra (já tem a própria animação) | — |
 | 19 | `email` | Gate de e-mail | Nenhum mecanismo extra | — |
 | 20 | `name` | Gate de nome | Nenhum mecanismo extra | — |
-| 21 | `result` | Resultado final | **T4** (contador `0/3`→`3/3`) | Sempre |
+| 21 | `result` | Resultado final | **T4** (contador `0/3`→`3/3`); **Mecanismo 18** limpa o `localStorage` de progresso ao chegar aqui (sem UI própria) | Sempre |
 
 ---
 
@@ -46,3 +46,12 @@ O Mecanismo 10 foi implementado em `r2`, não em `r1` (opção 3 das 3 avaliadas
 cruzamento. `r1` continua só com o toast do Mecanismo 01, sem mudança.
 
 Nenhum conflito ativo no momento.
+
+### Mecanismo 01 (toast) vs. Mecanismo 18 (toast de badge) — prevenido por design
+
+Os dois reaproveitam o mesmo elemento visual (`#hintToast`). Marcos do Mecanismo 18 batem em
+`done=3,5,8,10` (25/50/75/100% de 10 perguntas); os dois gatilhos do Mecanismo 01 batem em
+`done=4` (tela `r1`) e `done=7` (tela `q8`) — nenhum número coincide, então hoje os dois
+nunca disparam ao mesmo tempo. Ainda assim, o código tem uma guarda (`toastBusy`) pro caso
+de essa numeração mudar no futuro: o badge sempre tem prioridade, e o Mecanismo 01 adia
+pro próximo gatilho elegível em vez de simplesmente sumir.

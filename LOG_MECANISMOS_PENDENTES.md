@@ -79,33 +79,23 @@ visual sem nova palavra.
 
 ---
 
-## `localStorage` — persistência de progresso + badges (pedido 3x)
+## Persistência do contador `0/3→3/3` do T4 (escopo cortado do Mecanismo 18)
 
-**Pedidos originais (3 nomes diferentes, mesmo tema central):**
-- "Persistent Data Sinking" — salvar badges desbloqueados, pontos de seção e dados do
-  perfil, alimentando um mini painel persistente
-- "Owned Engagement Triggers" (Mecanismo 07) — salvar progresso incompleto pra retomar
-  exatamente de onde parou
-- Persistência cumulativa nos botões de confirmação do T4
+**Pedido original:** um dos 3 pedidos fundidos no Mecanismo 18 era "persistência cumulativa
+nos botões de confirmação do T4" — o contador de `result` sobreviver a um reload.
 
-**Parte sem ressalva ética:** salvar `S` (respostas reais) em `localStorage` pra sobreviver
-a um reload, e persistir o contador `0/3`→`3/3` do T4 entre sessões — funcionalidade real,
-sem nenhuma fabricação de dado.
+**Por que ficou de fora:** a especificação final que fechou o Mecanismo 18 (veredito do chat
+de copy, 2026-09-26) cobriu só os 4 badges de progresso + banner de retomada — não mencionou
+o T4. Além disso, o Mecanismo 18 aplicado limpa o `localStorage` assim que a tela `result` é
+alcançada (`clearProgress()` em `render()`), então mesmo que o contador fosse salvo, não
+sobreviveria a um reload feito depois do resultado carregado — precisaria de uma chave de
+storage separada, não a mesma usada pro progresso das perguntas.
 
-**Parte que precisa de definição:** "badges" é um conceito que não existe no produto hoje —
-precisa decidir quais existem, quantos, como se chamam, antes de implementar.
+**Onde entraria:** bloco `.yes` em `result`, função `renderResult()`.
 
-**Bug real encontrado numa demo (2026-09-25):** a primeira tentativa de implementação
-**grava** no `localStorage` mas **não lê de volta** no boot — um reload zera os badges
-visualmente mesmo com dado salvo (confirmado ao vivo: `localStorage.getItem(...)` mostrava
-`unlocked:true` antes do reload e `unlocked:false` depois, porque o cálculo do estado
-inicial ignora o que já estava salvo). Precisa de uma camada extra (ler o `localStorage`
-antes de calcular o estado inicial) antes de qualquer versão ir pro `index.html` real.
-
-**Onde entraria:** estado global `S`, boot do app, bloco `.yes` em `result`.
-
-**Próximo passo:** (1) definir os badges com o usuário, (2) corrigir a lógica de leitura
-antes de escrever, (3) mockup Antes/Depois final.
+**Próximo passo:** decidir se ainda faz sentido — o `result` de um HTML estático sem conta de
+usuário significa que "retomar a confirmação" só vale pra quem não fechou a aba, cenário
+estreito. Retomar só se o usuário quiser priorizar.
 
 ---
 
