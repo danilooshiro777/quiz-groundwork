@@ -49,13 +49,14 @@ na demo). Reconhecido como o mesmo item 10 com vocabulário técnico por cima e 
 pelo mesmo motivo — trocar o nome de "banner de erro fabricado" pra "baseline preditivo de
 modelo de risco" não muda o que o texto afirma pro usuário final.
 
-**Status atual (2026-09-26):** em reavaliação — usuário trouxe uma segunda proposta de
-texto ("This takes about 3 minutes. Unresolved noise compounds the longer it's left —
-finding it is the first step.") que passa no critério (não afirma detecção específica,
-usa a metáfora já estabelecida do produto). Ainda não implementada — pendente de decisão
-de posicionamento (conflito identificado com o Mecanismo 01 em `r1`, ver
-[LOG_MAPA_DE_TELAS.md](LOG_MAPA_DE_TELAS.md)). Quando implementada, deve migrar pra
-[LOG_MECANISMOS_APLICADOS.md](LOG_MECANISMOS_APLICADOS.md).
+**Status atual (2026-09-26):** resolvido — uma terceira proposta de texto ("You're already
+through more than half of this. Unresolved noise compounds the longer it's left — finding
+it is the first step.") passou no critério e foi implementada em `r2` (sem o conflito de
+`r1`). Detalhes completos em
+[LOG_MECANISMOS_APLICADOS.md](LOG_MECANISMOS_APLICADOS.md#mecanismo-10--status-banner-versão-final-corrigida).
+As duas versões abaixo (pedido original + reformulação "Predictive Risk Baseline") seguem
+recusadas permanentemente — nenhuma das duas vira a versão aplicada, que é um texto
+diferente.
 
 ---
 

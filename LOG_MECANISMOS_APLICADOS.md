@@ -146,6 +146,38 @@ concluída") foi recusada por inventar um evento técnico falso — ver
 
 ---
 
+## Mecanismo 10 — Status Banner (versão final, corrigida)
+
+**Commit:** `8ab45b6`
+
+**Histórico:** rejeitado duas vezes antes de chegar nessa versão — ver
+[LOG_MECANISMOS_REJEITADOS.md](LOG_MECANISMOS_REJEITADOS.md) pro pedido original
+("system status: structural error active") e a tentativa de reformulação sob o nome
+"Predictive Risk Baseline Placement", ambos recusados por afirmar um estado de sistema
+fabricado.
+
+**Texto final (fornecido pelo usuário, 2026-09-26):**
+> "You're already through more than half of this. Unresolved noise compounds the longer
+> it's left — finding it is the first step."
+
+**Por que passa no critério:** a primeira frase é um dado real e sempre verdadeiro na
+posição estrutural de `r2` no `FLOW` (6 de 10 perguntas já respondidas nesse ponto do
+percurso, fixo pra qualquer usuário que chegue até ali) — não depende de fabricar nada. A
+segunda frase reusa a metáfora "noise" já estabelecida no produto, sem afirmar detecção
+específica de nenhum estado novo.
+
+**Posicionamento:** `r2`, logo abaixo do `.chartCard` (Mecanismo 13) e acima do
+`navHTML("Continue")` — escolhida entre 3 opções por não ter nenhuma sobreposição com
+outro mecanismo condicional (diferente de `r1`, que já tem o toast do Mecanismo 01). Ver
+raciocínio completo em [LOG_MAPA_DE_TELAS.md](LOG_MAPA_DE_TELAS.md).
+
+**Testado ao vivo:** servidor local, `?debug=1`, tela `r2` — banner renderiza abaixo do
+radar de sinal, layout sem quebra, zero erro de console.
+
+**Onde entrou:** `.statusBanner` (CSS nova), string adicionada em `r2()`.
+
+---
+
 ## Mecanismo 16 — Fricção Progressiva (auditoria, sem mudança de código)
 
 **Data:** 2026-09-25

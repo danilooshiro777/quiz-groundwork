@@ -22,7 +22,7 @@ atualizar a linha correspondente aqui.
 | 7 | `q5` | Pergunta 5/10 | Mesmos de `q1` | — |
 | 8 | `rev5` | Reveal "we kind of knew you'd pick that one" | **T3** (900ms "Tuning in"), **Mecanismo 12** (blur + "Reveal my read"), **Mecanismo 17** (tags "When does it hit hardest?") | Só existe se `predictVillain()==="internal_block"` E `q5` respondida ≠ "none" |
 | 9 | `q6` | Pergunta 6/10 | Mesmos de `q1` | — |
-| 10 | `r2` | Stat 97.87% | **Mecanismo 13** (radar de sinal, "Your signal map so far") | Sempre |
+| 10 | `r2` | Stat 97.87% | **Mecanismo 13** (radar de sinal, "Your signal map so far"), **Mecanismo 10** (status banner, "You're already through more than half of this...") | Sempre |
 | 11 | `q7` | Campo de idade (não é multi-choice) | **Mecanismo 02** (marcos, via `head()` em `V.q7()`) | — |
 | 12 | `q8` | Pergunta 8/10 | Mesmos de `q1` + **Mecanismo 01** (toast) | Toast: `predictPersona()===null` E correlação real |
 | 13 | `rev8` | Reveal "confirms what we've suspected" | **T3**, **Mecanismo 12** (blur + "Reveal my read", **sem** tags) | Só existe se persona prevista bater com a persona de `q8` |
@@ -37,21 +37,12 @@ atualizar a linha correspondente aqui.
 
 ---
 
-## Conflitos conhecidos (ainda sem resolução)
+## Conflitos conhecidos
 
-### `r1` — Mecanismo 01 (toast) vs. Mecanismo 10 (banner, ainda não aplicado)
+### `r1` — Mecanismo 01 (toast) vs. Mecanismo 10 (banner) — resolvido em 2026-09-26
 
-Se o Mecanismo 10 (banner "This takes about 3 minutes...") for pra `r1` sem nenhuma
-condição própria, ele vai coexistir com o toast do Mecanismo 01 sempre que a condição do
-toast também for verdadeira — dois elementos extras na mesma tela, que já é parte do
-trecho `r1→q5→rev5` sinalizado como potencialmente pesado (ver
-[LOG_MECANISMOS_PENDENTES.md](LOG_MECANISMOS_PENDENTES.md)).
+O Mecanismo 10 foi implementado em `r2`, não em `r1` (opção 3 das 3 avaliadas — ver
+[LOG_OPCOES_DESCARTADAS.md](LOG_OPCOES_DESCARTADAS.md)), justamente pra evitar esse
+cruzamento. `r1` continua só com o toast do Mecanismo 01, sem mudança.
 
-**Opções em aberto:**
-1. Deixar coexistir
-2. Tornar mutuamente exclusivos (mesma lógica de não-redundância já usada entre o toast e
-   `rev5`/`rev8`)
-3. Mover o Mecanismo 10 pra outra tela sem esse cruzamento (`r2` é a candidata mais limpa —
-   hoje só tem o Mecanismo 13, sem nenhum elemento dinâmico/condicional)
-
-**Status:** aguardando decisão do usuário.
+Nenhum conflito ativo no momento.
