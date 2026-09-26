@@ -215,7 +215,14 @@ se oferece retomada — nunca aplica o snapshot em `S` sem o usuário escolher.
 
 **Retomada — não é silenciosa (decisão explícita do chat de copy):** se existir progresso
 salvo incompleto (`0 < done < 10`), a tela `s0` troca o conteúdo padrão por um banner:
-> "Pick up where the signal left off — question {n}?"
+> "You were this close to the signal — pick up where you left off, question {n}?"
+
+**Nota de revisão (2026-09-26):** o texto original do chat de copy era "Pick up where the
+signal left off — question {n}?". O usuário trouxe uma proposta alternativa ("We were on
+the verge of identifying the signal—pick up where you left off—question {n}?"), sinalizei
+que ficava redundante (duas formas de dizer "retomar" na mesma frase) e longa pra caixa do
+banner, sugeri uma versão enxuta, e o texto final acima foi o que o usuário escolheu — ver
+as três versões completas em [LOG_OPCOES_DESCARTADAS.md](LOG_OPCOES_DESCARTADAS.md).
 
 com botão **"Continue"** (aplica o snapshot em `S`, restaura `shownBadges`, pula direto pra
 próxima pergunta não respondida) e **"Clear it and restart"** (`clearProgress()`, `S` e
