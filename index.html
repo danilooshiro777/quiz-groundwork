@@ -537,8 +537,8 @@ function next(){
 }
 function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
 function head(label){
-  const done=answeredCount(), pct=done/10*100;
-  const ticks=[25,50,75].map(p=>'<span class="tick'+(pct>=p?' hit':'')+'" style="left:'+p+'%"></span>').join("");
+  const done=answeredCount(), frac=done/10, pct=15+frac*85;
+  const ticks=[25,50,75].map(p=>'<span class="tick'+(frac*100>=p?' hit':'')+'" style="left:'+(15+(p/100)*85)+'%"></span>').join("");
   return '<div class="meta"><span>'+label+'</span><span>'+(Q[FLOW[i]]?Q[FLOW[i]].sec:"Your result")+'</span></div>'+
          '<div class="track">'+ticks+'<div class="fill" style="width:'+pct+'%"></div></div>';
 }
@@ -585,7 +585,10 @@ function question(key){
 const V={
   s0(){
     col.className="col";
-    col.innerHTML='<div class="s0"><canvas id="noise"></canvas><div class="inner">'+
+    col.innerHTML=
+      '<div class="track" style="margin-bottom:8px"><div class="fill" style="width:15%"></div></div>'+
+      '<p class="hint" style="margin:0 0 22px">A head start, on us.</p>'+
+      '<div class="s0"><canvas id="noise"></canvas><div class="inner">'+
       '<div class="tuning"><span class="bars"><i></i><i></i><i></i><i></i></span> Tuning in</div>'+
       '<p>I have to tell you something before we start. I got stuck the same way you’re stuck. '+
       'There’s a question you probably haven’t asked yourself yet. I think you’ll know it the second you see it.</p>'+
