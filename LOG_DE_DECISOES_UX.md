@@ -130,11 +130,19 @@ de não fabricar dado sobre terceiros.
 **Atualização 2026-09-25:** no pedido do "Bloco 1" (Mecanismo 01), o usuário usou
 espontaneamente o mesmo exemplo auto-referente ("3 of your last 4 inputs correlate") —
 confirmou alinhamento com a alternativa proposta em vez do formato original (estatística de
-terceiros). Texto final entregue pelo usuário em `PROMPT_TOAST_CORRELACAO.md` (verbatim,
-"não reescrever, não parafrasear"): **"Something's coming through — {n} of your last {of}
-answers line up."** — evita as palavras "pattern" e "Noise" (já reservadas em outros pontos
-da copy) e qualquer rótulo estilo "Analysis:"/dashboard, pra manter o tom de leitura pessoal
-do resto do produto.
+terceiros).
+
+**3 variações apresentadas em mockup (descartadas em favor do texto final):**
+- A: "Analysis: {n} of your last {of} answers point the same way."
+- B: "Pattern noticed — {n} of {of} answers align."
+- C: "{n}/{of} answers are already telling the same story."
+
+O usuário levou essas 3 pra decidir em outro chat. Texto final entregue pelo usuário em
+`PROMPT_TOAST_CORRELACAO.md` (verbatim, "não reescrever, não parafrasear") — não é nenhuma
+das 3 acima, veio como veredito externo: **"Something's coming through — {n} of your last
+{of} answers line up."** — evita as palavras "pattern" e "Noise" (já reservadas em outros
+pontos da copy) e qualquer rótulo estilo "Analysis:"/dashboard, pra manter o tom de leitura
+pessoal do resto do produto.
 
 **Regra extra de não-redundância (definida pelo usuário):** o toast só dispara em `r1`
 (logo após `q4`) se `predictVillain()!=="internal_block"` — a única trilha que pode levar
@@ -395,9 +403,14 @@ usuário como sem sentido: "blur" deveria reter informação, mas um blur que se
 sozinho sem nenhuma ação do usuário não retém nada — é só decoração com um nome
 científico emprestado (Zeigarnik) que não se aplicava de verdade.
 
+**Opções apresentadas pro botão de liberar (descartadas em favor da escolhida):**
+- A: "Reveal my read" ← **escolhida**
+- B: "Unlock this"
+- C: "Show me"
+
 **Correção (o que foi aplicado):** o blur agora só se desfaz quando a pessoa clica em
-**"Reveal my read"** (texto aprovado pelo usuário) — um botão diferente do "Continue", que
-só aparece depois. Fluxo real: texto nasce borrado (ilegível de propósito) → pessoa marca
+**"Reveal my read"** (opção A, aprovada pelo usuário) — um botão diferente do "Continue",
+que só aparece depois. Fluxo real: texto nasce borrado (ilegível de propósito) → pessoa marca
 tags opcionais (Mecanismo 17) → clica "Reveal my read" → blur desaparece → um botão
 "Continue" novo aparece → pessoa avança. Agora sim é Zeigarnik de verdade: a informação
 fica genuinamente retida até uma ação real.
@@ -408,8 +421,14 @@ telas, zero erro de console.
 ### 13 — Dynamic Competence Chart
 
 Radar SVG com os 3 eixos-vilão (`concrete_lack`/`health_burnout`/`internal_block`),
-calculado 100% de `tally()` real, sem alterar a função. Rótulo aprovado: **"Your signal
-map so far"**. Aplicado em `r2`.
+calculado 100% de `tally()` real, sem alterar a função.
+
+**Opções apresentadas pro rótulo (descartadas em favor da escolhida):**
+- A: "Your signal map so far" ← **escolhida**
+- B: "Where your signal is strongest"
+- C: "Your read, mapped"
+
+Rótulo aprovado: **"Your signal map so far"** (opção A). Aplicado em `r2`.
 
 ### 14 — Endowed Progress
 
@@ -420,8 +439,15 @@ Conceito (barra nascer em 15%) foi aplicado, mas com a legenda original pedida
 pra justificar o número — mesma categoria dos itens 10/11/15, só que sobre o próprio
 progresso do usuário em vez de sobre terceiros.
 
-**Texto final aprovado pelo usuário:** "A head start, on us." — reconhece que a pessoa já
-deu um passo real (abriu o link, chegou até ali) sem inventar nenhum processo técnico.
+**Alternativas honestas propostas (descartadas em favor da opção final):**
+- A: sem legenda nenhuma — só a barra em 15%, sem texto (estilo LinkedIn)
+- B: "You already started"
+- C: "First step already taken"
+
+**Texto final aprovado pelo usuário:** "A head start, on us." — não veio de nenhuma das
+opções A/B/C acima; o usuário levou o resumo pra decidir em outro chat e trouxe esse texto
+como veredito. Reconhece que a pessoa já deu um passo real (abriu o link, chegou até ali)
+sem inventar nenhum processo técnico.
 
 **Implementação:** a tela `s0` (que antes não tinha nenhuma barra de progresso) ganhou uma
 barra `.track/.fill` nascendo em 15%, com a legenda logo abaixo. A partir daí, `head()`
