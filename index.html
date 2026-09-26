@@ -240,6 +240,10 @@
     z-index:22;max-width:88vw;text-align:center}
   .hintToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* ---- r2 status banner ---- */
+  .statusBanner{margin-top:18px;padding:14px 16px;border:1px solid var(--border-strong);
+    border-radius:var(--r-md);background:var(--surface-2);font-size:var(--fs-sm);color:var(--ink)}
+
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
   }
@@ -617,6 +621,7 @@ const V={
       '<p>of people who answer the way you did report the same thing: doing everything right, and still feeling like something invisible blocks the result. If that sounds too familiar to be a coincidence — that’s because it isn’t.</p>'+
       '</div>'+
       '<div class="chartCard"><div class="lbl">Your signal map so far</div>'+competenceChart()+'</div>'+
+      '<div class="statusBanner">You’re already through more than half of this. Unresolved noise compounds the longer it’s left — finding it is the first step.</div>'+
       navHTML("Continue");
     wire();
   },
