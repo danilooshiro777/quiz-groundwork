@@ -244,6 +244,11 @@
   .statusBanner{margin:18px 0 28px;padding:14px 16px;border:1px solid var(--border-strong);
     border-radius:var(--r-md);background:var(--surface-2);font-size:var(--fs-sm);color:var(--ink)}
 
+  /* ---- s0 resume banner (Mecanismo 18) ---- */
+  .resumeBanner{padding:20px 18px;border:1px solid var(--border-strong);border-radius:var(--r-md);
+    background:var(--surface-2);margin-bottom:22px}
+  .resumeBanner p{font-size:var(--fs-base);margin:0 0 18px}
+
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
   }
@@ -525,6 +530,48 @@ const QKEYS=["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10"];
 const col=document.getElementById("col");
 
 function answeredCount(){return QKEYS.filter(k=>S.a[k]!==undefined&&S.a[k]!==null&&(!Array.isArray(S.a[k])||S.a[k].length)).length;}
+function computeDoneFrom(aObj){return QKEYS.filter(k=>aObj[k]!==undefined&&aObj[k]!==null&&(!Array.isArray(aObj[k])||aObj[k].length)).length;}
+
+/* ---- Mecanismo 18: badges de progresso real + persistência/retomada ---- */
+const LS_KEY="groundwork_progress";
+function loadProgress(){
+  try{ const raw=localStorage.getItem(LS_KEY); if(!raw) return null; return JSON.parse(raw); }
+  catch(e){ return null; }
+}
+function saveProgress(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({a:S.a,name:S.name,email:S.email,age:S.age,badges:[...shownBadges]})); }
+  catch(e){}
+}
+function clearProgress(){
+  try{ localStorage.removeItem(LS_KEY); } catch(e){}
+}
+const BADGES=[
+  {pct:25, key:"static_thinning", toast:"Static thinning — 25% read."},
+  {pct:50, key:"tuning_in", toast:"Tuning in — 50% read."},
+  {pct:75, key:"coming_into_focus", toast:"Coming into focus — 75% read."},
+  {pct:100, key:"signal_read", toast:"Signal read — diagnosis complete."}
+];
+let shownBadges=new Set();
+function checkBadges(){
+  const done=answeredCount();
+  for(const b of BADGES){
+    const need=Math.ceil(QKEYS.length*b.pct/100);
+    if(done>=need && !shownBadges.has(b.key)){
+      shownBadges.add(b.key);
+      showToast(b.toast,2600);
+      break;
+    }
+  }
+}
+let resumeSnapshot=null;
+{
+  const saved=loadProgress();
+  if(saved && saved.a){
+    const done=computeDoneFrom(saved.a);
+    if(done>0 && done<QKEYS.length) resumeSnapshot=saved;
+  }
+}
+
 function go(n){ i=Math.max(0,Math.min(FLOW.length-1,n)); render(); }
 function next(){
   let n=i+1;
@@ -577,6 +624,7 @@ function question(key){
       set.has(id)?set.delete(id):set.add(id);
       S.a[key]=[...set];
     } else { S.a[key]=id; turnedOn=true; }
+    checkBadges(); saveProgress();
     question(key); wire();
     if(turnedOn){
       const tapped=col.querySelector('.opt[data-id="'+id+'"]');
@@ -589,6 +637,25 @@ function question(key){
 const V={
   s0(){
     col.className="col";
+    if(resumeSnapshot){
+      const nextKey=QKEYS.find(k=>!(resumeSnapshot.a[k]!==undefined&&resumeSnapshot.a[k]!==null&&(!Array.isArray(resumeSnapshot.a[k])||resumeSnapshot.a[k].length)));
+      const n=QKEYS.indexOf(nextKey)+1;
+      col.innerHTML=
+        '<div class="resumeBanner"><p>Pick up where the signal left off — question '+n+'?</p>'+
+        '<div class="nav"><button class="back" id="resumeClear">Clear it and restart</button>'+
+        '<button class="cta" id="resumeGo">Continue <span aria-hidden="true">→</span></button></div></div>';
+      document.getElementById("resumeGo").onclick=()=>{
+        S.a={...resumeSnapshot.a}; S.name=resumeSnapshot.name||""; S.email=resumeSnapshot.email||""; S.age=resumeSnapshot.age||"";
+        shownBadges=new Set(resumeSnapshot.badges||[]);
+        const idx=FLOW.indexOf(nextKey);
+        resumeSnapshot=null;
+        go(idx);
+      };
+      document.getElementById("resumeClear").onclick=()=>{
+        clearProgress(); resumeSnapshot=null; shownBadges=new Set(); render();
+      };
+      return;
+    }
     col.innerHTML=
       '<div class="track" style="margin-bottom:8px"><div class="fill" style="width:15%"></div></div>'+
       '<p class="hint" style="margin:0 0 22px">A head start, on us.</p>'+
@@ -691,7 +758,7 @@ const V={
       '<input type="number" id="age" min="16" max="99" placeholder="Your age" value="'+esc(S.age)+'">'+
       navHTML("Continue",!S.age);
     const inp=document.getElementById("age");
-    inp.oninput=()=>{S.age=inp.value;S.a.q7=inp.value||null;document.getElementById("go").disabled=!inp.value;};
+    inp.oninput=()=>{S.age=inp.value;S.a.q7=inp.value||null;document.getElementById("go").disabled=!inp.value;checkBadges();saveProgress();};
     wire();
   },
   prime(){
@@ -935,7 +1002,7 @@ function renderResult(){
     const cnt=document.getElementById("yesCount"); if(cnt) cnt.textContent=yesCount+"/3";
   });
   document.getElementById("again").onclick=()=>{
-    S.a={};S.name="";S.email="";S.age="";S.priming=null;hintShown=false;go(0);
+    S.a={};S.name="";S.email="";S.age="";S.priming=null;hintShown=false;clearProgress();shownBadges=new Set();go(0);
   };
 }
 function ybtn(n,txt){
@@ -958,14 +1025,15 @@ function correlationHint(){
   if(max<2) return null;
   return {n:max, of:answered.length};
 }
-let hintTimer=null;
-function showHintToast(text){
+let hintTimer=null, toastBusy=false;
+function showToast(text,ms){
   let el=document.getElementById("hintToast");
   if(!el){el=document.createElement("div");el.id="hintToast";el.className="hintToast";document.body.appendChild(el);}
   el.textContent=text;
   requestAnimationFrame(()=>el.classList.add("show"));
   clearTimeout(hintTimer);
-  hintTimer=setTimeout(()=>{el.classList.remove("show");},2600);
+  toastBusy=true;
+  hintTimer=setTimeout(()=>{el.classList.remove("show");toastBusy=false;},ms||2600);
 }
 let hintShown=false;
 function maybeShowHint(){
@@ -973,7 +1041,8 @@ function maybeShowHint(){
   const hint=correlationHint(); if(!hint) return;
   hintShown=true;
   setTimeout(()=>{
-    showHintToast("Something's coming through — "+hint.n+" of your last "+hint.of+" answers line up.");
+    if(toastBusy){ hintShown=false; return; } /* badge tem prioridade, T2 tenta de novo no proximo gatilho */
+    showToast("Something's coming through — "+hint.n+" of your last "+hint.of+" answers line up.",2600);
   },900);
 }
 
@@ -983,6 +1052,7 @@ function render(){
   window.scrollTo({top:0,behavior:"instant"});
   if(s==="r1"&&predictVillain()!=="internal_block") maybeShowHint();
   if(s==="q8"&&predictPersona()===null) maybeShowHint();
+  if(s==="result") clearProgress();
 }
 if(DEBUG){
   const jump=document.createElement("details");
