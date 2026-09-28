@@ -43,8 +43,28 @@ no pedido não o torna real — nenhuma fonte foi indicada até agora.
 
 **Onde entraria:** provavelmente `r2` (já usa `T.STAT`) ou `result`.
 
-**Próximo passo:** usuário confirmar se existe uma base de dados real de respostas
-anteriores, ou o item fica descartado por falta de fonte.
+**Mockup mostrado (2026-09-28, sem código no `index.html` real):** duas barras horizontais
+comparando "You: 97.87%" (o `T.STAT` que já existe) vs. "Sector historical average: 45%" —
+o número da média foi deixado propositalmente marcado como `⚠️ MOCKUP — numero fake` na
+demo, já que é exatamente o dado que falta. Ver print/demo em
+`preview_mecanismo_03.html` (scratchpad, não commitado).
+
+**Atualização importante — a trava pode ter um caminho de destravar agora:** desde que o
+Mecanismo 18.1 entrou no ar, toda pessoa que completa o quiz e dá e-mail já tem as
+respostas reais gravadas na coluna `answers` (jsonb) da tabela `leads` no Supabase. Com
+volume suficiente de linhas, dá pra calcular uma média real de verdade via uma query/função
+no banco — isso não existia como fonte antes do Mecanismo 18.1.
+
+**Por que ainda está pendente, não aplicado:** (1) o banco está vazio agora (limpamos os
+testes) — não tem volume nenhum de dado real ainda pra calcular média nenhuma; (2) falta
+decidir a partir de quantas respostas uma média fica "confiável" o suficiente pra mostrar
+sem parecer forçada; (3) falta decidir quem/o que calcula esse número (uma função no
+Postgres, rodando com que frequência) — nada disso foi desenhado ainda, só a possibilidade
+foi identificada.
+
+**Próximo passo:** esperar volume real de leads no Supabase, decidir o critério mínimo de
+confiabilidade, e então desenhar a função de cálculo — ou deixar descartado indefinidamente
+se o usuário preferir não usar esse dado voluntariamente coletado dessa forma.
 
 ---
 
