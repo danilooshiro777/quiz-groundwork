@@ -535,20 +535,20 @@ function computeDoneFrom(aObj){return QKEYS.filter(k=>aObj[k]!==undefined&&aObj[
 /* ---- Mecanismo 18.1: captura de lead (Supabase) pra recuperação por e-mail ---- */
 const SUPABASE_URL="https://uhendqwqvuosergjsmbc.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_MVT3DSj1BV9T1rrQTaDbbA_6Sk_Szrt";
-let leadSynced=false;
+let leadSyncChain=Promise.resolve();
 function syncLead(extra){
   if(!S.email) return;
-  const payload=Object.assign({ email:S.email, name:S.name||null, answers:S.a }, extra||{});
-  const headers={ "apikey":SUPABASE_ANON_KEY, "Content-Type":"application/json", "Prefer":"return=minimal" };
-  if(leadSynced){
-    fetch(SUPABASE_URL+"/rest/v1/leads?email=eq."+encodeURIComponent(S.email), { method:"PATCH", headers, body:JSON.stringify(payload) }).catch(()=>{});
-    return;
-  }
-  fetch(SUPABASE_URL+"/rest/v1/leads", { method:"POST", headers, body:JSON.stringify(payload) }).then(res=>{
-    if(res.ok){ leadSynced=true; return; }
-    /* email ja existe de uma sessao anterior -> cai pra update */
-    return fetch(SUPABASE_URL+"/rest/v1/leads?email=eq."+encodeURIComponent(S.email), { method:"PATCH", headers, body:JSON.stringify(payload) }).then(()=>{ leadSynced=true; });
-  }).catch(()=>{});
+  const payload=Object.assign({
+    p_email:S.email, p_name:S.name||null, p_answers:S.a,
+    p_completed:null, p_villain:null, p_persona:null
+  }, extra||{});
+  /* fila serial: cada chamada so sai depois da anterior terminar, evita corrida
+     entre telas adjacentes (ex: name->result, que disparam quase juntas) */
+  leadSyncChain=leadSyncChain.then(()=>fetch(SUPABASE_URL+"/rest/v1/rpc/upsert_lead", {
+    method:"POST",
+    headers:{ "apikey":SUPABASE_ANON_KEY, "Content-Type":"application/json" },
+    body:JSON.stringify(payload)
+  })).catch(()=>{});
 }
 
 /* ---- Mecanismo 18: badges de progresso real + persistência/retomada ---- */
@@ -1073,7 +1073,7 @@ function render(){
   window.scrollTo({top:0,behavior:"instant"});
   if(s==="r1"&&predictVillain()!=="internal_block") maybeShowHint();
   if(s==="q8"&&predictPersona()===null) maybeShowHint();
-  if(s==="result"){ clearProgress(); syncLead({completed:true, villain:villainWinner(), persona:personaWinner()}); }
+  if(s==="result"){ clearProgress(); syncLead({p_completed:true, p_villain:villainWinner(), p_persona:personaWinner()}); }
 }
 if(DEBUG){
   const jump=document.createElement("details");
