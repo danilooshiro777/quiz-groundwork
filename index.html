@@ -66,6 +66,7 @@
 
   .qtitle{font-size:var(--fs-2xl);margin-bottom:8px}
   .qhelp{color:var(--muted);font-size:var(--fs-sm);margin-bottom:28px}
+  .reliefKicker{color:var(--accent);font-size:var(--fs-sm);font-weight:600;margin-bottom:10px}
 
   .opts{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
   .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
@@ -624,18 +625,25 @@ function wire(){
 }
 
 /* ---------- renderers ---------- */
+/* Mecanismo 06: Cognitive Relief Framing, so q4/q5 */
+const RELIEF_KICKER={
+  q4:"Naming it is how the signal starts coming through.",
+  q5:"The ones you recognize stop running in the background."
+};
+const RELIEF_CTA={ q4:"Name it", q5:"Let it out" };
 function question(key){
   const q=Q[key], multi=!!q.multi;
   const cur=S.a[key]||(multi?[]:null);
   const isOn=id=>multi?cur.includes(id):cur===id;
   col.className="col";
   col.innerHTML=head("Question "+(QKEYS.indexOf(key)+1)+" of 10")+
+    (RELIEF_KICKER[key]?'<p class="reliefKicker">'+esc(RELIEF_KICKER[key])+'</p>':'')+
     '<h1 class="qtitle">'+esc(q.t)+'</h1>'+
     (q.help?'<p class="qhelp">'+esc(q.help)+'</p>':'<div style="height:20px"></div>')+
     '<div class="opts" role="group">'+q.o.map(o=>
       '<button class="opt'+(multi?" sq":"")+'" role="checkbox" aria-checked="'+isOn(o.id)+'" data-id="'+o.id+'">'+
       '<span class="dot"></span><span>'+esc(o.l)+'</span></button>').join("")+'</div>'+
-    navHTML(key==="q10"?"See my result":"Continue", multi?!cur.length:!cur);
+    navHTML(RELIEF_CTA[key]||(key==="q10"?"See my result":"Continue"), multi?!cur.length:!cur);
   col.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{
     const id=el.dataset.id;
     let turnedOn;

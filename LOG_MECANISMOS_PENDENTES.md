@@ -68,21 +68,6 @@ se o usuário preferir não usar esse dado voluntariamente coletado dessa forma.
 
 ---
 
-## Mecanismo 06 — Cognitive Relief Framing
-
-Reformular headers/chamadas pra posicionar o avanço do fluxo como "única via de alívio" de
-um ponto de atrito identificado.
-
-**Trava:** depende de texto novo (headers, CTAs) — cai na Trava de Copy. Precisa decidir
-se o usuário quer que eu proponha frases (sujeitas a aprovação) ou se fica só reorganização
-visual sem nova palavra.
-
-**Onde entraria:** headers de tela (`.qtitle`, `.qhelp`), possivelmente `q4`/`q5`.
-
-**Próximo passo:** usuário definir se topa discutir copy nova pra esse item.
-
----
-
 ## Persistência do contador `0/3→3/3` do T4 (escopo cortado do Mecanismo 18)
 
 **Pedido original:** um dos 3 pedidos fundidos no Mecanismo 18 era "persistência cumulativa

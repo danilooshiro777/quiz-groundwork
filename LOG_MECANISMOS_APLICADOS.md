@@ -379,6 +379,45 @@ manuais.
 
 ---
 
+## Mecanismo 06 — Cognitive Relief Framing
+
+**Data:** 2026-09-28
+
+**O quê:** em `q4` e `q5` — as duas perguntas mais introspectivas/pesadas do funil —, o
+avanço passa a ser enquadrado como "via de alívio" do que acabou de ser nomeado. Dois
+elementos novos por tela, nenhum toque em `Q`/`R`/`T`:
+- Uma linha nova (kicker) acima do título da pergunta.
+- O texto do botão de avançar, só nessas duas telas (nas demais continua "Continue").
+
+**Texto final (fornecido pelo usuário via chat de copy, 2026-09-28):**
+
+| Tela | Kicker | Botão |
+|---|---|---|
+| `q4` | "Naming it is how the signal starts coming through." | "Name it" |
+| `q5` | "The ones you recognize stop running in the background." | "Let it out" |
+
+**Por que esse texto exato (raciocínio do chat de copy):** "coming through" em `q4` reusa a
+mesma palavra já usada no toast de correlação do Mecanismo 01 ("Something's coming
+through..."), amarrando a experiência ao mesmo fio em vez de introduzir imagem nova no
+ponto mais pesado do quiz. "Running in the background" em `q5` mantém o tema de sinal/ruído
+sem usar "noise" (reservado aos 3 resultados finais: Cutoff/Overload/Origin Noise) nem
+"pattern" (reservado ao rótulo do resultado). Nenhuma das duas frases promete resolução —
+descrevem só o efeito imediato de nomear/reconhecer algo, nunca "limpar" o bloqueio (isso é
+entrega da oferta paga, não do quiz). Aplicado só em `q4`/`q5` de propósito — generalizar
+pra outras perguntas satura o efeito exatamente onde ele mais importa (maior risco de
+abandono).
+
+**Testado ao vivo:** servidor local, `?debug=1`. `q4` mostra o kicker e o botão "Name it";
+clique na opção aciona o Mecanismo 05 normalmente (auto-avanço pra `r1` sem interferência).
+`q5` mostra o kicker e o botão "Let it out". Zero erro de console.
+
+**Onde entrou:** `.reliefKicker` (CSS nova), `RELIEF_KICKER`/`RELIEF_CTA` (novas
+constantes), `question()` — kicker condicional acima de `.qtitle` e texto do botão
+condicional, ambos só disparando pra `key` em `RELIEF_KICKER`/`RELIEF_CTA`. Nenhuma mudança
+em `Q`, `R`, `T`, no motor de pontuação, ou em qualquer copy já existente.
+
+---
+
 ## Mecanismo 16 — Fricção Progressiva (auditoria, sem mudança de código)
 
 **Data:** 2026-09-25

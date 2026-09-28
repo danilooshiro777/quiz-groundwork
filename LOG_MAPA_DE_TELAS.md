@@ -17,9 +17,9 @@ atualizar a linha correspondente aqui.
 | 2 | `q1` | Pergunta 1/10 | **Mecanismo 02** (marcos 25/50/75% em `head()`), **Mecanismo 04** (`:active` scale), **T2** (pulso ao marcar), **Mecanismo 18** (toast de badge) | Marcos/badge dependem de `answeredCount()`; badge dispara ao cruzar 25/50/75/100% |
 | 3 | `q2` | Pergunta 2/10 | Mesmos de `q1` | — |
 | 4 | `q3` | Pergunta 3/10 (multi-select) | Mesmos de `q1` | — |
-| 5 | `q4` | Pergunta 4/10 | Mesmos de `q1` + **Mecanismo 05** (auto-avanço) | Auto-avanço: 360ms após clique em escolha única, sem `Continue` |
+| 5 | `q4` | Pergunta 4/10 | Mesmos de `q1` + **Mecanismo 05** (auto-avanço) + **Mecanismo 06** (kicker "Naming it is how the signal starts coming through." + botão "Name it") | Auto-avanço: 360ms após clique em escolha única, sem `Continue`. Mecanismo 06 sempre presente nessa tela |
 | 6 | `r1` | Texto de reforço + selo "12,783 real accounts" | **Mecanismo 01** (toast de correlação) | `predictVillain()!=="internal_block"` E correlação real (`n>=2`) — dispara ~900ms depois de chegar. Cede o toast pro Mecanismo 18 se os dois disputarem o mesmo instante (guarda `toastBusy`; hoje nunca colide de fato, ver nota abaixo) |
-| 7 | `q5` | Pergunta 5/10 | Mesmos de `q1` + **Mecanismo 05** (auto-avanço, atrasado pra 2.6s quando `toastBusy` — coincide com o badge de 50%) | — |
+| 7 | `q5` | Pergunta 5/10 | Mesmos de `q1` + **Mecanismo 05** (auto-avanço, atrasado pra 2.6s quando `toastBusy` — coincide com o badge de 50%) + **Mecanismo 06** (kicker "The ones you recognize stop running in the background." + botão "Let it out") | Mecanismo 06 sempre presente nessa tela |
 | 8 | `rev5` | Reveal "we kind of knew you'd pick that one" | **T3** (900ms "Tuning in"), **Mecanismo 12** (blur + "Reveal my read"), **Mecanismo 17** (tags "When does it hit hardest?") | Só existe se `predictVillain()==="internal_block"` E `q5` respondida ≠ "none" |
 | 9 | `q6` | Pergunta 6/10 | Mesmos de `q1` + **Mecanismo 05** (auto-avanço) | — |
 | 10 | `r2` | Stat 97.87% | **Mecanismo 13** (radar de sinal, "Your signal map so far"), **Mecanismo 10** (status banner, "You're already through more than half of this...") | Sempre |
