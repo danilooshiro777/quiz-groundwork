@@ -532,6 +532,25 @@ const col=document.getElementById("col");
 function answeredCount(){return QKEYS.filter(k=>S.a[k]!==undefined&&S.a[k]!==null&&(!Array.isArray(S.a[k])||S.a[k].length)).length;}
 function computeDoneFrom(aObj){return QKEYS.filter(k=>aObj[k]!==undefined&&aObj[k]!==null&&(!Array.isArray(aObj[k])||aObj[k].length)).length;}
 
+/* ---- Mecanismo 19: captura de lead (Supabase) pra recuperação por e-mail ---- */
+const SUPABASE_URL="https://uhendqwqvuosergjsmbc.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_MVT3DSj1BV9T1rrQTaDbbA_6Sk_Szrt";
+let leadSynced=false;
+function syncLead(extra){
+  if(!S.email) return;
+  const payload=Object.assign({ email:S.email, name:S.name||null, answers:S.a }, extra||{});
+  const headers={ "apikey":SUPABASE_ANON_KEY, "Content-Type":"application/json", "Prefer":"return=minimal" };
+  if(leadSynced){
+    fetch(SUPABASE_URL+"/rest/v1/leads?email=eq."+encodeURIComponent(S.email), { method:"PATCH", headers, body:JSON.stringify(payload) }).catch(()=>{});
+    return;
+  }
+  fetch(SUPABASE_URL+"/rest/v1/leads", { method:"POST", headers, body:JSON.stringify(payload) }).then(res=>{
+    if(res.ok){ leadSynced=true; return; }
+    /* email ja existe de uma sessao anterior -> cai pra update */
+    return fetch(SUPABASE_URL+"/rest/v1/leads?email=eq."+encodeURIComponent(S.email), { method:"PATCH", headers, body:JSON.stringify(payload) }).then(()=>{ leadSynced=true; });
+  }).catch(()=>{});
+}
+
 /* ---- Mecanismo 18: badges de progresso real + persistência/retomada ---- */
 const LS_KEY="groundwork_progress";
 function loadProgress(){
@@ -816,6 +835,7 @@ const V={
     const inp=document.getElementById("em");
     inp.oninput=()=>{S.email=inp.value;document.getElementById("go").disabled=!inp.value.includes("@");};
     wire();
+    document.getElementById("go").onclick=()=>{ syncLead(); next(); };
   },
   name(){
     col.className="col";
@@ -827,6 +847,7 @@ const V={
     const inp=document.getElementById("nm");
     inp.oninput=()=>{S.name=inp.value;document.getElementById("go").disabled=!inp.value.trim();};
     wire();
+    document.getElementById("go").onclick=()=>{ syncLead(); next(); };
   },
   result(){ renderResult(); }
 };
@@ -1052,7 +1073,7 @@ function render(){
   window.scrollTo({top:0,behavior:"instant"});
   if(s==="r1"&&predictVillain()!=="internal_block") maybeShowHint();
   if(s==="q8"&&predictPersona()===null) maybeShowHint();
-  if(s==="result") clearProgress();
+  if(s==="result"){ clearProgress(); syncLead({completed:true, villain:villainWinner(), persona:personaWinner()}); }
 }
 if(DEBUG){
   const jump=document.createElement("details");
