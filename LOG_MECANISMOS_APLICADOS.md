@@ -349,7 +349,7 @@ cada clique extra é uma chance a mais de a pessoa hesitar ou desistir.
 - **Manuais (sem auto-avanço):** `q1`, `q2`, `q3` (multi-select — nunca poderia ter
   auto-avanço, quebraria a seleção múltipla), `q10` (decisão explícita do usuário — servir
   de pausa deliberada antes do gate de e-mail/nome).
-- **Auto-avanço (360ms):** `q4`, `q5`, `q6`, `q8`, `q9`.
+- **Auto-avanço (900ms):** `q4`, `q5`, `q6`, `q8`, `q9`.
 
 **Por que `q1`–`q3` ficaram de fora (mudança de escopo, v1→v2):** a proposta original
 cobria toda pergunta de escolha única, incluindo `q1`/`q2`. O usuário pediu pra reconsiderar
@@ -358,24 +358,67 @@ pessoa ser jogada pra próxima pergunta antes de se situar no formato do quiz.
 
 **Conflito encontrado e corrigido (mesma sessão):** o toast do Mecanismo 18 (badges) e do
 Mecanismo 01 (correlação) é um elemento fixo (`#hintToast`) fora da área trocada por
-`render()` — sobrevive à troca de tela. Com 360ms fixos, isso causava sobreposição real em
-`q5` (badge de 50% mostra "Tuning in — 50% read." bem quando a tela troca pra `rev5`, que
-tem seu próprio indicador com o mesmo texto "Tuning in") e cortava o tempo de leitura em
-`q8`. Corrigido checando a flag `toastBusy`: se um toast acabou de disparar nessa resposta,
-o avanço espera 2.6s (duração do toast) em vez de 360ms. Ver detalhe completo em
+`render()` — sobrevive à troca de tela. Com um tempo fixo curto, isso causava sobreposição
+real em `q5` (badge de 50% mostra "Tuning in — 50% read." bem quando a tela troca pra
+`rev5`, que tem seu próprio indicador com o mesmo texto "Tuning in") e cortava o tempo de
+leitura em `q8`. Corrigido checando a flag `toastBusy`: se um toast acabou de disparar
+nessa resposta, o avanço espera 2.6s (duração do toast) em vez do tempo padrão. Ver
+detalhe completo em
 [LOG_MAPA_DE_TELAS.md](LOG_MAPA_DE_TELAS.md#q5q8--mecanismo-05-auto-avanço-vs-toast-mecanismo-0118--resolvido-em-2026-09-28).
 
 **Testado ao vivo:** servidor local, `?debug=1`. `q4` (sem toast nesse ponto): clique →
-360ms → avança pra `r1` sem precisar de "Continue". `q5` (badge de 50% disparado nessa
-resposta): clique → toast "Tuning in — 50% read." visível por 2.6s completos, sem a tela
-trocar por baixo → só então avança pra `rev5`, sem sobreposição de texto. `q1`/`q2`/`q3`
-confirmados manuais (opção marcada, "Continue" habilitado, sem avanço automático).
+avança pra `r1` sem precisar de "Continue". `q5` (badge de 50% disparado nessa resposta):
+clique → toast "Tuning in — 50% read." visível por 2.6s completos, sem a tela trocar por
+baixo → só então avança pra `rev5`, sem sobreposição de texto. `q1`/`q2`/`q3` confirmados
+manuais (opção marcada, "Continue" habilitado, sem avanço automático).
 
 **Onde entrou:** `AUTO_ADVANCE_FROM` (nova constante), `.opt.onclick` dentro de
-`question()` — `setTimeout(next, toastBusy?2600:360)` condicionado a
-`!multi && turnedOn && AUTO_ADVANCE_FROM.includes(key)`. Nenhuma mudança em `Q`/`R`/`T`,
-`tally()` ou telas de reforço/reveal (`r1`–`r3`, `rev5`, `rev8`), que continuam 100%
-manuais.
+`question()` — `setTimeout(next, ms)` condicionado a
+`!multi && turnedOn && !autoAdvanceOff && AUTO_ADVANCE_FROM.includes(key)`. Nenhuma
+mudança em `Q`/`R`/`T`, `tally()` ou telas de reforço/reveal (`r1`–`r3`, `rev5`, `rev8`),
+que continuam 100% manuais.
+
+---
+
+## Mecanismo 05.1 — Fill no botão + opt-out silencioso via "Back"
+
+**Data:** 2026-09-28
+
+**O quê:** dois ajustes ao Mecanismo 05, pedidos pelo usuário depois de ver a v1 (avanço em
+360ms sem feedback visual) ao vivo:
+
+1. **Fill no botão:** o botão de avançar (qualquer um, nas telas com auto-avanço) enche da
+   esquerda pra direita com um brilho claro por cima da cor normal, durando exatamente o
+   tempo até o avanço disparar. Dá a sensação de "carregando/pontuando" que o usuário pediu,
+   inspirada no contador `0/3→3/3` do T4 — mas implementada como preenchimento de tempo
+   (não contador cumulativo), já que aqui é clique único, não 3 confirmações distintas.
+2. **Tempo do auto-avanço subiu de 360ms → 900ms:** o valor original era rápido demais pro
+   fill ser percebido como preenchendo (era só um "flash") — nem a ferramenta de screenshot
+   do assistente conseguia capturar o meio da animação em 360ms, sinal de que o olho humano
+   também não teria essa chance. 900ms deixa o fill visível e ainda é bem mais rápido que um
+   ciclo manual de apertar um botão separado (~800ms-1.5s na prática).
+3. **Opt-out silencioso via "Back":** o primeiro clique em "Back", em qualquer tela do quiz,
+   desliga o auto-avanço pro resto da sessão — sem toast, sem aviso nenhum, sem elemento de
+   UI novo. Resolve a pergunta "e se a pessoa se sentir incomodada com a velocidade?" sem
+   precisar de um toggle de configuração (que contradiria o próprio objetivo do Mecanismo 05
+   de remover decisão) e sem depender de reação em tempo real durante o fill (testamos: 900ms
+   ainda é curto demais pra alguém decidir cancelar dentro da janela — por isso o desligamento
+   acontece via um clique feito *depois*, sem pressão de tempo).
+
+**Descartado no caminho:** uma primeira versão mostrava um toast "Auto-advance turned off —
+go at your own pace." ao desligar. O usuário pediu pra tirar — fica 100% silencioso.
+
+**Testado ao vivo, do zero em `s0`:** `Tap to start` → Q1/Q2/Q3 manuais → Q4 respondida →
+fill visível no botão "Name it" → avança sozinho pra `r1` em 900ms → clique em "Back" →
+volta pra Q4, **sem toast** → segue até Q5 → responde → fica parada, confirmando que o
+desligamento vale pro resto da sessão, não só na tela onde clicou Back. Zero erro de
+console.
+
+**Onde entrou:** `.ctaFill` (CSS nova), `navHTML()` (elemento `<span class="ctaFill">`
+adicionado dentro do botão), `autoAdvanceOff` (nova variável de sessão), `wire()` (Back
+seta `autoAdvanceOff=true` antes de navegar), `.opt.onclick` dentro de `question()`
+(anima o fill via `requestAnimationFrame` + `transitionDuration`, tempo padrão subiu pra
+900ms). Nenhuma mudança em `Q`/`R`/`T`.
 
 ---
 

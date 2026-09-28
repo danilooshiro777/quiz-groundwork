@@ -67,8 +67,17 @@ duas vezes a mesma frase sobrepostas por quase 1s. Em `q8`, o toast (badge de 75
 Mecanismo 01) mal teria tempo de aparecer antes da tela virar `rev8`.
 
 **Correção:** o auto-avanço passou a checar a flag `toastBusy` no momento do clique — se um
-toast acabou de disparar nessa resposta, o avanço espera 2.6s (duração do toast) em vez de
-360ms. Como `toastBusy` é compartilhado entre Mecanismo 01 e Mecanismo 18, a correção cobre
-os dois sem precisar tratar caso a caso. Testado ao vivo em `q5`: toast "Tuning in — 50%
-read." ficou visível pelos 2.6s completos, tela só trocou pra `rev5` depois — zero
-sobreposição de texto.
+toast acabou de disparar nessa resposta, o avanço espera 2.6s (duração do toast) em vez do
+tempo padrão. Como `toastBusy` é compartilhado entre Mecanismo 01 e Mecanismo 18, a
+correção cobre os dois sem precisar tratar caso a caso. Testado ao vivo em `q5`: toast
+"Tuning in — 50% read." ficou visível pelos 2.6s completos, tela só trocou pra `rev5`
+depois — zero sobreposição de texto.
+
+### Mecanismo 05.1 (fill + opt-out via Back) — mecanismo global, não por tela
+
+O fill no botão de avançar aparece em qualquer tela com auto-avanço ativo (`q4`, `q5`,
+`q6`, `q8`, `q9`). O opt-out (`autoAdvanceOff`) é ainda mais amplo: o botão "Back" existe
+em praticamente toda tela do `FLOW`, e o primeiro clique nele, em qualquer lugar, desliga o
+auto-avanço pro resto da sessão — não é uma condição por tela, é uma flag de sessão que a
+partir daquele ponto afeta todas as telas restantes com auto-avanço. Ver
+[LOG_MECANISMOS_APLICADOS.md](LOG_MECANISMOS_APLICADOS.md#mecanismo-051--fill-no-botão--opt-out-silencioso-via-back).
