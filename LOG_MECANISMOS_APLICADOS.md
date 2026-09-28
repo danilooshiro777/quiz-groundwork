@@ -254,7 +254,9 @@ funções do motor de pontuação não foram alteradas.
 
 ## Mecanismo 18.1 — Captura de lead via Supabase (recuperação por e-mail)
 
-**Commits:** `0962489`→ integração inicial · `7de0760` → correção da causa raiz do bug de RLS
+**Commits:** `0962489` → integração inicial · `7de0760` → 1ª tentativa de correção (incompleta,
+ver abaixo) · `29ce1d9` → renomeado de 19 pra 18.1 · `78df1a5` → correção final (função RPC +
+fila serial)
 
 **O quê:** assim que a pessoa digita um e-mail válido, grava `{email, name, answers}` numa
 tabela `leads` no Supabase (backend próprio, não é `localStorage`). Atualiza esse mesmo
@@ -287,28 +289,51 @@ pede o dado de volta**. Isso exige que o papel que está inserindo tenha visibil
 visitante conseguisse listar a tabela de leads pela API), **toda** transação de escrita
 morria nesse `RETURNING` interno, mesmo a INSERT em si sendo permitida.
 
-**A correção:** `Prefer: return=minimal` no header elimina a necessidade do `RETURNING`
-(confirmado via `curl`: `INSERT` simples com esse header retornou `201` sem exigir SELECT).
-Mas `UPSERT` via `on_conflict`/`resolution=merge-duplicates` **continua** exigindo SELECT
-mesmo com `return=minimal` (o Postgres precisa "enxergar" se já existe conflito pra decidir
-entre inserir ou atualizar). Solução final: abandonar `upsert()` do `supabase-js` e usar
-`fetch()` cru — primeira sincronização da sessão é um `POST` simples (insere), todas as
-seguintes são um `PATCH` filtrado por e-mail (`?email=eq....`, sem `ON CONFLICT`), com uma
-flag local `leadSynced` controlando qual dos dois usar. Isso preserva a trava de SELECT
-(anon nunca consegue ler a tabela) e funciona 100% com `return=minimal`.
+**1ª tentativa de correção (`7de0760`), incompleta:** `Prefer: return=minimal` no header
+elimina a necessidade do `RETURNING` num `INSERT` simples (confirmado via `curl`: retornou
+`201` sem exigir SELECT). Daí a ideia foi: primeira sincronização = `POST` simples (insere),
+seguintes = `PATCH` filtrado por e-mail (`?email=eq....`, sem `ON CONFLICT`, com flag local
+`leadSynced` controlando qual usar) — pra fugir do `UPSERT`/`ON CONFLICT`, que também exige
+SELECT pra resolver o conflito. **Isso pareceu funcionar** (testes rápidos via `curl`
+mostraram `204` de sucesso), mas um teste de confirmação mais completo pedido pelo usuário
+("pode confirmar que ficou tudo certo?") revelou o problema: **`UPDATE` sofre do mesmo mal
+que `INSERT`** — pra aplicar o filtro `email=eq....`, o Postgres também precisa de
+visibilidade de `SELECT` sobre a linha. Sem política de SELECT, o `PATCH` "não encontra"
+nenhuma linha pra atualizar, roda um update de 0 linhas, e **mesmo assim retorna `204`**
+(sucesso, sem erro nenhum) — silenciosamente não fazia nada. `name`, `completed`, `villain`
+ficavam sempre `null`/`false`, mesmo com todo o fluxo "funcionando" sem erro no console.
 
-**Armadilha durante o diagnóstico:** um teste de verificação via `curl` usando só o header
-`apikey` (sem `Authorization: Bearer`) pareceu mostrar a tabela com 0 linhas mesmo depois
-de inserts bem-sucedidos — quase gerou um alarme falso de "dado não está persistindo".
-Confirmado direto via SQL Editor que era erro de teste (faltou o header), não um bug novo.
+**Correção final (`78df1a5`):** criada uma função no Postgres, `upsert_lead(...)`, marcada
+`security definer` — roda com o privilégio de quem criou a função (não do `anon` que chama
+ela), então enxerga a tabela livremente por dentro, sem precisar de nenhuma política de
+SELECT/INSERT/UPDATE pra `anon`. A função faz o `INSERT ... ON CONFLICT (email) DO UPDATE`
+internamente. No lado do Supabase: `grant execute` dessa função pro `anon`/`authenticated`,
+e **revogados** os grants diretos de INSERT/UPDATE na tabela + removidas as políticas de
+RLS antigas — agora `anon` não consegue tocar na tabela `leads` de jeito nenhum, só chamar
+essa função específica (mais trancado que antes, não menos). No cliente: `syncLead()` só
+faz um `POST` pra `/rest/v1/rpc/upsert_lead`, sempre — sem branch de insert-vs-update,
+porque isso já é resolvido dentro da função.
 
-**Onde entrou:** `SUPABASE_URL`, `SUPABASE_ANON_KEY` (novas constantes), `syncLead()`
-(nova, reescrita), chamadas em `V.email`/`V.name` (no clique de "Continue") e em `render()`
-(ao chegar em `result`, com `completed:true, villain, persona`). SDK `@supabase/supabase-js`
-removido do `<head>` — não é mais necessário, tudo via `fetch()` nativo.
+**Bug 2, achado na mesma rodada de confirmação:** as telas `name` e `result` são adjacentes
+no `FLOW` (sem tela entre elas), então os dois `syncLead()` disparam com ~4ms de diferença
+— uma corrida real entre duas chamadas concorrentes na mesma linha, que intermitentemente
+deixava o `completed:true` do resultado ser sobrescrito. Corrigido com uma fila serial
+(`leadSyncChain`, uma promise encadeada) — cada chamada só sai depois que a anterior
+terminou, garantindo a ordem independente de timing de rede.
 
-**Testado ao vivo:** fluxo completo e-mail → nome, `POST` retornando `201`, `PATCH`
-retornando `204`, registros confirmados via SQL direto no painel.
+**Armadilha durante o diagnóstico (não é bug, foi erro de teste meu):** uma verificação via
+`curl` usando só o header `apikey` (sem `Authorization: Bearer`) mostrou a tabela com 0
+linhas mesmo depois de inserts bem-sucedidos — quase virou um alarme falso de "dado não
+persiste". Confirmado via SQL Editor que era só o header faltando, não um bug novo.
+
+**Onde entrou:** `SUPABASE_URL`, `SUPABASE_ANON_KEY` (novas constantes), `syncLead()` e
+`leadSyncChain` (reescritas), chamadas em `V.email`/`V.name` e em `render()` (ao chegar em
+`result`). SDK `@supabase/supabase-js` removido — tudo via `fetch()` nativo. No banco:
+função `public.upsert_lead()` (nova), grants/políticas antigas da tabela `leads` revogados.
+
+**Testado ao vivo, duas vezes seguidas, com verificação de rede detalhada:** fluxo completo
+e-mail → nome → resultado, confirmando via `service_role` no SQL Editor que `name`,
+`villain`, `persona` e `completed` chegam certos **em toda execução**, não só às vezes.
 
 ---
 
