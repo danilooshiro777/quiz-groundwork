@@ -17,19 +17,19 @@ atualizar a linha correspondente aqui.
 | 2 | `q1` | Pergunta 1/10 | **Mecanismo 02** (marcos 25/50/75% em `head()`), **Mecanismo 04** (`:active` scale), **T2** (pulso ao marcar), **Mecanismo 18** (toast de badge) | Marcos/badge dependem de `answeredCount()`; badge dispara ao cruzar 25/50/75/100% |
 | 3 | `q2` | Pergunta 2/10 | Mesmos de `q1` | — |
 | 4 | `q3` | Pergunta 3/10 (multi-select) | Mesmos de `q1` | — |
-| 5 | `q4` | Pergunta 4/10 | Mesmos de `q1` | — |
+| 5 | `q4` | Pergunta 4/10 | Mesmos de `q1` + **Mecanismo 05** (auto-avanço) | Auto-avanço: 360ms após clique em escolha única, sem `Continue` |
 | 6 | `r1` | Texto de reforço + selo "12,783 real accounts" | **Mecanismo 01** (toast de correlação) | `predictVillain()!=="internal_block"` E correlação real (`n>=2`) — dispara ~900ms depois de chegar. Cede o toast pro Mecanismo 18 se os dois disputarem o mesmo instante (guarda `toastBusy`; hoje nunca colide de fato, ver nota abaixo) |
-| 7 | `q5` | Pergunta 5/10 | Mesmos de `q1` | — |
+| 7 | `q5` | Pergunta 5/10 | Mesmos de `q1` + **Mecanismo 05** (auto-avanço, atrasado pra 2.6s quando `toastBusy` — coincide com o badge de 50%) | — |
 | 8 | `rev5` | Reveal "we kind of knew you'd pick that one" | **T3** (900ms "Tuning in"), **Mecanismo 12** (blur + "Reveal my read"), **Mecanismo 17** (tags "When does it hit hardest?") | Só existe se `predictVillain()==="internal_block"` E `q5` respondida ≠ "none" |
-| 9 | `q6` | Pergunta 6/10 | Mesmos de `q1` | — |
+| 9 | `q6` | Pergunta 6/10 | Mesmos de `q1` + **Mecanismo 05** (auto-avanço) | — |
 | 10 | `r2` | Stat 97.87% | **Mecanismo 13** (radar de sinal, "Your signal map so far"), **Mecanismo 10** (status banner, "You're already through more than half of this...") | Sempre |
-| 11 | `q7` | Campo de idade (não é multi-choice) | **Mecanismo 02** (marcos, via `head()` em `V.q7()`), **Mecanismo 18** (toast de badge, via `oninput`) | Mesma regra de marco dos demais `q*` |
-| 12 | `q8` | Pergunta 8/10 | Mesmos de `q1` + **Mecanismo 01** (toast) | Toast: `predictPersona()===null` E correlação real. Mesma regra de prioridade do Mecanismo 18 que em `r1` |
+| 11 | `q7` | Campo de idade (não é multi-choice) | **Mecanismo 02** (marcos, via `head()` em `V.q7()`), **Mecanismo 18** (toast de badge, via `oninput`) | Mesma regra de marco dos demais `q*`. **Fora do Mecanismo 05** — não é escolha única via `question()` |
+| 12 | `q8` | Pergunta 8/10 | Mesmos de `q1` + **Mecanismo 01** (toast) + **Mecanismo 05** (auto-avanço, atrasado pra 2.6s quando `toastBusy` — coincide com o badge de 75% e/ou o toast do Mecanismo 01) | Toast: `predictPersona()===null` E correlação real. Mesma regra de prioridade do Mecanismo 18 que em `r1` |
 | 13 | `rev8` | Reveal "confirms what we've suspected" | **T3**, **Mecanismo 12** (blur + "Reveal my read", **sem** tags) | Só existe se persona prevista bater com a persona de `q8` |
-| 14 | `q9` | Pergunta 9/10 | Mesmos de `q1` | — |
+| 14 | `q9` | Pergunta 9/10 | Mesmos de `q1` + **Mecanismo 05** (auto-avanço) | — |
 | 15 | `prime` | Priming (respiração/palavra) | Nenhum mecanismo extra | — |
 | 16 | `r3` | Citações acadêmicas | Nenhum mecanismo extra | — |
-| 17 | `q10` | Pergunta 10/10 | Mesmos de `q1` (badge de 100% dispara aqui) | — |
+| 17 | `q10` | Pergunta 10/10 | Mesmos de `q1` (badge de 100% dispara aqui). **Fora do Mecanismo 05** — decisão explícita do usuário de manter manual | — |
 | 18 | `load` | Animação de carregamento | Nenhum mecanismo extra (já tem a própria animação) | — |
 | 19 | `email` | Gate de e-mail | **Mecanismo 18.1** (grava lead no Supabase, sem UI própria) | Ao clicar "Continue" com e-mail válido |
 | 20 | `name` | Gate de nome | **Mecanismo 18.1** (atualiza o lead com o nome, sem UI própria) | Ao clicar "Continue" com nome preenchido |
@@ -55,3 +55,20 @@ Os dois reaproveitam o mesmo elemento visual (`#hintToast`). Marcos do Mecanismo
 nunca disparam ao mesmo tempo. Ainda assim, o código tem uma guarda (`toastBusy`) pro caso
 de essa numeração mudar no futuro: o badge sempre tem prioridade, e o Mecanismo 01 adia
 pro próximo gatilho elegível em vez de simplesmente sumir.
+
+### `q5`/`q8` — Mecanismo 05 (auto-avanço) vs. toast (Mecanismo 01/18) — resolvido em 2026-09-28
+
+**Achado durante a implementação do Mecanismo 05:** o toast (`#hintToast`) é anexado ao
+`document.body`, fora da área que `render()` substitui — então ele sobrevive à troca de
+tela. Com auto-avanço fixo em 360ms, isso criava dois problemas reais: em `q5`, o badge de
+50% mostra o texto **"Tuning in — 50% read."** exatamente quando a tela troca pra `rev5`,
+que tem seu próprio indicador T3 com o mesmo texto **"Tuning in"** (bolinhas animadas) —
+duas vezes a mesma frase sobrepostas por quase 1s. Em `q8`, o toast (badge de 75% ou
+Mecanismo 01) mal teria tempo de aparecer antes da tela virar `rev8`.
+
+**Correção:** o auto-avanço passou a checar a flag `toastBusy` no momento do clique — se um
+toast acabou de disparar nessa resposta, o avanço espera 2.6s (duração do toast) em vez de
+360ms. Como `toastBusy` é compartilhado entre Mecanismo 01 e Mecanismo 18, a correção cobre
+os dois sem precisar tratar caso a caso. Testado ao vivo em `q5`: toast "Tuning in — 50%
+read." ficou visível pelos 2.6s completos, tela só trocou pra `rev5` depois — zero
+sobreposição de texto.

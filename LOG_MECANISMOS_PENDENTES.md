@@ -68,22 +68,6 @@ se o usuário preferir não usar esse dado voluntariamente coletado dessa forma.
 
 ---
 
-## Mecanismo 05 — Frictionless Kinetic Flow (auto-avanço)
-
-Auto-avanço de tela após seleção em perguntas de escolha única (latência sub-180ms),
-removendo o botão "Continue" redundante.
-
-**Observação:** só pode se aplicar a perguntas `multi:false` — em multi-select (`q3`) o
-auto-avanço quebraria a possibilidade de marcar mais de uma opção. Precisa de mockup
-separando os dois casos.
-
-**Onde entraria:** `question()`, perguntas de escolha única (`q1`, `q2`, `q4`, `q5`, `q6`,
-`q8`, `q9`).
-
-**Próximo passo:** mockup Antes/Depois quando o usuário quiser retomar.
-
----
-
 ## Mecanismo 06 — Cognitive Relief Framing
 
 Reformular headers/chamadas pra posicionar o avanço do fluxo como "única via de alívio" de

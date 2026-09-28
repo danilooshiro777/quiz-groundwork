@@ -337,6 +337,48 @@ e-mail → nome → resultado, confirmando via `service_role` no SQL Editor que 
 
 ---
 
+## Mecanismo 05 — Frictionless Kinetic Flow (auto-avanço)
+
+**Data:** 2026-09-28
+
+**O quê:** ao marcar uma opção em pergunta de escolha única, a tela avança sozinha,
+sem precisar clicar em "Continue". Baseado no Fogg Behavior Model / redução de fricção —
+cada clique extra é uma chance a mais de a pessoa hesitar ou desistir.
+
+**Escopo (v2, refinado a partir de uma v1 mais ampla):**
+- **Manuais (sem auto-avanço):** `q1`, `q2`, `q3` (multi-select — nunca poderia ter
+  auto-avanço, quebraria a seleção múltipla), `q10` (decisão explícita do usuário — servir
+  de pausa deliberada antes do gate de e-mail/nome).
+- **Auto-avanço (360ms):** `q4`, `q5`, `q6`, `q8`, `q9`.
+
+**Por que `q1`–`q3` ficaram de fora (mudança de escopo, v1→v2):** a proposta original
+cobria toda pergunta de escolha única, incluindo `q1`/`q2`. O usuário pediu pra reconsiderar
+("e se depois da Q3 entrasse o auto avanço?") — manter o início do funil manual evita a
+pessoa ser jogada pra próxima pergunta antes de se situar no formato do quiz.
+
+**Conflito encontrado e corrigido (mesma sessão):** o toast do Mecanismo 18 (badges) e do
+Mecanismo 01 (correlação) é um elemento fixo (`#hintToast`) fora da área trocada por
+`render()` — sobrevive à troca de tela. Com 360ms fixos, isso causava sobreposição real em
+`q5` (badge de 50% mostra "Tuning in — 50% read." bem quando a tela troca pra `rev5`, que
+tem seu próprio indicador com o mesmo texto "Tuning in") e cortava o tempo de leitura em
+`q8`. Corrigido checando a flag `toastBusy`: se um toast acabou de disparar nessa resposta,
+o avanço espera 2.6s (duração do toast) em vez de 360ms. Ver detalhe completo em
+[LOG_MAPA_DE_TELAS.md](LOG_MAPA_DE_TELAS.md#q5q8--mecanismo-05-auto-avanço-vs-toast-mecanismo-0118--resolvido-em-2026-09-28).
+
+**Testado ao vivo:** servidor local, `?debug=1`. `q4` (sem toast nesse ponto): clique →
+360ms → avança pra `r1` sem precisar de "Continue". `q5` (badge de 50% disparado nessa
+resposta): clique → toast "Tuning in — 50% read." visível por 2.6s completos, sem a tela
+trocar por baixo → só então avança pra `rev5`, sem sobreposição de texto. `q1`/`q2`/`q3`
+confirmados manuais (opção marcada, "Continue" habilitado, sem avanço automático).
+
+**Onde entrou:** `AUTO_ADVANCE_FROM` (nova constante), `.opt.onclick` dentro de
+`question()` — `setTimeout(next, toastBusy?2600:360)` condicionado a
+`!multi && turnedOn && AUTO_ADVANCE_FROM.includes(key)`. Nenhuma mudança em `Q`/`R`/`T`,
+`tally()` ou telas de reforço/reveal (`r1`–`r3`, `rev5`, `rev8`), que continuam 100%
+manuais.
+
+---
+
 ## Mecanismo 16 — Fricção Progressiva (auditoria, sem mudança de código)
 
 **Data:** 2026-09-25
