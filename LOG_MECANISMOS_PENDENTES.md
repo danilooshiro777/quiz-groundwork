@@ -88,15 +88,3 @@ estreito. Retomar só se o usuário quiser priorizar.
 
 ---
 
-## Mecanismos 08/09 — Matriz de Simplicidade de Fogg
-
-Uma ação por tela (já é assim hoje), cards com no mínimo 56px de altura, autofoco
-automático em campos de input, eliminação de scroll.
-
-**Observação:** parte disso já pode estar OK (o funil já é decisão-por-tela). Precisa de
-auditoria rápida de altura real dos `.opt`/inputs e teste de autofoco em `q7` (idade),
-`email`, `name` antes de propor mudança.
-
-**Onde entraria:** `.opt` (CSS), `V.q7`/`V.email`/`V.name` (JS, autofoco).
-
-**Próximo passo:** auditoria + mockup quando o usuário quiser retomar.

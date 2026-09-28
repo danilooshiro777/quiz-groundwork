@@ -483,3 +483,30 @@ sob a pergunta "When does it hit hardest?" — texto mantido como estava, sem mu
 Clicáveis, alternam estado (`.tagChip.on`), opcionais.
 
 **Onde entrou:** `rev5` (não está em `rev8`).
+
+---
+
+## Mecanismos 08/09 — Matriz de Simplicidade de Fogg (auditoria + autofoco)
+
+**Data:** 2026-09-28
+
+**Auditoria feita ao vivo, medindo o DOM real** (desktop e viewport mobile ~375px):
+
+| Critério | Resultado |
+|---|---|
+| Uma ação por tela | ✅ Já era assim — nenhuma mudança |
+| Cards `.opt` ≥ 56px de altura | ✅ Medido: 60-87px em todas as perguntas, incluindo `q4` (6 opções) e `q3` (multi, 5 opções) — nenhuma mudança |
+| Sem scroll | ✅ Testado em `q3`/`q4` no viewport mobile mais apertado — nenhuma tela rola |
+| Autofoco em campos de input | ❌ Gap real, corrigido — ver abaixo |
+
+**O quê (única mudança aplicada):** `q7` (idade), `email` e `name` agora focam
+automaticamente no campo assim que a tela carrega — no celular, o teclado já abre direto,
+sem precisar tocar no campo primeiro. Antes, `document.activeElement` ficava em `BODY` nas
+três telas.
+
+**Testado ao vivo:** `?debug=1`, pulando direto pra `q7`, `email` e `name` — `activeElement`
+confirmado como `age`/`em`/`nm` respectivamente em todas as três, cursor piscando e contorno
+de foco visível no campo. Zero erro de console.
+
+**Onde entrou:** `inp.focus()` adicionado em `V.q7()`, `V.email()`, `V.name()`, logo após o
+`oninput`. Nenhuma mudança em `Q`/`R`/`T` ou em CSS (`.opt` já estava dentro do padrão).

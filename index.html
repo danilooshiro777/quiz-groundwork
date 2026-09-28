@@ -801,6 +801,7 @@ const V={
       navHTML("Continue",!S.age);
     const inp=document.getElementById("age");
     inp.oninput=()=>{S.age=inp.value;S.a.q7=inp.value||null;document.getElementById("go").disabled=!inp.value;checkBadges();saveProgress();};
+    inp.focus();
     wire();
   },
   prime(){
@@ -857,6 +858,7 @@ const V={
       navHTML("Continue",!S.email);
     const inp=document.getElementById("em");
     inp.oninput=()=>{S.email=inp.value;document.getElementById("go").disabled=!inp.value.includes("@");};
+    inp.focus();
     wire();
     document.getElementById("go").onclick=()=>{ syncLead(); next(); };
   },
@@ -869,6 +871,7 @@ const V={
       navHTML("See my result",!S.name);
     const inp=document.getElementById("nm");
     inp.oninput=()=>{S.name=inp.value;document.getElementById("go").disabled=!inp.value.trim();};
+    inp.focus();
     wire();
     document.getElementById("go").onclick=()=>{ syncLead(); next(); };
   },
