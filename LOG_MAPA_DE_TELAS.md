@@ -31,9 +31,9 @@ atualizar a linha correspondente aqui.
 | 16 | `r3` | Citações acadêmicas | Nenhum mecanismo extra | — |
 | 17 | `q10` | Pergunta 10/10 | Mesmos de `q1` (badge de 100% dispara aqui) | — |
 | 18 | `load` | Animação de carregamento | Nenhum mecanismo extra (já tem a própria animação) | — |
-| 19 | `email` | Gate de e-mail | Nenhum mecanismo extra | — |
-| 20 | `name` | Gate de nome | Nenhum mecanismo extra | — |
-| 21 | `result` | Resultado final | **T4** (contador `0/3`→`3/3`); **Mecanismo 18** limpa o `localStorage` de progresso ao chegar aqui (sem UI própria) | Sempre |
+| 19 | `email` | Gate de e-mail | **Mecanismo 18.1** (grava lead no Supabase, sem UI própria) | Ao clicar "Continue" com e-mail válido |
+| 20 | `name` | Gate de nome | **Mecanismo 18.1** (atualiza o lead com o nome, sem UI própria) | Ao clicar "Continue" com nome preenchido |
+| 21 | `result` | Resultado final | **T4** (contador `0/3`→`3/3`); **Mecanismo 18** limpa o `localStorage` de progresso ao chegar aqui (sem UI própria); **Mecanismo 18.1** marca o lead como `completed:true` com `villain`/`persona` (sem UI própria) | Sempre |
 
 ---
 

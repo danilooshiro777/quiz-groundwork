@@ -252,6 +252,66 @@ funções do motor de pontuação não foram alteradas.
 
 ---
 
+## Mecanismo 18.1 — Captura de lead via Supabase (recuperação por e-mail)
+
+**Commits:** `0962489`→ integração inicial · `7de0760` → correção da causa raiz do bug de RLS
+
+**O quê:** assim que a pessoa digita um e-mail válido, grava `{email, name, answers}` numa
+tabela `leads` no Supabase (backend próprio, não é `localStorage`). Atualiza esse mesmo
+registro a cada tela seguinte (`name`, `result`, com `villain`/`persona`/`completed`).
+Objetivo: recuperação via e-mail marketing de quem abandona o quiz depois de dar o e-mail
+mas antes de terminar — o Mecanismo 18 (local) não resolve isso porque não sai do
+navegador da própria pessoa.
+
+**Por que numerado como 18.1 e não 19:** é uma extensão direta do Mecanismo 18 (mesma
+motivação — não perder progresso/contato da pessoa) só que com backend real em vez de
+`localStorage`. O número 19 ficou reservado pra um mecanismo futuro diferente.
+
+**A novela do RLS (vale a pena registrar, custou ~3h de investigação):** toda tentativa de
+`insert`/`upsert` na tabela `leads` via API (`anon`/`sb_publishable_` key) falhava com
+`"new row violates row-level security policy"` (`42501`, HTTP 401) — mesmo com a política
+de RLS mais liberada possível (`for insert to public with check (true)`), mesmo com todos
+os `grants` corretos, mesmo rodando `set role anon; insert...` direto no SQL Editor sem
+erro nenhum. Testado com as duas gerações de chave (legada JWT e `sb_publishable_` nova),
+via `curl` e via `supabase-js` real no navegador, em **dois projetos Supabase diferentes**
+(um recriado do zero) — erro idêntico nos dois. `service_role` (que ignora RLS) funcionava
+perfeitamente, isolando o problema especificamente na resolução do papel `anon`.
+
+**Causa raiz real, achada por fora (usuário trouxe a pista de um resumo de vídeo/fórum):**
+o PostgREST monta toda query de `INSERT`/`UPSERT` com uma cláusula `RETURNING *` implícita
+por baixo dos panos (confirmado direto no log do Postgres) — **mesmo quando o cliente não
+pede o dado de volta**. Isso exige que o papel que está inserindo tenha visibilidade de
+`SELECT` sobre a linha, mesmo só pra devolver o resultado internamente. Como a tabela
+`leads` nunca teve política de `SELECT` pra `anon` (decisão consciente, ver
+[LOG_OPCOES_DESCARTADAS.md](LOG_OPCOES_DESCARTADAS.md) — não queríamos que qualquer
+visitante conseguisse listar a tabela de leads pela API), **toda** transação de escrita
+morria nesse `RETURNING` interno, mesmo a INSERT em si sendo permitida.
+
+**A correção:** `Prefer: return=minimal` no header elimina a necessidade do `RETURNING`
+(confirmado via `curl`: `INSERT` simples com esse header retornou `201` sem exigir SELECT).
+Mas `UPSERT` via `on_conflict`/`resolution=merge-duplicates` **continua** exigindo SELECT
+mesmo com `return=minimal` (o Postgres precisa "enxergar" se já existe conflito pra decidir
+entre inserir ou atualizar). Solução final: abandonar `upsert()` do `supabase-js` e usar
+`fetch()` cru — primeira sincronização da sessão é um `POST` simples (insere), todas as
+seguintes são um `PATCH` filtrado por e-mail (`?email=eq....`, sem `ON CONFLICT`), com uma
+flag local `leadSynced` controlando qual dos dois usar. Isso preserva a trava de SELECT
+(anon nunca consegue ler a tabela) e funciona 100% com `return=minimal`.
+
+**Armadilha durante o diagnóstico:** um teste de verificação via `curl` usando só o header
+`apikey` (sem `Authorization: Bearer`) pareceu mostrar a tabela com 0 linhas mesmo depois
+de inserts bem-sucedidos — quase gerou um alarme falso de "dado não está persistindo".
+Confirmado direto via SQL Editor que era erro de teste (faltou o header), não um bug novo.
+
+**Onde entrou:** `SUPABASE_URL`, `SUPABASE_ANON_KEY` (novas constantes), `syncLead()`
+(nova, reescrita), chamadas em `V.email`/`V.name` (no clique de "Continue") e em `render()`
+(ao chegar em `result`, com `completed:true, villain, persona`). SDK `@supabase/supabase-js`
+removido do `<head>` — não é mais necessário, tudo via `fetch()` nativo.
+
+**Testado ao vivo:** fluxo completo e-mail → nome, `POST` retornando `201`, `PATCH`
+retornando `204`, registros confirmados via SQL direto no painel.
+
+---
+
 ## Mecanismo 16 — Fricção Progressiva (auditoria, sem mudança de código)
 
 **Data:** 2026-09-25

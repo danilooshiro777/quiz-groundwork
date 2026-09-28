@@ -532,7 +532,7 @@ const col=document.getElementById("col");
 function answeredCount(){return QKEYS.filter(k=>S.a[k]!==undefined&&S.a[k]!==null&&(!Array.isArray(S.a[k])||S.a[k].length)).length;}
 function computeDoneFrom(aObj){return QKEYS.filter(k=>aObj[k]!==undefined&&aObj[k]!==null&&(!Array.isArray(aObj[k])||aObj[k].length)).length;}
 
-/* ---- Mecanismo 19: captura de lead (Supabase) pra recuperação por e-mail ---- */
+/* ---- Mecanismo 18.1: captura de lead (Supabase) pra recuperação por e-mail ---- */
 const SUPABASE_URL="https://uhendqwqvuosergjsmbc.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_MVT3DSj1BV9T1rrQTaDbbA_6Sk_Szrt";
 let leadSynced=false;
