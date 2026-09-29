@@ -168,7 +168,7 @@
   /* ---- gates ---- */
   input[type=email],input[type=text],input[type=number]{
     width:100%;padding:15px 16px;border:1px solid var(--border-strong);border-radius:var(--r-sm);
-    background:var(--surface);color:var(--ink);font:inherit;margin-bottom:14px}
+    background:var(--surface);color:var(--ink);font:inherit;font-size:16px;margin-bottom:14px}
   input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 
   /* ---- result ---- */
@@ -264,7 +264,7 @@
 <div class="shell">
   <header class="topbar">
     <div class="brand"><span class="mark">◍</span><span id="brandName">Groundwork</span></div>
-    <span class="refbadge">Groundwork build — Trilho 1, vocabulário atualizado</span>
+    <span class="refbadge" id="refbadge" hidden>Groundwork build — Trilho 1, vocabulário atualizado</span>
   </header>
   <main class="stage"><div class="col" id="col"></div></main>
 </div>
@@ -1102,6 +1102,7 @@ function render(){
   if(s==="result"){ clearProgress(); syncLead({p_completed:true, p_villain:villainWinner(), p_persona:personaWinner()}); }
 }
 if(DEBUG){
+  document.getElementById("refbadge").hidden=false;
   const jump=document.createElement("details");
   jump.className="jump";
   const summary=document.createElement("summary");

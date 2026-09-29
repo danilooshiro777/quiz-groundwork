@@ -510,3 +510,37 @@ de foco visível no campo. Zero erro de console.
 
 **Onde entrou:** `inp.focus()` adicionado em `V.q7()`, `V.email()`, `V.name()`, logo após o
 `oninput`. Nenhuma mudança em `Q`/`R`/`T` ou em CSS (`.opt` já estava dentro do padrão).
+
+---
+
+## Auditoria de otimização mobile (pós Mecanismos 08/09)
+
+**Data:** 2026-09-29
+
+Usuário pediu uma auditoria adicional de mobile porque o tráfego vai ser segmentado pra
+quem está usando celular. Checando o código-fonte e medindo ao vivo em viewport estreito
+(320px, tipo iPhone SE), o funil já tinha boa base: meta viewport certa (com
+`viewport-fit=cover` + `env(safe-area-inset-*)` pra notch), tipos de input corretos
+(`email`/`number`, abrem o teclado certo), toques generosos (`.opt` mede 60-87px), e já
+existia um breakpoint `@media(max-width:600px)`. Dois problemas reais encontrados e
+corrigidos:
+
+**1. Zoom indesejado no iOS ao focar input.** Os inputs herdavam a fonte do body (14px,
+via `font:inherit`) — o Safari do iPhone dá zoom automático quando o campo focado tem fonte
+menor que 16px. Ficou mais urgente depois do autofoco (Mecanismos 08/09): agora o zoom
+dispararia assim que a tela `q7`/`email`/`name` carregasse, sem nem precisar tocar.
+**Corrigido:** fonte fixada em `16px` nesses inputs. Testado ao vivo: `getComputedStyle`
+confirma `16px` no campo `age`.
+
+**2. Selo de build vazava pra fora da tela em mobile estreito.** `.refbadge` ("Groundwork
+build — Trilho 1, vocabulário atualizado" no cabeçalho) não tinha truncamento nem
+escondia em telas pequenas — cortava visualmente em 320px. Usuário confirmou que é um
+rótulo interno de controle de versão, não deveria aparecer pro usuário final — **passou a
+ficar visível só com `?debug=1`**, junto do menu "Screens". Testado ao vivo: sem
+`?debug=1` o cabeçalho fica limpo (só logo); com `?debug=1`, selo e "Screens" aparecem
+juntos.
+
+**Onde entrou:** `input[type=email],input[type=text],input[type=number]` (CSS,
+`font-size:16px` adicionado), `#refbadge` (HTML, ganhou `id` + `hidden` por padrão),
+bloco `if(DEBUG)` (JS, `document.getElementById("refbadge").hidden=false`). Nenhuma
+mudança em `Q`/`R`/`T`.
