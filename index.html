@@ -555,6 +555,20 @@ function syncLead(extra){
   })).catch(()=>{});
 }
 
+/* ---- Telemetria de funil (Mecanismo 23/24): abandono por pergunta, 100% anonimo ---- */
+let TID=localStorage.getItem("gw_tid");
+if(!TID){ TID=crypto.randomUUID(); localStorage.setItem("gw_tid",TID); }
+const loggedScreens=new Set();
+function logFunnelEvent(screen){
+  if(DEBUG||loggedScreens.has(screen)) return;
+  loggedScreens.add(screen);
+  fetch(SUPABASE_URL+"/rest/v1/rpc/log_funnel_event", {
+    method:"POST",
+    headers:{ "apikey":SUPABASE_ANON_KEY, "Content-Type":"application/json" },
+    body:JSON.stringify({p_session_id:TID, p_screen:screen})
+  }).catch(()=>{});
+}
+
 /* ---- Mecanismo 18: badges de progresso real + persistência/retomada ---- */
 const LS_KEY="groundwork_progress";
 function loadProgress(){
@@ -1097,6 +1111,7 @@ function render(){
   const s=FLOW[i];
   if(Q[s]&&s!=="q7") question(s); else V[s]();
   window.scrollTo({top:0,behavior:"instant"});
+  logFunnelEvent(s);
   if(s==="r1"&&predictVillain()!=="internal_block") maybeShowHint();
   if(s==="q8"&&predictPersona()===null) maybeShowHint();
   if(s==="result"){ clearProgress(); syncLead({p_completed:true, p_villain:villainWinner(), p_persona:personaWinner()}); }

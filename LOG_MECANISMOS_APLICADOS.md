@@ -544,3 +544,51 @@ juntos.
 `font-size:16px` adicionado), `#refbadge` (HTML, ganhou `id` + `hidden` por padrão),
 bloco `if(DEBUG)` (JS, `document.getElementById("refbadge").hidden=false`). Nenhuma
 mudança em `Q`/`R`/`T`.
+
+---
+
+## Mecanismos 23/24 — Telemetria de funil (abandono por pergunta), 100% anônima
+
+**Data:** 2026-09-29
+
+**Contexto:** pedido veio junto com um prompt maior propondo 4 "mecanismos" (21-24). Os
+itens 21 (microcopy de reatância fabricando uma funcionalidade que não existe) e 22
+(embaralhamento de perguntas pra explorar recompensa variável/compulsão) foram recusados —
+ver [LOG_MECANISMOS_REJEITADOS.md](LOG_MECANISMOS_REJEITADOS.md). O item 19/20 ficou em
+aberto, aguardando esclarecimento sobre se existe conteúdo real por trás de uma "checagem
+recorrente". Só 23/24 (telemetria) foi levado adiante — usuário confirmou explicitamente
+("Vamos resolver a telemetria 23/24").
+
+**O quê:** cada tela do `FLOW` dispara um evento anônimo (uma vez por sessão, não duplica
+se a pessoa for e voltar) pra uma tabela nova e separada da `leads` — sem e-mail, nome,
+respostas ou qualquer PII. Com volume, dá pra rodar uma query tipo "quantas sessões
+distintas chegaram em cada tela" e ver exatamente onde as pessoas abandonam.
+
+**Arquitetura (Supabase, mesmo padrão comprovado do Mecanismo 18.1):**
+- Tabela `public.funnel_events` (`id`, `session_id` uuid aleatório gerado no navegador,
+  `screen` text, `created_at`) — RLS ligado, **sem** política de SELECT/INSERT direta pro
+  `anon`.
+- Função `public.log_funnel_event(p_session_id, p_screen)`, `security definer`, único
+  caminho de escrita — grants diretos na tabela revogados pro `anon`/`authenticated`.
+- `session_id` gerado uma vez por navegador (`crypto.randomUUID()`, guardado em
+  `localStorage` como `gw_tid`) — não tem ligação com e-mail/nome, nunca cruza com a tabela
+  `leads` pela API.
+- Evento dispara uma vez por tela por sessão (`loggedScreens`, um `Set` em memória) —
+  evita contar duplicado se a pessoa for e voltar.
+- **Bloqueado quando `DEBUG` está ativo** (`?debug=1`) — testes/demos do próprio
+  desenvolvedor não sujam os dados reais de abandono.
+
+**Testado ao vivo:** servidor local, sem `?debug=1`. Confirmado via
+`performance.getEntriesByType('resource')` que a chamada dispara em `s0` (carregamento) e
+`q1` (depois do "Tap to start"). Confirmado no Supabase (SQL Editor) que as 2 linhas
+chegaram com a mesma `session_id` anônima, telas e horários corretos. Dados de teste
+apagados depois (`delete from public.funnel_events`). Zero erro de console.
+
+**Como consultar depois:** `select screen, count(distinct session_id) from
+public.funnel_events group by screen order by count(distinct session_id) desc;` dá a
+contagem de sessões únicas que chegaram em cada tela — a curva de abandono do funil.
+
+**Onde entrou:** `TID`/`loggedScreens` (novas variáveis), `logFunnelEvent()` (nova
+função), chamada em `render()` logo após `window.scrollTo`. Nenhuma mudança em `Q`/`R`/`T`
+ou no motor de pontuação. No banco: tabela `funnel_events` e função `log_funnel_event()`
+(novas).

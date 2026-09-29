@@ -75,3 +75,43 @@ fabricação na primeira tentativa de qualquer usuário um pouco técnico.
 
 **Reabre se:** existir uma fonte real de capacidade/fila (ex.: atendimento humano limitado
 de verdade, fila de processamento real).
+
+---
+
+## Mecanismo 21 — "Autonomia Percebida" (microcopy de reatância perto do checkout)
+
+**Data:** 2026-09-29
+
+**Pedido:** legenda discreta (12px, opacidade 0.6) perto dos botões `.yes`/checkout tipo
+"você pode mudar suas preferências a qualquer momento", com o objetivo declarado no próprio
+pedido de "desarmar barreiras psicológicas e reatâncias de conversão".
+
+**Por quê:** dois problemas, cada um suficiente sozinho pra recusar. (1) O produto não tem
+nenhum sistema de preferências — a frase seria uma afirmação falsa sobre uma funcionalidade
+que não existe, mesma categoria do Mecanismo 10 (estado de sistema fabricado). (2) Mesmo que
+fosse verdade, o objetivo explícito é reduzir a resistência da pessoa momentos antes de
+pedir dinheiro — isso é manipulação por definição, não esclarecimento. O próprio pedido usa
+os termos "desarmar" e "neutralizar defesas cognitivas", que descrevem a intenção com
+bastante clareza.
+
+**Reabre se:** o produto ganhar um sistema de preferências real E a legenda for reformulada
+como informação neutra, sem o objetivo declarado de reduzir resistência pré-checkout.
+
+---
+
+## Mecanismo 22 — Embaralhamento de perguntas pra manter "erro de previsão dopaminérgica"
+
+**Data:** 2026-09-29
+
+**Pedido:** reordenar/embaralhar as perguntas do objeto `Q`/`FLOW` por sessão, pra cada
+retomada do quiz "parecer única" e manter ativo o que o pedido chamou de "erro de previsão
+dopaminérgica" — a mesma mecânica de recompensa variável de caça-níquel, aplicada de
+propósito pra gerar reuso compulsivo.
+
+**Por quê:** não é sobre enganar com dado falso (como os itens acima) — é sobre explorar de
+propósito uma vulnerabilidade psicológica (mecanismo de recompensa variável) pra criar
+compulsão, não pra entregar valor real. O objetivo declarado no próprio pedido já descreve
+a intenção.
+
+**Reabre se:** nunca, nesse desenho. Uma variação de apresentação por razão de conteúdo
+genuína (não compulsão) seria um mecanismo completamente diferente, não uma versão deste.
