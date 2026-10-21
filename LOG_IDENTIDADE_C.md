@@ -90,3 +90,26 @@ campos e caixinhas ≥ 3,3:1.
 - Texto em tijolo `#C8553D` (4,3:1 sobre o fundo, não passa) → o tijolo ficou definido e sem uso; como texto exigiria `#DA6A50`.
 - Logo clicável no resultado (link para gwork.vip): não feito. Exigiria JS e abriria uma saída na página de conversão.
 - Rodapé com logo empilhado: não existe rodapé no quiz.
+
+---
+
+# Correções dos achados antigos (2026-10-21, commit separado)
+
+Tag de segurança antes das correções: `pre-quiz-fixes` (commit `5058a41`). **Estas correções mexem no `<script>` de
+propósito**, então o hash do script mudou. Novo SHA-256: `9c3bdbdf4d66e0eb13f9c6c33970185cc6bf5d5be2773da6ee09f9cd1b9c1a6f`.
+O hash antigo (`5b5285b1…`) vale para o commit `5058a41` e para a tag `pre-identity-c`.
+Copy (`T`, `Q`, `R`, `WIFI`, `PRIMING_LINE`), motor de pontuação, `BADGES`, `RELIEF_*` continuam idênticos (comparados por trecho).
+
+| # | Achado | Correção | Antes → depois (medido) |
+|---|---|---|---|
+| 1 | Timers do auto-avanço nunca cancelados | `later()`/`cancelPending()`; `go()` cancela tudo; novo toque cancela o anterior | Q4, 2 toques em 150 ms: Reinforcement 1 ficava 151 ms e era trocada pela Q5 → fica. Q8: Q9 ficava 153 ms e era pulada → fica. Toque + Back: era puxado de volta pra Q4 após 600 ms → fica na Q3 |
+| 2 | Foco perdido ao selecionar por teclado | após redesenhar, o foco volta pra opção marcada | Depois do Enter o foco ia pra `BODY` e 2 Tabs caíam na 2ª opção → foco fica na opção; 2 Tabs chegam no "Continue" |
+| 3 | Tags da revelação eram `<span>` | viraram `<button type="button" aria-pressed>` | Tab alcançava só Back e Reveal → alcança as 4 tags; Enter marca (`aria-pressed=true`) |
+| 4 | "✓" do loading invisível até ficar verde | **não corrigido: não é defeito**, é o desenho original (modo claro) | n/a |
+| 5 | Seta "→" fora do recorte da Inter | seta desenhada em CSS (máscara SVG em `currentColor`), 17,6 px | glifo de texto de fonte do sistema → mesma seta em qualquer aparelho |
+| 6 | Logo mobile com 114,5 px | altura 23,2 px no mobile | 114,5 px → 120,7 px (mínimo do guia: 120 px) |
+
+Erro meu, achado no teste e corrigido antes do commit: a primeira versão da seta usava `em` com `font-size:0` e sumia.
+
+Regressão: corrida completa só com teclado na versão corrigida (s0 → resultado), 23 chamadas idênticas ao Supabase
+(interceptadas), `completed=true`, sem hosts externos. Contraste: 243 textos, 0 falhas, menor razão 4,89:1.

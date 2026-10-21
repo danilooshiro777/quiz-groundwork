@@ -32,6 +32,7 @@
     --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
     --serif:"Newsreader",Georgia,"Times New Roman",serif;
     --shadow:0 1px 2px rgba(0,0,0,.28);
+    --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E");
   }
 
   *{box-sizing:border-box}
@@ -89,6 +90,8 @@
     border:0;border-radius:var(--r-sm);padding:14px 24px;font-weight:600;cursor:pointer;
     box-shadow:var(--shadow);transition:background .15s;position:relative;overflow:hidden}
   .cta:hover{background:var(--accent-deep)}
+  .cta [aria-hidden="true"]{display:inline-block;width:1.1rem;height:1.1rem;font-size:0;line-height:0;background:currentColor;
+    -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
   .cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--border-strong);box-shadow:none}
   .ctaFill{position:absolute;inset:0;width:0%;background:rgba(255,255,255,.28);transition:width linear 360ms}
@@ -265,7 +268,7 @@
     :root{--fs-2xl:1.6rem;--fs-3xl:2.1rem}
     .stage{padding:28px 18px 64px}
     .s0{padding:38px 24px}
-    .brand img{height:22px}
+    .brand img{height:23.2px}
   }
 </style>
 
@@ -617,7 +620,12 @@ let resumeSnapshot=null;
   }
 }
 
-function go(n){ i=Math.max(0,Math.min(FLOW.length-1,n)); render(); }
+/* Timers do fluxo (auto-avanco, loading, T3): todos passam por later() e sao cancelados em go().
+   Assim um toque duplo, ou "Back" logo depois de tocar, nao dispara um segundo avanco. */
+const pendingTimers=[];
+function later(fn,ms){ const t=setTimeout(fn,ms); pendingTimers.push(t); return t; }
+function cancelPending(){ pendingTimers.splice(0).forEach(clearTimeout); }
+function go(n){ cancelPending(); i=Math.max(0,Math.min(FLOW.length-1,n)); render(); }
 function next(){
   let n=i+1;
   while(n<FLOW.length){
@@ -681,6 +689,7 @@ function question(key){
     } else { S.a[key]=id; turnedOn=true; }
     checkBadges(); saveProgress();
     question(key); wire();
+    const keep=col.querySelector('.opt[data-id="'+id+'"]'); if(keep) keep.focus({preventScroll:true});
     if(turnedOn){
       const tapped=col.querySelector('.opt[data-id="'+id+'"]');
       if(tapped) tapped.classList.add("tap");
@@ -692,7 +701,8 @@ function question(key){
         fill.style.transitionDuration=ms+"ms";
         requestAnimationFrame(()=>requestAnimationFrame(()=>{ fill.style.width="100%"; }));
       }
-      setTimeout(()=>{ next(); }, ms);
+      cancelPending();
+      later(()=>{ next(); }, ms);
     }
   });
   wire();
@@ -790,7 +800,7 @@ const V={
     if(window.matchMedia("(prefers-reduced-motion:reduce)").matches){ render1(); return; }
     col.innerHTML=head("Reinforcement")+
       '<div class="tuning" id="tuningRow"><span class="bars"><i></i><i></i><i></i><i></i></span> Tuning in</div>';
-    setTimeout(()=>{
+    later(()=>{
       const tuning=document.getElementById("tuningRow"); if(tuning) tuning.remove();
       render1();
     },900);
@@ -810,7 +820,7 @@ const V={
     if(window.matchMedia("(prefers-reduced-motion:reduce)").matches){ render1(); return; }
     col.innerHTML=head("Reinforcement")+
       '<div class="tuning" id="tuningRow"><span class="bars"><i></i><i></i><i></i><i></i></span> Tuning in</div>';
-    setTimeout(()=>{
+    later(()=>{
       const tuning=document.getElementById("tuningRow"); if(tuning) tuning.remove();
       render1();
     },900);
@@ -867,9 +877,9 @@ const V={
       '<div class="lrow" data-n="'+n+'"><span class="tick">✓</span><span>'+esc(l)+'</span></div>').join("")+'</div>';
     const rows=[...col.querySelectorAll(".lrow")];
     const reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-    if(reduce){rows.forEach(r=>r.classList.add("on"));setTimeout(next,400);return;}
-    rows.forEach((r,n)=>setTimeout(()=>r.classList.add("on"),500+n*750));
-    setTimeout(next,2900);
+    if(reduce){rows.forEach(r=>r.classList.add("on"));later(next,400);return;}
+    rows.forEach((r,n)=>later(()=>r.classList.add("on"),500+n*750));
+    later(next,2900);
   },
   email(){
     col.className="col";
@@ -943,10 +953,10 @@ const TAG_OPTIONS=["Mornings","Work calls","Late at night","Around family"];
 function tagRefine(){
   return '<div class="tagWrap"><div style="width:100%;font-size:var(--fs-xs);color:var(--faint);margin-bottom:2px">'+
     'When does it hit hardest?</div>'+
-    TAG_OPTIONS.map(t=>'<span class="tagChip" data-t="'+t+'">'+t+'</span>').join("")+'</div>';
+    TAG_OPTIONS.map(t=>'<button type="button" class="tagChip" aria-pressed="false" data-t="'+t+'">'+t+'</button>').join("")+'</div>';
 }
 function wireTags(){
-  document.querySelectorAll(".tagChip").forEach(el=>el.onclick=()=>el.classList.toggle("on"));
+  document.querySelectorAll(".tagChip").forEach(el=>el.onclick=()=>{ const on=el.classList.toggle("on"); el.setAttribute("aria-pressed",on); });
 }
 /* mecanismo 12: o blur so' se desfaz quando a pessoa clica em "Reveal my read" */
 function wireGate(){
