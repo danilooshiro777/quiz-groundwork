@@ -607,7 +607,7 @@ Alternativas descartadas: ver [LOG_OPCOES_DESCARTADAS.md](LOG_OPCOES_DESCARTADAS
 
 **2. Dial de resultado.** A régua de sintonia no topo do resultado era estática. A agulha agora começa
 desafinada à esquerda, "procura", avança até chegar perto da marca central (4px antes, sem passar), recua e para
-em -16px ("quase sintonizado"). 3,2s com atraso de 0,3s, só CSS (`@keyframes dialSettle`). Com
+em -28px ("quase sintonizado"; era -16px, o usuário pediu um recuo um pouco maior). 3,2s com atraso de 0,3s, só CSS (`@keyframes dialSettle`). Com
 `prefers-reduced-motion` a agulha fica parada no centro. Detalhe: a regra global de movimento reduzido
 (`*{animation:none}`) não alcança pseudo-elementos, então foi preciso acrescentar `.rgrid::before{animation:none!important}`.
 
