@@ -592,3 +592,27 @@ contagem de sessões únicas que chegaram em cada tela — a curva de abandono d
 função), chamada em `render()` logo após `window.scrollTo`. Nenhuma mudança em `Q`/`R`/`T`
 ou no motor de pontuação. No banco: tabela `funnel_events` e função `log_funnel_event()`
 (novas).
+
+---
+
+## Ajustes visuais: toast no topo e agulha do dial (2026-10-22)
+
+**Pedido do usuário** depois de testar o Mecanismo 18 ao vivo em celular (375px).
+
+**1. Toast no topo.** O toast (Mecanismos 01 e 18) ficava no rodapé e, em telas cheias, cobria o botão
+"Got it" do `r1` e o texto da última opção da `q5`. Agora é uma faixa de 61px no topo, por cima do cabeçalho
+(só logo), com texto em até 2 linhas. Medido em 375px e 1280px nos 5 toasts (25%, 50%, 75%, 100% e correlação):
+nenhum cobre conteúdo do quiz, só o logo. Não era risco de toque errado: o toast já tinha `pointer-events:none`.
+Alternativas descartadas: ver [LOG_OPCOES_DESCARTADAS.md](LOG_OPCOES_DESCARTADAS.md).
+
+**2. Dial de resultado.** A régua de sintonia no topo do resultado era estática. A agulha agora começa
+desafinada à esquerda, "procura", varre até o centro, passa um pouco e recua, parando levemente fora do centro
+("quase sintonizado"). 3,2s com atraso de 0,3s, só CSS (`@keyframes dialSettle`). Com `prefers-reduced-motion` a
+agulha fica parada no centro. Detalhe: a regra global de movimento reduzido (`*{animation:none}`) não alcança
+pseudo-elementos, então foi preciso acrescentar `.rgrid::before{animation:none!important}`.
+
+**Somente CSS:** o SHA-256 do `<script>` continua `9c3bdbdf4d66e0eb13f9c6c33970185cc6bf5d5be2773da6ee09f9cd1b9c1a6f`
+(copy e motor de pontuação intactos).
+
+**Onde entrou:** `.hintToast`/`.hintToast.show`, `.rgrid::before`, `@keyframes dialSettle` e o bloco
+`@media (prefers-reduced-motion:reduce)`.
