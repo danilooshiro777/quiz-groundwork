@@ -622,7 +622,7 @@ Medido: centro da régua = centro da página em 375px e em 1280px; 4 menores ent
 `--static`), âmbar do logo (`--accent`, `#F2A541`) quando a agulha chega à marca e vermelha de novo quando ela recua.
 Com pulso de tamanho (1,35x) e brilho, pra não depender só da cor. Começou verde (`--ok`); o usuário pediu a cor do
 logo, que combina com a agulha. Contraste de brilho âmbar x vermelho apagado = 3,97:1 (o do verde era 3,89:1).
-Régua de 30px -> 40px de altura (agulha com 28px) pra a luz caber; luz a `top:-1px` (subiu 3px a pedido do usuário).
+Régua de 30px -> 40px de altura (agulha com 28px) pra a luz caber; luz a `top:-1px` (subiu 3px a pedido do usuário) e 1px à direita (centro da luz = centro da agulha na pausa, medido 0px de diferença).
 Em movimento reduzido tudo fica parado no estado final (agulha a -40px, luz vermelha).
 
 **Alinhamento luz x agulha (correção, mesmo dia):** a 1ª versão (3,2s) acendia a luz com a agulha ainda a 13,6px e
