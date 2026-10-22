@@ -393,6 +393,25 @@ Linhas de teste apagadas (leads = 0). Textos e pontuação intactos; novo SHA-25
 
 ---
 
+### 18.1: respostas novas zeram o resultado antigo (2026-10-22, mesmo dia)
+
+**Problema:** quando a mesma pessoa (mesmo e-mail) refazia o quiz, as respostas da linha eram trocadas pelas novas, mas
+vilão, persona e `completed` da vez anterior ficavam (o `coalesce` mantém o valor antigo quando o novo vem vazio). Se
+abandonasse no portão do e-mail, a linha ficava com respostas novas e resultado velho.
+
+**Banco** (aplicado pelo usuário no SQL Editor; `SQL_LEADS_RESETAR_RESULTADO_2026-10-22.sql`, reversão em
+`SQL_LEADS_RESETAR_RESULTADO_ROLLBACK_2026-10-22.sql`): `create or replace` da `upsert_lead` (mesma assinatura): se
+`p_answers` chega e é DIFERENTE (`is distinct from`, comparação jsonb: a ordem das chaves não importa) das guardadas,
+vilão, persona e `completed` passam a valer só o que vier na mesma chamada (vazio / false). Respostas iguais: nada é
+zerado. O nome nunca é zerado. O quiz não mudou para isso.
+
+**Testado no banco real** (e-mail de teste, depois apagado; leads = 0): concluir (3 envios) mantém o resultado; voltar
+com o mesmo e-mail em maiúsculas e respostas diferentes e abandonar no portão deixa 1 linha com respostas novas e
+resultado vazio, nome preservado; concluir de novo grava o resultado novo; mesmas respostas (inclusive com as chaves em
+outra ordem) não zeram nada; formato antigo (sem `lead_id`): só o nome não zera, respostas diferentes zeram.
+
+---
+
 ## Mecanismo 05 — Frictionless Kinetic Flow (auto-avanço)
 
 **Data:** 2026-09-28
