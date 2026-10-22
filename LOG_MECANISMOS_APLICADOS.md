@@ -618,17 +618,19 @@ A largura da régua é arredondada pra par (`round(down,100%,2px)`) pra as marca
 Medido: centro da régua = centro da página em 375px e em 1280px; 4 menores entre cada duas grandes; passos de
 120px e 24px constantes.
 
-**Luz de sintonia (ideia do usuário, 2026-10-22):** uma luz de 8px logo acima da marca central, vermelha (tijolo
-`--static`), verde (`--ok`) quando a agulha chega perto da marca e vermelha de novo quando ela recua. Com pulso de
-tamanho (1,35x) e brilho, pra não depender só da cor (daltonismo). Régua de 30px -> 40px de altura (agulha com 28px)
-pra a luz caber. Em movimento reduzido tudo fica parado no estado final (agulha a -28px, luz vermelha).
+**Luz de sintonia (ideia do usuário, 2026-10-22):** uma luz de 8px acima da marca central, vermelha (tijolo
+`--static`), âmbar do logo (`--accent`, `#F2A541`) quando a agulha chega à marca e vermelha de novo quando ela recua.
+Com pulso de tamanho (1,35x) e brilho, pra não depender só da cor. Começou verde (`--ok`); o usuário pediu a cor do
+logo, que combina com a agulha. Contraste de brilho âmbar x vermelho apagado = 3,97:1 (o do verde era 3,89:1).
+Régua de 30px -> 40px de altura (agulha com 28px) pra a luz caber; luz a `top:-1px` (subiu 3px a pedido do usuário).
+Em movimento reduzido tudo fica parado no estado final (agulha a -28px, luz vermelha).
 
-**Alinhamento luz x agulha (correção, mesmo dia):** a 1ª versão (3,2s) acendia o verde com a agulha ainda a 13,6px e
+**Alinhamento luz x agulha (correção, mesmo dia):** a 1ª versão (3,2s) acendia a luz com a agulha ainda a 13,6px e
 se aproximando, a agulha só chegava ao ponto mais perto 0,4s depois, não parava e, quando a luz estava cheia, já
-estava recuando (a 25px quando a luz apagava). Agora (3,6s): a agulha chega a 1px do centro (encostada na marca central), PAUSA ali por
-~0,5s e só então recua pra -28px; a luz fica verde no instante em que a agulha chega (3,2px), segue verde durante a
-pausa e começa a apagar quando o recuo começa (vermelha por volta dos 9px). Medido a cada 50ms: nenhum instante com
-luz verde e agulha a mais de 10px; luz 100% verde durante toda a pausa; verde por ~0,75s.
+estava recuando (a 25px quando a luz apagava). Agora (3,6s): a agulha chega ao CENTRO (sobre a marca central; já foi
+a 2px e a 1px, o usuário pediu mais 1px duas vezes), PAUSA ali por ~0,5s e só então recua pra -28px; a luz acende no
+instante em que a agulha chega, segue acesa durante a pausa e começa a apagar quando o recuo começa. Medido a cada
+50ms: nenhum instante com luz âmbar e agulha a mais de 10px; luz 100% âmbar durante toda a pausa; âmbar por ~0,75s.
 
 **Somente CSS:** o SHA-256 do `<script>` continua `9c3bdbdf4d66e0eb13f9c6c33970185cc6bf5d5be2773da6ee09f9cd1b9c1a6f`
 (copy e motor de pontuação intactos).

@@ -215,9 +215,9 @@
   /* ---- result: tuning-scale divider ----
      Marcas ancoradas no CENTRO: uma marca grande bem no meio e, de cada lado, uma grande a cada 120px com 5 menores
      entre elas (24px cada). Largura par pra marca cair em pixel inteiro.
-     Agulha (3,6s): desafinada a -150px, "procura", chega a 1px do centro (encostada na marca central), PAUSA ali (~0,5s) e recua pra -28px.
-     Luz de sintonia 8px acima da marca central: vermelha (tijolo); acende verde quando a agulha chega (<8px), fica
-     verde durante a pausa e so volta a vermelha quando a agulha ja comecou a recuar; pulso de brilho e tamanho
+     Agulha (3,6s): desafinada a -150px, "procura", chega ao centro (sobre a marca central), PAUSA ali (~0,5s) e recua pra -28px.
+     Luz de sintonia 8px acima da marca central: vermelha (tijolo); acende ambar (cor do logo) quando a agulha chega (<8px), fica
+     ambar durante a pausa e so volta a vermelha quando a agulha ja comecou a recuar; pulso de brilho e tamanho
      pra nao depender so da cor. Sem animacao (movimento reduzido) o desenho fica no estado final. */
   .rgrid{position:relative}
   .rgrid::before{content:"";grid-column:1/-1;justify-self:start;width:100%;width:round(down,100%,2px);
@@ -230,18 +230,18 @@
   @keyframes dialSettle{
     0%{background-position:calc(50% - 150px) 100%,50% 100%,50% 100%}
     12%{background-position:calc(50% - 160px) 100%,50% 100%,50% 100%}
-    50%{background-position:calc(50% - 1px) 100%,50% 100%,50% 100%}
-    64%{background-position:calc(50% - 1px) 100%,50% 100%,50% 100%}
+    50%{background-position:50% 100%,50% 100%,50% 100%}
+    64%{background-position:50% 100%,50% 100%,50% 100%}
     80%{background-position:calc(50% - 28px) 100%,50% 100%,50% 100%}
     100%{background-position:calc(50% - 28px) 100%,50% 100%,50% 100%}}
-  .rgrid::after{content:"";position:absolute;top:2px;left:calc(50% - 4px);left:calc(round(down,100%,2px) / 2 - 4px);
+  .rgrid::after{content:"";position:absolute;top:-1px;left:calc(50% - 4px);left:calc(round(down,100%,2px) / 2 - 4px);
     width:8px;height:8px;border-radius:50%;background:var(--static);opacity:.6;pointer-events:none;
     animation:dialLamp 3.6s ease-in-out .3s both}
   @keyframes dialLamp{
-    0%,42%{background:var(--static);opacity:.6;box-shadow:0 0 0 0 rgba(143,191,143,0);transform:scale(1)}
-    46%{background:var(--ok);opacity:1;box-shadow:0 0 10px 3px rgba(143,191,143,.55);transform:scale(1.35)}
-    54%,64%{background:var(--ok);opacity:1;box-shadow:0 0 8px 2px rgba(143,191,143,.45);transform:scale(1.15)}
-    69%,100%{background:var(--static);opacity:.6;box-shadow:0 0 0 0 rgba(143,191,143,0);transform:scale(1)}}
+    0%,42%{background:var(--static);opacity:.6;box-shadow:0 0 0 0 rgba(242,165,65,0);transform:scale(1)}
+    46%{background:var(--accent);opacity:1;box-shadow:0 0 10px 3px rgba(242,165,65,.55);transform:scale(1.35)}
+    54%,64%{background:var(--accent);opacity:1;box-shadow:0 0 8px 2px rgba(242,165,65,.45);transform:scale(1.15)}
+    69%,100%{background:var(--static);opacity:.6;box-shadow:0 0 0 0 rgba(242,165,65,0);transform:scale(1)}}
 
   /* ---- jump drawer ---- */
   .jump{position:fixed;right:16px;bottom:16px;z-index:20}
