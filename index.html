@@ -215,11 +215,14 @@
   /* ---- result: tuning-scale divider ----
      Marcas ancoradas no CENTRO: uma marca grande bem no meio e, de cada lado, uma grande a cada 120px com 5 menores
      entre elas (24px cada). Largura par pra marca cair em pixel inteiro. A agulha chega perto da marca central,
-     sem passar, e recua (quase sintonizado). */
+     sem passar, e recua (quase sintonizado). Luz de sintonia 8px acima da marca central: vermelha (tijolo), fica
+     verde enquanto a agulha esta a menos de 16px da marca (~0,6s, com pulso de brilho e tamanho pra nao depender
+     so da cor) e volta a vermelha. Sem animacao (movimento reduzido) o desenho fica no estado final. */
+  .rgrid{position:relative}
   .rgrid::before{content:"";grid-column:1/-1;justify-self:start;width:100%;width:round(down,100%,2px);
-    height:30px;border-bottom:1px solid var(--border);
+    height:40px;border-bottom:1px solid var(--border);
     background:
-      linear-gradient(var(--accent),var(--accent)) 50% 100%/2px 100% no-repeat,
+      linear-gradient(var(--accent),var(--accent)) calc(50% - 28px) 100%/2px 28px no-repeat,
       linear-gradient(90deg,transparent 0 60px,rgba(237,230,218,.14) 60px 61px,transparent 61px 100%) 50% 100%/120px 22px repeat-x,
       linear-gradient(90deg,transparent 0 12px,rgba(237,230,218,.14) 12px 13px,transparent 13px 100%) 50% 100%/24px 9px repeat-x;
     animation:dialSettle 3.2s cubic-bezier(.45,.05,.25,1) .3s both}
@@ -229,6 +232,14 @@
     56%{background-position:calc(50% - 4px) 100%,50% 100%,50% 100%}
     72%{background-position:calc(50% - 28px) 100%,50% 100%,50% 100%}
     100%{background-position:calc(50% - 28px) 100%,50% 100%,50% 100%}}
+  .rgrid::after{content:"";position:absolute;top:2px;left:calc(50% - 4px);left:calc(round(down,100%,2px) / 2 - 4px);
+    width:8px;height:8px;border-radius:50%;background:var(--static);opacity:.6;pointer-events:none;
+    animation:dialLamp 3.2s ease-in-out .3s both}
+  @keyframes dialLamp{
+    0%,41%{background:var(--static);opacity:.6;box-shadow:0 0 0 0 rgba(143,191,143,0);transform:scale(1)}
+    44%{background:var(--ok);opacity:1;box-shadow:0 0 10px 3px rgba(143,191,143,.55);transform:scale(1.35)}
+    52%,61%{background:var(--ok);opacity:1;box-shadow:0 0 8px 2px rgba(143,191,143,.45);transform:scale(1.15)}
+    66%,100%{background:var(--static);opacity:.6;box-shadow:0 0 0 0 rgba(143,191,143,0);transform:scale(1)}}
 
   /* ---- jump drawer ---- */
   .jump{position:fixed;right:16px;bottom:16px;z-index:20}
@@ -276,7 +287,7 @@
 
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
-    .rgrid::before{animation:none!important}
+    .rgrid::before,.rgrid::after{animation:none!important}
   }
   @media(max-width:600px){
     :root{--fs-2xl:1.6rem;--fs-3xl:2.1rem}

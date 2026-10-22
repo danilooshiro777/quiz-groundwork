@@ -618,6 +618,13 @@ A largura da régua é arredondada pra par (`round(down,100%,2px)`) pra as marca
 Medido: centro da régua = centro da página em 375px e em 1280px; 4 menores entre cada duas grandes; passos de
 120px e 24px constantes.
 
+**Luz de sintonia (ideia do usuário, 2026-10-22):** uma luz de 8px logo acima da marca central, vermelha (tijolo
+`--static`) e verde (`--ok`) só enquanto a agulha está a menos de 16px da marca, voltando a vermelha ao recuar.
+O verde dura cerca de 0,6s (de 1,7s a 2,3s da tela) e vem com pulso de tamanho (1,35x) e brilho, pra não depender só
+da cor (daltonismo). Medido a cada 100ms: a luz esteve verde exatamente nos momentos em que a agulha estava a menos
+de 16px, sem nenhuma divergência. Régua passou de 30px para 40px de altura (agulha com 28px) pra a luz caber.
+Em movimento reduzido tudo fica parado no estado final (agulha a -28px, luz vermelha).
+
 **Somente CSS:** o SHA-256 do `<script>` continua `9c3bdbdf4d66e0eb13f9c6c33970185cc6bf5d5be2773da6ee09f9cd1b9c1a6f`
 (copy e motor de pontuação intactos).
 
