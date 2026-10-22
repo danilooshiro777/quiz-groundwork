@@ -607,7 +607,7 @@ Alternativas descartadas: ver [LOG_OPCOES_DESCARTADAS.md](LOG_OPCOES_DESCARTADAS
 
 **2. Dial de resultado.** A régua de sintonia no topo do resultado era estática. A agulha agora começa
 desafinada à esquerda, "procura", avança até chegar a 2px da marca central (sem passar), pausa ~0,5s e recua para
--28px ("quase sintonizado"; era -16px, o usuário pediu um recuo um pouco maior). 3,6s com atraso de 0,3s, só CSS (`@keyframes dialSettle`). Com
+-40px ("quase sintonizado"; era -16px, depois -28px; o usuário pediu um recuo maior duas vezes). 3,6s com atraso de 0,3s, só CSS (`@keyframes dialSettle`). Com
 `prefers-reduced-motion` a agulha fica parada no centro. Detalhe: a regra global de movimento reduzido
 (`*{animation:none}`) não alcança pseudo-elementos, então foi preciso acrescentar `.rgrid::before{animation:none!important}`.
 
@@ -623,12 +623,12 @@ Medido: centro da régua = centro da página em 375px e em 1280px; 4 menores ent
 Com pulso de tamanho (1,35x) e brilho, pra não depender só da cor. Começou verde (`--ok`); o usuário pediu a cor do
 logo, que combina com a agulha. Contraste de brilho âmbar x vermelho apagado = 3,97:1 (o do verde era 3,89:1).
 Régua de 30px -> 40px de altura (agulha com 28px) pra a luz caber; luz a `top:-1px` (subiu 3px a pedido do usuário).
-Em movimento reduzido tudo fica parado no estado final (agulha a -28px, luz vermelha).
+Em movimento reduzido tudo fica parado no estado final (agulha a -40px, luz vermelha).
 
 **Alinhamento luz x agulha (correção, mesmo dia):** a 1ª versão (3,2s) acendia a luz com a agulha ainda a 13,6px e
 se aproximando, a agulha só chegava ao ponto mais perto 0,4s depois, não parava e, quando a luz estava cheia, já
 estava recuando (a 25px quando a luz apagava). Agora (3,6s): a agulha chega ao CENTRO (sobre a marca central; já foi
-a 2px e a 1px, o usuário pediu mais 1px duas vezes), PAUSA ali por ~0,5s e só então recua pra -28px; a luz acende no
+a 2px, a 1px, a 0 e agora 1px ALÉM do centro, a pedido do usuário), PAUSA ali por ~0,5s e só então recua pra -40px; a luz acende no
 instante em que a agulha chega, segue acesa durante a pausa e começa a apagar quando o recuo começa. Medido a cada
 50ms: nenhum instante com luz âmbar e agulha a mais de 10px; luz 100% âmbar durante toda a pausa; âmbar por ~0,75s.
 
