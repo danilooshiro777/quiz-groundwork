@@ -32,3 +32,10 @@ navegar conforme o número de mecanismos cresceu.)*
    as opções descartadas migram pra `LOG_OPCOES_DESCARTADAS.md`, nunca são apagadas.
 4. **Checar sobreposição antes de propor:** antes de qualquer mockup novo, consultar
    `LOG_MAPA_DE_TELAS.md` pra ver o que já roda na tela-alvo.
+
+## Decisões de produto registradas (fora de mecanismo)
+
+- **Resultado não recuperável (2026-10-22):** chegou na tela de resultado e fechou, limpa e recomeça do zero. Liberar o
+  resultado depois por e-mail (link assinado) ficou como ideia futura — ver `LOG_MECANISMOS_PENDENTES.md` e
+  `LOG_OPCOES_DESCARTADAS.md`.
+

@@ -231,6 +231,10 @@ próxima pergunta não respondida) e **"Clear it and restart"** (`clearProgress(
 **Limpeza automática:** `localStorage` é limpo no "Start over" (botão `again` em `result`) e
 assim que a tela `result` é alcançada — evita oferecer retomada de uma sessão já concluída.
 
+**Decisão de produto (2026-10-22, confirmada pelo usuário):** isso é intencional. Quem chega no resultado e fecha a
+página recomeça do zero; o resultado não é recuperável. A liberação posterior por e-mail (link assinado, só para quem
+controla o e-mail) foi considerada e fica como ideia futura, em `LOG_MECANISMOS_PENDENTES.md`.
+
 **Escopo cortado:** a persistência do contador `0/3→3/3` do T4 (um dos 3 pedidos originais)
 não fazia parte da especificação final e ficou de fora — ver
 [LOG_MECANISMOS_PENDENTES.md](LOG_MECANISMOS_PENDENTES.md).

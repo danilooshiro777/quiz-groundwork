@@ -88,3 +88,26 @@ estreito. Retomar só se o usuário quiser priorizar.
 
 ---
 
+---
+
+## Liberar o resultado de novo por e-mail (ideia futura, não aplicada)
+
+**Decisão de produto (2026-10-22, confirmada pelo usuário):** ao chegar na tela de resultado o progresso é limpo
+(Mecanismo 18); fechar ou recarregar a página recomeça do zero, e o resultado **não é recuperável**. Foi decidido manter
+assim.
+
+**Ideia considerada e deixada para depois:** a pessoa liberar o resultado dela de novo informando o e-mail, de um jeito
+em que um estranho não consiga ler, só quem controla aquele e-mail.
+
+**Como seria, se voltar:** a linha do lead no banco já guarda `answers`, `villain`, `persona` e `completed`, então o
+resultado dá para refazer a partir dela. Faltam: (1) um envio de e-mail com link assinado, de uso único e com prazo;
+(2) uma página de resultado que aceita esse link; (3) tudo no servidor (função ou edge function), porque o `anon` não lê
+a tabela `leads`. **Nunca** oferecer "digite o e-mail e veja o resultado" sem o link: qualquer pessoa leria o resultado
+de outra só sabendo o e-mail dela.
+
+**Pontos de atenção:** o código do quiz não envia nenhum e-mail hoje (o que existe é o lead salvo no banco); a tela do
+e-mail diz "I'll keep a copy for you", frase que precisaria ser revista se o resultado não puder ser reaberto nem
+enviado. Envio de e-mail exige consentimento (CASL), a levar ao advogado junto com a política de privacidade.
+
+**Reabre se:** o usuário quiser priorizar, ou houver ferramenta de envio de e-mail integrada ao banco.
+
