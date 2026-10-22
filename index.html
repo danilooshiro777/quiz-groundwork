@@ -581,12 +581,12 @@ const SUPABASE_ANON_KEY="sb_publishable_MVT3DSj1BV9T1rrQTaDbbA_6Sk_Szrt";
 const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function cleanEmail(v){ return String(v||"").trim().toLowerCase(); }
 function validEmail(v){ return EMAIL_RE.test(cleanEmail(v)); }
-/* lead_id: um por preenchimento (nao e o gw_tid da telemetria, que nunca cruza com a tabela de leads). Se a pessoa
-   corrigir o e-mail, o servidor atualiza a MESMA linha em vez de criar outra. Troca ao chegar no resultado, pra um
-   novo preenchimento neste aparelho nao sobrescrever o lead anterior. */
-let LID=localStorage.getItem("gw_lid");
-if(!LID){ LID=crypto.randomUUID(); localStorage.setItem("gw_lid",LID); }
-function rotateLeadId(){ LID=crypto.randomUUID(); localStorage.setItem("gw_lid",LID); }
+/* lead_id: um por preenchimento, so em memoria (nao fica no aparelho, e nao e o gw_tid da telemetria, que nunca cruza
+   com a tabela de leads). Nasce a cada abertura da pagina e troca em "Tap to start", em "Clear it and restart" e ao
+   chegar no resultado. Assim duas pessoas no mesmo aparelho nunca dividem a mesma linha. Se a pessoa corrigir o
+   e-mail na mesma visita, o servidor atualiza a MESMA linha em vez de criar outra. */
+let LID=crypto.randomUUID();
+function rotateLeadId(){ LID=crypto.randomUUID(); }
 let leadSyncChain=Promise.resolve(), lastLeadBody="", leadTimer=null;
 function syncLead(extra){
   if(!validEmail(S.email)) return;
@@ -661,7 +661,7 @@ let resumeSnapshot=null;
   const saved=loadProgress();
   if(saved && saved.a){
     const done=computeDoneFrom(saved.a);
-    if(done>0 && done<QKEYS.length) resumeSnapshot=saved;
+    if(done>0 && done<=QKEYS.length) resumeSnapshot=saved;
   }
 }
 
@@ -759,19 +759,21 @@ const V={
     if(resumeSnapshot){
       const nextKey=QKEYS.find(k=>!(resumeSnapshot.a[k]!==undefined&&resumeSnapshot.a[k]!==null&&(!Array.isArray(resumeSnapshot.a[k])||resumeSnapshot.a[k].length)));
       const n=QKEYS.indexOf(nextKey)+1;
+      /* 10 respostas e ainda sem resultado: a pessoa saiu no portao do e-mail, a retomada leva direto pra ele */
+      const where=nextKey?'question '+n:'one last step';
       col.innerHTML=
-        '<div class="resumeBanner"><p>You were this close to the signal — pick up where you left off, question '+n+'?</p>'+
+        '<div class="resumeBanner"><p>You were this close to the signal — pick up where you left off, '+where+'?</p>'+
         '<div class="nav"><button class="back" id="resumeClear">Clear it and restart</button>'+
         '<button class="cta" id="resumeGo">Continue <span aria-hidden="true">→</span></button></div></div>';
       document.getElementById("resumeGo").onclick=()=>{
         S.a={...resumeSnapshot.a}; S.name=resumeSnapshot.name||""; S.email=resumeSnapshot.email||""; S.age=resumeSnapshot.age||"";
         shownBadges=new Set(resumeSnapshot.badges||[]);
-        const idx=FLOW.indexOf(nextKey);
+        const idx=FLOW.indexOf(nextKey||"email");
         resumeSnapshot=null;
         go(idx);
       };
       document.getElementById("resumeClear").onclick=()=>{
-        clearProgress(); resumeSnapshot=null; shownBadges=new Set(); render();
+        clearProgress(); resumeSnapshot=null; shownBadges=new Set(); rotateLeadId(); render();
       };
       return;
     }
@@ -785,6 +787,7 @@ const V={
       '</div></div>'+
       '<div class="nav"><span></span><button class="cta" id="go">Tap to start <span aria-hidden="true">→</span></button></div>';
     wire(); staticField();
+    document.getElementById("go").onclick=()=>{ rotateLeadId(); next(); };
   },
   r1(){
     col.className="col";

@@ -369,6 +369,30 @@ ainda tem privilégio de SELECT para `anon` (sem política, o RLS devolve vazio)
 
 ---
 
+### 18.1: lead_id por preenchimento e retomada no portão do e-mail (2026-10-22, mesmo dia)
+
+**Problema (duas pessoas no mesmo aparelho):** o `lead_id` ficava guardado no aparelho e só trocava ao chegar no
+resultado. Se a primeira pessoa saísse depois de digitar o e-mail e a segunda começasse no mesmo aparelho, a segunda
+reaproveitava o `lead_id` e o servidor atualizava a linha da primeira (o lead da primeira se perdia, e o nome podia
+misturar). Confirmado que "Tap to start" não trocava.
+
+**Agora:** o `lead_id` vive só em memória (nasce a cada abertura da página; não existe mais `gw_lid` no aparelho) e
+troca em "Tap to start", em "Clear it and restart" e ao chegar no resultado. Corrigir o e-mail na mesma visita continua
+atualizando a mesma linha; a mesma pessoa voltando com o mesmo e-mail cai na mesma linha (o servidor une pelo e-mail);
+voltando com outro e-mail vira uma segunda linha em vez de substituir.
+
+**Retomada no portão do e-mail:** o progresso com as 10 respostas (antes ignorado) agora também gera o banner de
+retomada, com o texto "You were this close to the signal — pick up where you left off, one last step?", e "Continue"
+leva direto à tela do e-mail com as respostas restauradas. E-mail e nome NÃO ficam guardados no aparelho (uma segunda
+pessoa não vê o e-mail da primeira). O banner de quem saiu no meio (perguntas 1 a 9) não mudou.
+
+**Testado ao vivo contra o banco real** (Pessoa A digita o e-mail e sai; A volta pela retomada nova e usa o mesmo
+e-mail em maiúsculas; Pessoa B chega ao mesmo aparelho, clica em "Clear it and restart", faz o quiz com outro e-mail):
+`lead_id` trocou em cada passo (clear, tap, resultado); A ficou com 1 linha, intacta, e B com a sua; sem duplicata.
+Linhas de teste apagadas (leads = 0). Textos e pontuação intactos; novo SHA-256 do `<script>`: `3c01274799f3385ae4b436d8cc6844faa98fb721b58a8bd5aa6d0fc064fc9afd`.
+
+---
+
 ## Mecanismo 05 — Frictionless Kinetic Flow (auto-avanço)
 
 **Data:** 2026-09-28
