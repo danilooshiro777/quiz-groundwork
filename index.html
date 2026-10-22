@@ -215,7 +215,7 @@
   /* ---- result: tuning-scale divider ----
      Marcas ancoradas no CENTRO: uma marca grande bem no meio e, de cada lado, uma grande a cada 120px com 5 menores
      entre elas (24px cada). Largura par pra marca cair em pixel inteiro.
-     Agulha (3,6s): desafinada a -150px, "procura", chega a 2px da marca central, PAUSA ali (~0,5s) e recua pra -28px.
+     Agulha (3,6s): desafinada a -150px, "procura", chega a 1px do centro (encostada na marca central), PAUSA ali (~0,5s) e recua pra -28px.
      Luz de sintonia 8px acima da marca central: vermelha (tijolo); acende verde quando a agulha chega (<8px), fica
      verde durante a pausa e so volta a vermelha quando a agulha ja comecou a recuar; pulso de brilho e tamanho
      pra nao depender so da cor. Sem animacao (movimento reduzido) o desenho fica no estado final. */
@@ -230,8 +230,8 @@
   @keyframes dialSettle{
     0%{background-position:calc(50% - 150px) 100%,50% 100%,50% 100%}
     12%{background-position:calc(50% - 160px) 100%,50% 100%,50% 100%}
-    50%{background-position:calc(50% - 2px) 100%,50% 100%,50% 100%}
-    64%{background-position:calc(50% - 2px) 100%,50% 100%,50% 100%}
+    50%{background-position:calc(50% - 1px) 100%,50% 100%,50% 100%}
+    64%{background-position:calc(50% - 1px) 100%,50% 100%,50% 100%}
     80%{background-position:calc(50% - 28px) 100%,50% 100%,50% 100%}
     100%{background-position:calc(50% - 28px) 100%,50% 100%,50% 100%}}
   .rgrid::after{content:"";position:absolute;top:2px;left:calc(50% - 4px);left:calc(round(down,100%,2px) / 2 - 4px);

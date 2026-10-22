@@ -625,8 +625,8 @@ pra a luz caber. Em movimento reduzido tudo fica parado no estado final (agulha 
 
 **Alinhamento luz x agulha (correção, mesmo dia):** a 1ª versão (3,2s) acendia o verde com a agulha ainda a 13,6px e
 se aproximando, a agulha só chegava ao ponto mais perto 0,4s depois, não parava e, quando a luz estava cheia, já
-estava recuando (a 25px quando a luz apagava). Agora (3,6s): a agulha chega a 2px da marca central, PAUSA ali por
-~0,5s e só então recua pra -28px; a luz fica verde no instante em que a agulha chega (4,2px), segue verde durante a
+estava recuando (a 25px quando a luz apagava). Agora (3,6s): a agulha chega a 1px do centro (encostada na marca central), PAUSA ali por
+~0,5s e só então recua pra -28px; a luz fica verde no instante em que a agulha chega (3,2px), segue verde durante a
 pausa e começa a apagar quando o recuo começa (vermelha por volta dos 9px). Medido a cada 50ms: nenhum instante com
 luz verde e agulha a mais de 10px; luz 100% verde durante toda a pausa; verde por ~0,75s.
 
