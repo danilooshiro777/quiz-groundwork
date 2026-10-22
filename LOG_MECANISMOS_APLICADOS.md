@@ -606,8 +606,8 @@ nenhum cobre conteúdo do quiz, só o logo. Não era risco de toque errado: o to
 Alternativas descartadas: ver [LOG_OPCOES_DESCARTADAS.md](LOG_OPCOES_DESCARTADAS.md).
 
 **2. Dial de resultado.** A régua de sintonia no topo do resultado era estática. A agulha agora começa
-desafinada à esquerda, "procura", avança até chegar perto da marca central (4px antes, sem passar), recua e para
-em -28px ("quase sintonizado"; era -16px, o usuário pediu um recuo um pouco maior). 3,2s com atraso de 0,3s, só CSS (`@keyframes dialSettle`). Com
+desafinada à esquerda, "procura", avança até chegar a 2px da marca central (sem passar), pausa ~0,5s e recua para
+-28px ("quase sintonizado"; era -16px, o usuário pediu um recuo um pouco maior). 3,6s com atraso de 0,3s, só CSS (`@keyframes dialSettle`). Com
 `prefers-reduced-motion` a agulha fica parada no centro. Detalhe: a regra global de movimento reduzido
 (`*{animation:none}`) não alcança pseudo-elementos, então foi preciso acrescentar `.rgrid::before{animation:none!important}`.
 
@@ -619,11 +619,16 @@ Medido: centro da régua = centro da página em 375px e em 1280px; 4 menores ent
 120px e 24px constantes.
 
 **Luz de sintonia (ideia do usuário, 2026-10-22):** uma luz de 8px logo acima da marca central, vermelha (tijolo
-`--static`) e verde (`--ok`) só enquanto a agulha está a menos de 16px da marca, voltando a vermelha ao recuar.
-O verde dura cerca de 0,6s (de 1,7s a 2,3s da tela) e vem com pulso de tamanho (1,35x) e brilho, pra não depender só
-da cor (daltonismo). Medido a cada 100ms: a luz esteve verde exatamente nos momentos em que a agulha estava a menos
-de 16px, sem nenhuma divergência. Régua passou de 30px para 40px de altura (agulha com 28px) pra a luz caber.
-Em movimento reduzido tudo fica parado no estado final (agulha a -28px, luz vermelha).
+`--static`), verde (`--ok`) quando a agulha chega perto da marca e vermelha de novo quando ela recua. Com pulso de
+tamanho (1,35x) e brilho, pra não depender só da cor (daltonismo). Régua de 30px -> 40px de altura (agulha com 28px)
+pra a luz caber. Em movimento reduzido tudo fica parado no estado final (agulha a -28px, luz vermelha).
+
+**Alinhamento luz x agulha (correção, mesmo dia):** a 1ª versão (3,2s) acendia o verde com a agulha ainda a 13,6px e
+se aproximando, a agulha só chegava ao ponto mais perto 0,4s depois, não parava e, quando a luz estava cheia, já
+estava recuando (a 25px quando a luz apagava). Agora (3,6s): a agulha chega a 2px da marca central, PAUSA ali por
+~0,5s e só então recua pra -28px; a luz fica verde no instante em que a agulha chega (4,2px), segue verde durante a
+pausa e começa a apagar quando o recuo começa (vermelha por volta dos 9px). Medido a cada 50ms: nenhum instante com
+luz verde e agulha a mais de 10px; luz 100% verde durante toda a pausa; verde por ~0,75s.
 
 **Somente CSS:** o SHA-256 do `<script>` continua `9c3bdbdf4d66e0eb13f9c6c33970185cc6bf5d5be2773da6ee09f9cd1b9c1a6f`
 (copy e motor de pontuação intactos).
