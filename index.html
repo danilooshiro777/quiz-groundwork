@@ -577,21 +577,39 @@ function computeDoneFrom(aObj){return QKEYS.filter(k=>aObj[k]!==undefined&&aObj[
 /* ---- Mecanismo 18.1: captura de lead (Supabase) pra recuperação por e-mail ---- */
 const SUPABASE_URL="https://uhendqwqvuosergjsmbc.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_MVT3DSj1BV9T1rrQTaDbbA_6Sk_Szrt";
-let leadSyncChain=Promise.resolve();
+/* e-mail: so vale completo (algo@dominio.tld), sempre guardado sem espaco e em minusculas */
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function cleanEmail(v){ return String(v||"").trim().toLowerCase(); }
+function validEmail(v){ return EMAIL_RE.test(cleanEmail(v)); }
+/* lead_id: um por preenchimento (nao e o gw_tid da telemetria, que nunca cruza com a tabela de leads). Se a pessoa
+   corrigir o e-mail, o servidor atualiza a MESMA linha em vez de criar outra. Troca ao chegar no resultado, pra um
+   novo preenchimento neste aparelho nao sobrescrever o lead anterior. */
+let LID=localStorage.getItem("gw_lid");
+if(!LID){ LID=crypto.randomUUID(); localStorage.setItem("gw_lid",LID); }
+function rotateLeadId(){ LID=crypto.randomUUID(); localStorage.setItem("gw_lid",LID); }
+let leadSyncChain=Promise.resolve(), lastLeadBody="", leadTimer=null;
 function syncLead(extra){
-  if(!S.email) return;
+  if(!validEmail(S.email)) return;
   const payload=Object.assign({
-    p_email:S.email, p_name:S.name||null, p_answers:S.a,
+    p_lead_id:LID, p_email:cleanEmail(S.email), p_name:S.name||null, p_answers:S.a,
     p_completed:null, p_villain:null, p_persona:null
   }, extra||{});
+  const body=JSON.stringify(payload);
+  if(body===lastLeadBody) return;   /* nada mudou desde o ultimo envio */
+  lastLeadBody=body;
   /* fila serial: cada chamada so sai depois da anterior terminar, evita corrida
      entre telas adjacentes (ex: name->result, que disparam quase juntas) */
   leadSyncChain=leadSyncChain.then(()=>fetch(SUPABASE_URL+"/rest/v1/rpc/upsert_lead", {
-    method:"POST",
+    method:"POST", keepalive:true,
     headers:{ "apikey":SUPABASE_ANON_KEY, "Content-Type":"application/json" },
-    body:JSON.stringify(payload)
-  })).catch(()=>{});
+    body
+  })).then(res=>{ if(!res.ok&&lastLeadBody===body) lastLeadBody=""; })
+    .catch(()=>{ if(lastLeadBody===body) lastLeadBody=""; });
 }
+/* captura ao digitar sem pegar e-mail pela metade: so envia depois que o e-mail esta completo e a pessoa parou de
+   digitar (1,2s), ao sair do campo, ou quando a aba some (fechar, trocar de app) */
+function flushLead(){ clearTimeout(leadTimer); syncLead(); }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") flushLead(); });
 
 /* ---- Telemetria de funil (Mecanismo 23/24): abandono por pergunta, 100% anonimo ---- */
 let TID=localStorage.getItem("gw_tid");
@@ -914,12 +932,19 @@ const V={
       '<h1 class="qtitle">Where should I send your result?</h1>'+
       '<p class="qhelp">Your read is ready. I’ll keep a copy for you.</p>'+
       '<input type="email" id="em" placeholder="you@email.com" value="'+esc(S.email)+'">'+
-      navHTML("Continue",!S.email);
+      navHTML("Continue",!validEmail(S.email));
     const inp=document.getElementById("em");
-    inp.oninput=()=>{S.email=inp.value;document.getElementById("go").disabled=!inp.value.includes("@");};
+    inp.oninput=()=>{
+      S.email=inp.value;
+      const ok=validEmail(inp.value);
+      document.getElementById("go").disabled=!ok;
+      clearTimeout(leadTimer);
+      if(ok) leadTimer=setTimeout(syncLead,1200);
+    };
+    inp.onblur=flushLead;
     inp.focus();
     wire();
-    document.getElementById("go").onclick=()=>{ syncLead(); next(); };
+    document.getElementById("go").onclick=()=>{ flushLead(); next(); };
   },
   name(){
     col.className="col";
@@ -1159,7 +1184,7 @@ function render(){
   logFunnelEvent(s);
   if(s==="r1"&&predictVillain()!=="internal_block") maybeShowHint();
   if(s==="q8"&&predictPersona()===null) maybeShowHint();
-  if(s==="result"){ clearProgress(); syncLead({p_completed:true, p_villain:villainWinner(), p_persona:personaWinner()}); }
+  if(s==="result"){ clearProgress(); syncLead({p_completed:true, p_villain:villainWinner(), p_persona:personaWinner()}); rotateLeadId(); }
 }
 if(DEBUG){
   document.getElementById("refbadge").hidden=false;

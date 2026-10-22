@@ -337,6 +337,38 @@ e-mail → nome → resultado, confirmando via `service_role` no SQL Editor que 
 
 ---
 
+### Revisão do 18.1 (2026-10-22): sem duplicata, sem linha órfã, captura ao digitar
+
+**Achados do teste ao vivo:** (1) o envio só acontecia no clique em "Continue", ao contrário do que este log dizia
+("assim que digita"); (2) a validação era só `includes("@")`: aceitava "@" e dois e-mails colados; (3) o e-mail ia como
+digitado e o banco tinha `UNIQUE (email)` comum, então "Ana@x.com" e "ana@x.com" viravam dois leads; (4) corrigir o
+e-mail depois de avançar deixava a linha com o e-mail errado no banco.
+
+**Banco** (migração aplicada pelo usuário no SQL Editor em 2026-10-22; arquivos `SQL_LEADS_MIGRACAO_2026-10-22.sql` e
+`SQL_LEADS_ROLLBACK_2026-10-22.sql`): coluna `lead_id uuid` + índice único; índice único em `lower(email)` e check
+`email = lower(btrim(email))`; `upsert_lead` ganhou o 7º parâmetro `p_lead_id` (default null), normaliza o e-mail,
+recusa e-mail inválido (erro 22023 `invalid_email`), atualiza a MESMA linha quando o `lead_id` já existe (corrigir o
+e-mail não cria linha nova) e funde as linhas quando a pessoa corrige para um e-mail que já existe. A versão antiga de
+6 parâmetros saiu (duas versões deixariam o PostgREST ambíguo); quem ainda chama no formato antigo continua funcionando.
+
+**Quiz:** `validEmail` (`algo@dominio.tld`, sem espaço e com um único "@"), `cleanEmail` (trim + minúsculas), `gw_lid`
+(lead_id por preenchimento, separado do `gw_tid` da telemetria; troca ao chegar no resultado), captura ao digitar com
+espera de 1,2s depois da última tecla, ao sair do campo e quando a aba some (`visibilitychange`), `keepalive:true`,
+deduplicação do corpo já enviado (volta a tentar se o envio falhar). Textos e pontuação intactos; novo SHA-256 do
+`<script>`: `d14e5814a051bc0bca270dd4bb08a6902ddb517c0f5d7b53715824e1d2b38b3b`.
+
+**Testado:** local (gravador de rede) e contra o banco real: e-mail digitado com maiúsculas chega em minúsculas;
+corrigir o e-mail na mesma visita deixa 1 linha; mesmo e-mail em maiúsculas com `lead_id` novo adota a linha (0
+duplicata); corrigir para e-mail existente funde (1 linha, nome e `completed` preservados); e-mails inválidos dão 400
+`invalid_email`; formato antigo é aceito e normalizado. Linhas de teste apagadas (total de leads voltou a 0).
+
+**Limites conhecidos:** e-mail que parece válido mas está errado (`ana@gmial.com`) não é detectado; quem larga a página
+exatamente num endereço incompleto-mas-válido (ex.: `ana@exemplo.co`) fica com esse endereço; a captura antes do clique
+em "Continue" e a idade dentro das respostas pedem revisão de consentimento (CASL) com o advogado. A tabela `leads`
+ainda tem privilégio de SELECT para `anon` (sem política, o RLS devolve vazio); revogar seria defesa em profundidade.
+
+---
+
 ## Mecanismo 05 — Frictionless Kinetic Flow (auto-avanço)
 
 **Data:** 2026-09-28
