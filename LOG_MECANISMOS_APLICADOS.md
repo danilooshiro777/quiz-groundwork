@@ -606,10 +606,17 @@ nenhum cobre conteúdo do quiz, só o logo. Não era risco de toque errado: o to
 Alternativas descartadas: ver [LOG_OPCOES_DESCARTADAS.md](LOG_OPCOES_DESCARTADAS.md).
 
 **2. Dial de resultado.** A régua de sintonia no topo do resultado era estática. A agulha agora começa
-desafinada à esquerda, "procura", varre até o centro, passa um pouco e recua, parando levemente fora do centro
-("quase sintonizado"). 3,2s com atraso de 0,3s, só CSS (`@keyframes dialSettle`). Com `prefers-reduced-motion` a
-agulha fica parada no centro. Detalhe: a regra global de movimento reduzido (`*{animation:none}`) não alcança
-pseudo-elementos, então foi preciso acrescentar `.rgrid::before{animation:none!important}`.
+desafinada à esquerda, "procura", avança até chegar perto da marca central (4px antes, sem passar), recua e para
+em -16px ("quase sintonizado"). 3,2s com atraso de 0,3s, só CSS (`@keyframes dialSettle`). Com
+`prefers-reduced-motion` a agulha fica parada no centro. Detalhe: a regra global de movimento reduzido
+(`*{animation:none}`) não alcança pseudo-elementos, então foi preciso acrescentar `.rgrid::before{animation:none!important}`.
+
+**Marcas da régua (corrigidas em seguida a pedido do usuário):** antes o padrão partia da borda esquerda e a marca
+grande não caía no meio da página. Agora as marcas são ancoradas no centro: uma marca grande bem no meio da página,
+grandes a cada 120px e menores a cada 24px (5 divisões entre duas grandes, 4 marcas menores no meio), tudo simétrico.
+A largura da régua é arredondada pra par (`round(down,100%,2px)`) pra as marcas caírem em pixel inteiro.
+Medido: centro da régua = centro da página em 375px e em 1280px; 4 menores entre cada duas grandes; passos de
+120px e 24px constantes.
 
 **Somente CSS:** o SHA-256 do `<script>` continua `9c3bdbdf4d66e0eb13f9c6c33970185cc6bf5d5be2773da6ee09f9cd1b9c1a6f`
 (copy e motor de pontuação intactos).

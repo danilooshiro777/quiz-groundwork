@@ -212,19 +212,23 @@
   /* ---- focus ring on every interactive element ---- */
   button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-  /* ---- result: tuning-scale divider; a agulha varre ate o centro, passa um pouco e recua (quase sintonizado) ---- */
-  .rgrid::before{content:"";grid-column:1/-1;height:30px;border-bottom:1px solid var(--border);
+  /* ---- result: tuning-scale divider ----
+     Marcas ancoradas no CENTRO: uma marca grande bem no meio e, de cada lado, uma grande a cada 120px com 5 menores
+     entre elas (24px cada). Largura par pra marca cair em pixel inteiro. A agulha chega perto da marca central,
+     sem passar, e recua (quase sintonizado). */
+  .rgrid::before{content:"";grid-column:1/-1;justify-self:start;width:100%;width:round(down,100%,2px);
+    height:30px;border-bottom:1px solid var(--border);
     background:
       linear-gradient(var(--accent),var(--accent)) 50% 100%/2px 100% no-repeat,
-      repeating-linear-gradient(90deg,rgba(237,230,218,.14) 0 1px,transparent 1px 120px) left bottom/100% 22px no-repeat,
-      repeating-linear-gradient(90deg,rgba(237,230,218,.14) 0 1px,transparent 1px 24px) left bottom/100% 9px no-repeat;
+      linear-gradient(90deg,transparent 0 60px,rgba(237,230,218,.14) 60px 61px,transparent 61px 100%) 50% 100%/120px 22px repeat-x,
+      linear-gradient(90deg,transparent 0 12px,rgba(237,230,218,.14) 12px 13px,transparent 13px 100%) 50% 100%/24px 9px repeat-x;
     animation:dialSettle 3.2s cubic-bezier(.45,.05,.25,1) .3s both}
   @keyframes dialSettle{
-    0%{background-position:calc(50% - 150px) 100%,left bottom,left bottom}
-    14%{background-position:calc(50% - 160px) 100%,left bottom,left bottom}
-    56%{background-position:calc(50% + 12px) 100%,left bottom,left bottom}
-    72%{background-position:calc(50% - 16px) 100%,left bottom,left bottom}
-    100%{background-position:calc(50% - 16px) 100%,left bottom,left bottom}}
+    0%{background-position:calc(50% - 150px) 100%,50% 100%,50% 100%}
+    14%{background-position:calc(50% - 160px) 100%,50% 100%,50% 100%}
+    56%{background-position:calc(50% - 4px) 100%,50% 100%,50% 100%}
+    72%{background-position:calc(50% - 16px) 100%,50% 100%,50% 100%}
+    100%{background-position:calc(50% - 16px) 100%,50% 100%,50% 100%}}
 
   /* ---- jump drawer ---- */
   .jump{position:fixed;right:16px;bottom:16px;z-index:20}
