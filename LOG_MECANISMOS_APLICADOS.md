@@ -477,6 +477,23 @@ que continuam 100% manuais.
 
 ---
 
+### Ajuste do tempo do auto-avanço nas Q5 e Q8: híbrida (2026-10-23)
+
+**Contexto:** quando uma resposta abre um toast (badge de 50% na Q5, de 75% na Q8), o avanço esperava o toast inteiro
+(2,6s) antes de trocar de tela, para ele não dividir a tela com o indicador "Tuning in" da `rev5`/`rev8`. Medido ao vivo:
+o avanço trocava a tela no mesmo milissegundo em que o toast sumia; na Q5 o botão fica fora da tela, então a espera era
+2,6s de tela parada. Depois que o toast foi para o topo (sem cobrir conteúdo), a espera longa só continuava a fazer
+sentido antes de uma revelação.
+
+**Híbrida aplicada:** `const revNext=/^rev[58]$/.test(FLOW[i+1])&&!skipScreen(FLOW[i+1]); const ms=toastBusy?(revNext?2600:1500):900;`
+Se a próxima tela é uma revelação que vai aparecer: 2,6s (suspense limpo, sem toast por cima). Se é uma pergunta comum:
+1,5s (o toast passa por cima dela por ~1,1s sem cobrir nada). Sem toast: 0,9s como antes.
+
+**Testado** (cópia de teste, depois de aplicado no projeto): Q5 com revelação 2617ms; Q5 sem 1526ms; Q8 com 2617ms; Q8 sem
+1526ms; Q4/Q6/Q9 ~920ms. Mostrado em duas corridas completas e lentas (com as duas revelações, e sem nenhuma): a
+`rev5` e a `rev8` abriram limpas quando aparecem, e as Q6/Q9 abriram direto quando não. Textos e pontuação intactos;
+novo SHA-256 do `<script>`: `175b789b2dbe05e08d6b886e5a182ae5529f4fc0505808a5b563a7f5516f00f7`.
+
 ## Mecanismo 05.1 — Fill no botão + opt-out silencioso via "Back"
 
 **Data:** 2026-09-28

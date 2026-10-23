@@ -746,7 +746,10 @@ function question(key){
       if(tapped) tapped.classList.add("tap");
     }
     if(!multi && turnedOn && !autoAdvanceOff && AUTO_ADVANCE_FROM.includes(key)){
-      const ms=toastBusy?2600:900;
+      /* espera de 2,6s (toast inteiro) so' quando a proxima tela e' uma revelacao, pro suspense dela nao dividir a tela com o toast;
+         antes de uma pergunta comum o toast pode passar por cima dela, entao basta 1,5s */
+      const revNext=/^rev[58]$/.test(FLOW[i+1])&&!skipScreen(FLOW[i+1]);
+      const ms=toastBusy?(revNext?2600:1500):900;
       const fill=col.querySelector(".ctaFill");
       if(fill){
         fill.style.transitionDuration=ms+"ms";
