@@ -751,3 +751,17 @@ instante em que a agulha chega, segue acesa durante a pausa e começa a apagar q
 
 **Onde entrou:** `.hintToast`/`.hintToast.show`, `.rgrid::before`, `@keyframes dialSettle` e o bloco
 `@media (prefers-reduced-motion:reduce)`.
+
+## Toast do topo com borda âmbar (2026-10-23)
+
+**Pedido:** o usuário achou o toast da faixa do topo "meio apagado" (fundo e texto iguais ao resto do quiz, só um fio
+cinza embaixo) e sugeriu uma borda em linha na cor âmbar. Foram mostradas 5 variações (0 atual, 1 borda âmbar, 2 borda +
+barra lateral + ícone de sinal, 3 fundo âmbar suave, 4 faixa âmbar cheia); o usuário escolheu a **1**.
+
+**Aplicado:** `.hintToast` com `border-bottom:2px solid var(--accent)` (era `1px solid var(--border)`). Fundo, texto,
+altura (61px), posição e tempos inalterados. Vale para todos os toasts (correlação do Mecanismo 01 e badges de 25/50/75/100%
+do Mecanismo 18), porque todos usam `#hintToast`.
+
+**Somente CSS:** SHA-256 do `<script>` continua `175b789b2dbe05e08d6b886e5a182ae5529f4fc0505808a5b563a7f5516f00f7`
+(copy e motor de pontuação intactos). Verificado em 375px na tela `r1`: borda 2px `rgb(242,165,65)`, faixa de 61px.
+
