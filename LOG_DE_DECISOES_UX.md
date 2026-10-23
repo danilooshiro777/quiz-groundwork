@@ -38,4 +38,6 @@ navegar conforme o número de mecanismos cresceu.)*
 - **Resultado não recuperável (2026-10-22):** chegou na tela de resultado e fechou, limpa e recomeça do zero. Liberar o
   resultado depois por e-mail (link assinado) ficou como ideia futura — ver `LOG_MECANISMOS_PENDENTES.md` e
   `LOG_OPCOES_DESCARTADAS.md`.
-
+- **Toast de correlação em `r1` fica como está (2026-10-23):** aparece 0,9s depois de `r1` abrir e fica 2,6s na faixa do
+  topo; compete um pouco com o início da leitura, mas não cobre título nem botão. Usuário viu em tempo real e decidiu
+  não mexer. Opções (atrasar, mover, tirar) em `LOG_MECANISMOS_PENDENTES.md` e `LOG_OPCOES_DESCARTADAS.md`.

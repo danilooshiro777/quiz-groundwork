@@ -31,6 +31,31 @@ considerar as duas questões juntas.
 
 ---
 
+## Mecanismo 01 — toast de correlação por cima do início da leitura do `r1` (observação 2026-10-23)
+
+**Status:** usuário decidiu **deixar como está** (2026-10-23). Nada foi alterado no `index.html`.
+
+**O que foi observado:** na corrida sem reveal, o toast "Something's coming through — 2 of your last 4 answers line up."
+aparece em `r1` (tela de reforço, antes da Q5) enquanto a pessoa começa a ler o título.
+Medido em 375px, ritmo humano: `r1` abre em 0s, toast aparece em **0,9s**, some em **3,5s** (2,6s visível).
+Aparece só quando `predictVillain()!=="internal_block"` (no ramo `internal_block` a pessoa vê o `rev5` e o toast não dispara
+em `r1`); pode aparecer também em `q8` se `predictPersona()===null`. Trava de 1x por sessão (`hintShown`).
+
+**Por que compete:** fica 2,6s na faixa do topo (linha de visão), logo depois de a pessoa começar a ler, e fala de
+"respostas que se alinham" enquanto a tela diz "this isn't about effort". Não cobre o título, a barra de progresso nem o
+botão "Got it" (cobre só a faixa do logo). A competição é bem menor que a do toast sobre `rev5`/`rev8` (resolvida no
+Mecanismo 05, híbrida de 2026-10-23).
+
+**Opções levantadas, nenhuma aplicada:**
+1. Atrasar o toast em `r1` para ~4-5s, depois da leitura do título (ajuste mais leve; recomendada se voltar)
+2. Mover o toast para a abertura da Q5 (descartada pela análise: compete com a pergunta e com o badge de 50%)
+3. Tirar o toast do `r1` e deixá-lo só na Q8 (mais limpo, mas perde o sinal "algo está aparecendo" na tela de reforço)
+
+**Reabre se:** houver dado de abandono/leitura em `r1`, ou o usuário quiser retomar por critério qualitativo. Decidir
+junto com o "Ritmo `r1 → q5 → rev5`" acima, que é o mesmo trecho.
+
+---
+
 ## Mecanismo 03 — Baseline Anchoring (pedido 2x)
 
 **Pedido original (2 nomes diferentes pro mesmo mecanismo):** "Sinalização de performance
