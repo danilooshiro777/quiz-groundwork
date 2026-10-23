@@ -671,17 +671,23 @@ const pendingTimers=[];
 function later(fn,ms){ const t=setTimeout(fn,ms); pendingTimers.push(t); return t; }
 function cancelPending(){ pendingTimers.splice(0).forEach(clearTimeout); }
 function go(n){ cancelPending(); i=Math.max(0,Math.min(FLOW.length-1,n)); render(); }
+/* telas de revelacao so existem quando a frase delas e' verdadeira pra essa pessoa; a mesma regra vale na ida e na volta */
+function skipScreen(s){
+  if(s==="rev5") return !(predictVillain()==="internal_block"&&S.a.q5&&S.a.q5!=="none");
+  if(s==="rev8"){
+    const pp=predictPersona(), o8=Q.q8.o.find(x=>x.id===S.a.q8);
+    return !(pp&&o8&&o8.persona===pp);
+  }
+  return false;
+}
 function next(){
   let n=i+1;
-  while(n<FLOW.length){
-    const s=FLOW[n];
-    if(s==="rev5"&&!(predictVillain()==="internal_block"&&S.a.q5&&S.a.q5!=="none")){n++;continue;}
-    if(s==="rev8"){
-      const pp=predictPersona(), o8=Q.q8.o.find(x=>x.id===S.a.q8);
-      if(!(pp&&o8&&o8.persona===pp)){n++;continue;}
-    }
-    break;
-  }
+  while(n<FLOW.length&&skipScreen(FLOW[n])) n++;
+  go(n);
+}
+function prev(){
+  let n=i-1;
+  while(n>0&&skipScreen(FLOW[n])) n--;
   go(n);
 }
 function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
@@ -699,7 +705,7 @@ function navHTML(cta,dis){
 let autoAdvanceOff=false;
 function wire(){
   const b=document.getElementById("back");
-  if(b) b.onclick=()=>{ autoAdvanceOff=true; go(i-1); };
+  if(b) b.onclick=()=>{ autoAdvanceOff=true; prev(); };
   const g=document.getElementById("go"); if(g) g.onclick=next;
 }
 
@@ -1015,7 +1021,7 @@ function wireTags(){
 }
 /* mecanismo 12: o blur so' se desfaz quando a pessoa clica em "Reveal my read" */
 function wireGate(){
-  const b=document.getElementById("back"); if(b) b.onclick=()=>go(i-1);
+  const b=document.getElementById("back"); if(b) b.onclick=prev;
   const u=document.getElementById("unlock");
   if(u) u.onclick=()=>{
     const t=document.getElementById("revealText"); if(t) t.style.filter="blur(0)";

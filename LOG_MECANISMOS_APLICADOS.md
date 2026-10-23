@@ -416,6 +416,24 @@ outra ordem) não zeram nada; formato antigo (sem `lead_id`): só o nome não ze
 
 ---
 
+### Correção do "Back" nas telas de revelação (2026-10-23)
+
+**Achado (teste do Mecanismo 05):** o avanço (`next()`) pula `rev5` e `rev8` quando a frase delas não vale para a pessoa
+(`rev5`: vilão previsto `internal_block` e Q5 diferente de "None"; `rev8`: persona prevista igual à persona da Q8), mas o
+"Back" só fazia `go(i-1)`, "uma tela para trás na lista". Quem não se encaixava via, ao voltar da Q6 ou da Q9, uma
+revelação que o quiz tinha escondido na ida ("Something here… we kind of knew you'd pick that one" / "That confirms what
+we've suspected…"), uma afirmação sem base. Defeito de antes das mudanças de hoje.
+
+**Correção:** a regra de pular virou uma função só, `skipScreen(s)`, usada por `next()` e por um novo `prev()`; os dois
+"Back" (`wire()` e `wireGate()`) chamam `prev()`. O primeiro "Back" continua desligando o auto-avanço (Mecanismo 05.1).
+
+**Testado:** ida até a Q9 e volta apertando "Back" até o início, nos 4 casos (nenhuma revelação, só `rev5`, só `rev8`,
+as duas): em todos a volta passa exatamente pelas mesmas telas da ida, em ordem inversa; revelação vista na ida aparece
+na volta, revelação pulada na ida não aparece. Observação: a tela de priming não tem botão "Back" (só "Skip this" e
+"Continue"), então a volta não atravessa o priming. Textos e pontuação intactos; novo SHA-256 do `<script>`: `80489cf5166e61ec79f68041004273d41430b52cc9cb7e2ae38a8d4543c961da`.
+
+---
+
 ## Mecanismo 05 — Frictionless Kinetic Flow (auto-avanço)
 
 **Data:** 2026-09-28
