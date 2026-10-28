@@ -662,6 +662,20 @@ de foco visível no campo. Zero erro de console.
 **Onde entrou:** `inp.focus()` adicionado em `V.q7()`, `V.email()`, `V.name()`, logo após o
 `oninput`. Nenhuma mudança em `Q`/`R`/`T` ou em CSS (`.opt` já estava dentro do padrão).
 
+**Reauditoria em 2026-10-28** (as 21 telas pelo menu `?debug=1`, cópia sem banco, código atual; viewports 375x812, 375x667 e 320x568;
+altura do botão = base do último botão da tela na página, "fora" = abaixo da altura da janela):
+- **Autofoco:** `q7`, `email` e `name` continuam com o campo focado nos 3 tamanhos.
+- **Cards `.opt`:** altura mínima 60px (q1 a q4, q6, q9, q10 em 375px; 87px em q5, q8 e em q1/q6 a 320px). Tags: 40px (`.tagChip`).
+- **Largura:** nenhuma tela passa da largura da janela (scrollWidth = largura) em 320px; a única leitura diferente (376) veio do painel de teste
+  que mudou o próprio tamanho ao abrir o resultado.
+- **Sem rolagem — não vale mais.** O botão fica **fora da tela** em: 375x812: q5 (889), reforço 2 (932), reforço 3 (1501);
+  375x667: também q1 (780), q3 (731), q4 (803), reforço 1 (769), `rev5` (680), q8 (710), priming 2 (703); 320x568: quase todas
+  as telas (exceto q7, email e name). Sem desfecho: antes da Mec. 06 e das tags da `rev5`/`rev8` a conta era outra.
+- **Uma ação por tela:** `rev5` e `rev8` agora têm duas ações em sequência (marcar uma tag e depois revelar), por decisão do usuário
+  (Mecanismo 17 obrigatório, 2026-10-28).
+- **Pendente de confirmar no celular real:** `email` chega depois da tela `load` (temporizador), então o `focus()` não vem de um toque;
+  iOS/Chrome do celular costumam não abrir o teclado nesse caso. Na `q7` e no `name` o foco vem logo depois de um toque no botão.
+
 ---
 
 ## Auditoria de otimização mobile (pós Mecanismos 08/09)
