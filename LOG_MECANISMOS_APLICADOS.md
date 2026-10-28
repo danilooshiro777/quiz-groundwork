@@ -528,6 +528,21 @@ volta pra Q4, **sem toast** → segue até Q5 → responde → fica parada, conf
 desligamento vale pro resto da sessão, não só na tela onde clicou Back. Zero erro de
 console.
 
+**Reteste em 2026-10-28 (375x812, cópia sem banco, código atual):**
+- Fill na Q4 (sem toast): duração CSS 900ms, largura linear 0→89% aos 812ms, avanço aos ~900ms; o botão da tela
+  seguinte volta a 0%.
+- Fill na Q5 (toast "Tuning in — 50% read." ativo, próxima tela é pergunta comum): duração 1500ms, linear até 92% aos
+  1,4s, avanço aos ~1,6s (espera híbrida de 2026-10-23).
+- "Back" na Q6: volta à Q5 sem nenhum toast (nem no clique, nem 1s depois); a resposta da Q5 continua marcada; responder
+  de novo na Q5 não anima o fill (sem `transitionDuration`) e não avança, nem em 3,5s. O desligamento segue valendo
+  para as perguntas seguintes (usado o botão "Continue" para avançar à mão).
+- Posição do botão na página (altura 812): Q5 topo 830/base 884 (**fora da tela**, precisa rolar), Q6 529/583,
+  Q8 650/704, Q9 500/555; Q4 visível, rente à borda de baixo. Em telas mais baixas (ex.: 667px) mais perguntas ficam
+  com o botão fora da tela, e o fill não é visto.
+- Movimento reduzido: o CSS global (`transition:none`) faz o fill aparecer cheio de uma vez; o avanço continua no mesmo tempo.
+- Não coberto por mudança: `autoAdvanceOff` é só uma variável em memória (não vai para `localStorage`), então recarregar
+  a página ou retomar pelo banner liga o auto-avanço de novo.
+
 **Onde entrou:** `.ctaFill` (CSS nova), `navHTML()` (elemento `<span class="ctaFill">`
 adicionado dentro do botão), `autoAdvanceOff` (nova variável de sessão), `wire()` (Back
 seta `autoAdvanceOff=true` antes de navegar), `.opt.onclick` dentro de `question()`
