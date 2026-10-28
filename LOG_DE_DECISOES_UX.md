@@ -41,3 +41,6 @@ navegar conforme o número de mecanismos cresceu.)*
 - **Toast de correlação em `r1` fica como está (2026-10-23):** aparece 0,9s depois de `r1` abrir e fica 2,6s na faixa do
   topo; compete um pouco com o início da leitura, mas não cobre título nem botão. Usuário viu em tempo real e decidiu
   não mexer. Opções (atrasar, mover, tirar) em `LOG_MECANISMOS_PENDENTES.md` e `LOG_OPCOES_DESCARTADAS.md`.
+- **Mecanismo 05.1 fica como está (2026-10-28):** o fill do botão não aparece quando o botão está fora da tela (ex.: Q5 em
+  375x812) e o opt-out via "Back" não sobrevive a recarregar. Usuário decidiu não mexer. Ver `LOG_MECANISMOS_PENDENTES.md`.
+

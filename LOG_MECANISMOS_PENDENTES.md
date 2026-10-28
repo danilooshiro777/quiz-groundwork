@@ -56,6 +56,24 @@ junto com o "Ritmo `r1 → q5 → rev5`" acima, que é o mesmo trecho.
 
 ---
 
+## Mecanismo 05.1 — botão fora da tela e opt-out que não sobrevive a recarregar (observações 2026-10-28)
+
+**Status:** usuário decidiu **deixar como está** (2026-10-28). Nada foi alterado no `index.html`.
+
+**1. O fill do botão nem sempre é visível.** Medido em 375x812: topo do botão na página, Q5 830 (fora da tela, base 884),
+Q6 529, Q8 650, Q9 500; Q4 rente à borda de baixo. Em telas mais baixas (ex.: 667px) mais perguntas ficam assim. A pessoa
+vê a próxima pergunta abrir sem ver o que a causou; o avanço em si funciona.
+*Ideia, não aplicada:* rolar a página até o botão quando ele estiver fora de vista no momento do clique.
+
+**2. O opt-out via "Back" não persiste.** `autoAdvanceOff` é só uma variável em memória; recarregar a página ou retomar
+pelo banner liga o auto-avanço de novo.
+*Ideia, não aplicada:* guardar o flag em `sessionStorage` (some ao fechar a aba) ou `localStorage` (dura mais, mas a
+próxima pessoa no mesmo aparelho herdaria; ver o mesmo cuidado do `lead_id`).
+
+**Reabre se:** houver reclamação ou dado de abandono nas Q4/Q5, ou o usuário quiser retomar.
+
+---
+
 ## Mecanismo 03 — Baseline Anchoring (pedido 2x)
 
 **Pedido original (2 nomes diferentes pro mesmo mecanismo):** "Sinalização de performance
