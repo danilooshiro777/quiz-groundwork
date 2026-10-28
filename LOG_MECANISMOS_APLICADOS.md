@@ -583,6 +583,17 @@ abandono).
 clique na opção aciona o Mecanismo 05 normalmente (auto-avanço pra `r1` sem interferência).
 `q5` mostra o kicker e o botão "Let it out". Zero erro de console.
 
+**Reteste em 2026-10-28 (375x812 e 320x568, cópia sem banco, código atual):**
+- Botão e kicker em todas as perguntas: Q1-Q3 "Continue"; **Q4 "Name it" + kicker "Naming it is how the signal starts coming
+  through."**; **Q5 "Let it out" + kicker "The ones you recognize stop running in the background."**; Q6-Q9 "Continue";
+  Q10 "See my result". Kicker só existe em Q4 e Q5. Textos idênticos aos de `RELIEF_KICKER`/`RELIEF_CTA`.
+- Botão começa desativado sem resposta e ativa ao marcar, com o texto próprio nos dois estados.
+- Largura: em 375px o kicker da Q4 cabe em 1 linha, rente à margem direita (borda em 356 de 357); em 320px quebra em 2
+  linhas ("through." sozinho na 2ª), sem rolagem horizontal; kicker da Q5 sempre em 2 linhas. Contraste âmbar `--accent`
+  sobre `--ground`: 9,04:1.
+- Posição do botão na página: em 375x812 o "Let it out" (Q5) fica fora da tela; em 320x568 o "Name it" (Q4) também
+  (topo em 846). Ver `LOG_MECANISMOS_PENDENTES.md` (Mecanismo 05.1, mesmo tema do fill).
+
 **Onde entrou:** `.reliefKicker` (CSS nova), `RELIEF_KICKER`/`RELIEF_CTA` (novas
 constantes), `question()` — kicker condicional acima de `.qtitle` e texto do botão
 condicional, ambos só disparando pra `key` em `RELIEF_KICKER`/`RELIEF_CTA`. Nenhuma mudança
