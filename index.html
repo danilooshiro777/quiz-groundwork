@@ -84,6 +84,12 @@
   .opt.tap{animation:tapPulse .32s cubic-bezier(.34,1.56,.64,1)}
 
   .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  /* barra de botoes fixa no rodape quando o botao nao cabe na tela (sem efeito quando cabe: o sticky so' age ao rolar);
+     a margem negativa/padding compensam o espaco pra nao mexer na posicao do botao nas telas curtas */
+  .col>.nav{position:sticky;bottom:0;z-index:20;margin:-10px -24px 0;
+    padding:10px 24px calc(12px + env(safe-area-inset-bottom,0px));
+    background:var(--ground);box-shadow:0 -14px 16px -8px var(--ground)}
+  @media(max-width:600px){ .col>.nav{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px} }
   .back{background:none;border:0;color:var(--muted);cursor:pointer;padding:8px 0;font-size:var(--fs-sm)}
   .back:hover{color:var(--ink)}
   .cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#15130F;
@@ -244,7 +250,7 @@
     69%,100%{background:var(--static);opacity:.6;box-shadow:0 0 0 0 rgba(242,165,65,0);transform:scale(1)}}
 
   /* ---- jump drawer ---- */
-  .jump{position:fixed;right:16px;bottom:16px;z-index:20}
+  .jump{position:fixed;right:16px;bottom:92px;z-index:20}
   .jump summary{list-style:none;cursor:pointer;background:var(--ink);color:var(--ground);
     border-radius:99px;padding:9px 16px;font-size:var(--fs-xs);letter-spacing:.08em;
     text-transform:uppercase;font-weight:600;box-shadow:var(--shadow)}

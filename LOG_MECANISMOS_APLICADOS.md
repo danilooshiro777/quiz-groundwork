@@ -881,3 +881,26 @@ de funil (23/24) depois do deploy.
 
 **SHA-256 do `<script>`:** `c8d6143ca27b10b9653f216cc8efc3c721a962fbc22c7ffb4807d9c746226a30` (anterior da mesma data: `9786cdac…`).
 
+## Barra de botões fixa no rodapé quando o botão não cabe (2026-10-28)
+
+**Origem:** a reauditoria dos Mecanismos 08/09 mostrou o botão de avançar fora da tela em várias telas (375x667 e 320x568 em quase todas;
+em 375x812 na Q5 e nos reforços 2 e 3). Entre as 3 opções (barra fixa, rolar até o botão, deixar), o usuário escolheu a barra fixa, depois
+de ver uma demonstração (protótipo ligado por `?proto=1` só na cópia de teste) e confirmar que vale para **todos os tamanhos**.
+
+**Aplicado (só CSS, 7 linhas):** `.col>.nav{position:sticky;bottom:0;z-index:20}` com fundo `--ground`, sombra de esmaecimento acima, margem
+negativa nas laterais (24px; 18px até 600px) e `margin-top:-10px`/`padding-top:10px` para não mover o botão nas telas curtas, mais
+`padding-bottom` com `env(safe-area-inset-bottom)`. Vale para todo `.nav` que é filho direto da coluna (perguntas, reforços, `rev5`/`rev8`,
+portões de e-mail e nome); o `.nav` do banner de retomada não é filho direto, então não muda. No menu debug, a pílula "Screens" subiu de
+`bottom:16px` para `92px` para não ficar em cima da barra.
+
+**Efeito:** onde o botão já cabe, nada muda (Q2 563px, Q6 589px, idênticos aos de antes em 375x667). Onde não cabe, a barra gruda na base da janela
+e o botão fica visível; o preenchimento do Mecanismo 05.1 passa a ser visto (amostras: 9% a 87% em 0,9s, base do botão a 655 de 667px).
+
+**Testado (cópia sem banco, `?debug=1`, as 19 telas com botão):** 375x667, 320x568, 375x812 e 1280x800: **19 de 19 com o botão visível, nenhuma passa da
+largura**. A barra grudou em 10 telas (375x667), 16 (320x568), 4 (375x812) e 3 (1280x800: Q4, reforço 2, reforço 3). Corrida completa fora do debug em
+375x667: resultado igual ao de antes, `q8_realness` enviado, tags obrigatórias funcionando.
+
+**Não testado:** teclado aberto no celular de verdade (muda a altura da janela); as telas de e-mail e nome cabem sem rolar, então a barra não age ali.
+
+**SHA-256 do `<script>`:** inalterado, `c8d6143ca27b10b9653f216cc8efc3c721a962fbc22c7ffb4807d9c746226a30` (mudança só de CSS).
+

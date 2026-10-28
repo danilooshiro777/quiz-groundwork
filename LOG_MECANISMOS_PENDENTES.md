@@ -63,7 +63,7 @@ junto com o "Ritmo `r1 → q5 → rev5`" acima, que é o mesmo trecho.
 **1. O fill do botão nem sempre é visível.** Medido em 375x812: topo do botão na página, Q5 830 (fora da tela, base 884),
 Q6 529, Q8 650, Q9 500; Q4 rente à borda de baixo. Em telas mais baixas (ex.: 667px) mais perguntas ficam assim. A pessoa
 vê a próxima pergunta abrir sem ver o que a causou; o avanço em si funciona.
-*Ideia, não aplicada:* rolar a página até o botão quando ele estiver fora de vista no momento do clique.
+*Resolvido em 2026-10-28:* barra de botões fixa no rodapé (ver `LOG_MECANISMOS_APLICADOS.md`); o fill agora aparece em todas as telas.
 
 **2. O opt-out via "Back" não persiste.** `autoAdvanceOff` é só uma variável em memória; recarregar a página ou retomar
 pelo banner liga o auto-avanço de novo.

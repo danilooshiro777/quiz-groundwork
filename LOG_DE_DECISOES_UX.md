@@ -50,4 +50,6 @@ navegar conforme o número de mecanismos cresceu.)*
 - **Tag obrigatória para revelar (2026-10-28):** em `rev5` e `rev8` o botão "Reveal my read" só libera depois de marcar pelo menos uma
   tag, para gerar compromisso/ação antes da leitura. Pedido do usuário depois de ver as telas na prática (a versão opcional deixava
   revelar sem clicar). Acompanhar abandono nessas duas telas.
+- **Barra de botões fixa no rodapé, todos os tamanhos (2026-10-28):** o botão de avançar fica sempre visível (grudado na base da janela quando não
+  cabe, no lugar de sempre quando cabe). Usuário escolheu entre 3 opções depois de ver um protótipo. Ver `LOG_MECANISMOS_APLICADOS.md`.
 
