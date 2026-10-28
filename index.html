@@ -263,7 +263,6 @@
   .tagChip.on{background:var(--accent-wash);border-color:var(--accent);color:var(--accent-deep)}
   /* pergunta de tag da rev8 (q8_realness): mesma tag do mecanismo 17, so o bloco de texto acima e' novo */
   .realQ{margin:0 0 18px}
-  .realOpt{font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 6px}
   .realL1{font-size:var(--fs-sm);color:var(--muted);margin:0 0 4px}
   .realL2{font-family:var(--serif);font-size:var(--fs-lg);line-height:1.3;color:var(--ink);margin:0}
   .realQ .tagWrap{margin:12px 0 0}
@@ -862,7 +861,7 @@ const V={
       '<p class="sub">That’s not a coincidence. It’s the kind of thing that only lands if you’re actually living it.</p>'+
       '</div>';
     const gateNav='<div class="nav" id="revNav"><button class="back" id="back">Back</button>'+
-      '<button class="cta" id="unlock">Reveal my read <span aria-hidden="true">→</span></button></div>';
+      '<button class="cta" id="unlock" disabled>Reveal my read <span aria-hidden="true">→</span></button></div>';
     const render1=()=>{
       col.innerHTML=head("Reinforcement")+revealHTML+tagRefine()+gateNav;
       wireTags(); wireGate();
@@ -882,7 +881,7 @@ const V={
       '<p class="sub">And if we can see this much from a handful of answers, picture what happens when we pin down exactly what’s holding you back, and shut it off for good.</p>'+
       '</div>';
     const gateNav='<div class="nav" id="revNav"><button class="back" id="back">Back</button>'+
-      '<button class="cta" id="unlock">Reveal my read <span aria-hidden="true">→</span></button></div>';
+      '<button class="cta" id="unlock" disabled>Reveal my read <span aria-hidden="true">→</span></button></div>';
     delete S.a.q8_realness;   /* como as tags da rev5, a tela sempre abre sem marcação (dado e tela andam juntos) */
     const render1=()=>{
       col.innerHTML=head("Reinforcement")+realnessQuestion()+revealHTML+gateNav;
@@ -1034,13 +1033,17 @@ function tagRefine(){
     TAG_OPTIONS.map(t=>'<button type="button" class="tagChip" aria-pressed="false" data-t="'+t+'">'+t+'</button>').join("")+'</div>';
 }
 function wireTags(){
-  document.querySelectorAll(".tagChip").forEach(el=>el.onclick=()=>{ const on=el.classList.toggle("on"); el.setAttribute("aria-pressed",on); });
+  document.querySelectorAll(".tagChip").forEach(el=>el.onclick=()=>{ const on=el.classList.toggle("on"); el.setAttribute("aria-pressed",on); gateByTags(); });
 }
-/* rev8: pergunta de tag opcional, uma so resposta (q8_realness). Guardada junto das respostas, sem uso em pontuacao */
+/* rev5 e rev8: o desfoque so' libera depois de a pessoa marcar pelo menos uma tag (compromisso antes de ver a leitura) */
+function gateByTags(){
+  const u=document.getElementById("unlock");
+  if(u) u.disabled=!document.querySelector(".tagChip.on");
+}
+/* rev8: pergunta de tag obrigatoria pra revelar, uma so resposta (q8_realness). Guardada junto das respostas, sem uso em pontuacao */
 const REALNESS_OPTIONS=[["not_yet","Not yet"],["a_little","A little"],["quite","Quite"],["fully","Fully"]];
 function realnessQuestion(){
   return '<div class="realQ" role="group" aria-labelledby="realL2">'+
-    '<p class="realOpt">Optional</p>'+
     '<p class="realL1">Picture the change you just picked.</p>'+
     '<p class="realL2" id="realL2">How real does it feel right now?</p>'+
     '<div class="tagWrap">'+
@@ -1054,7 +1057,7 @@ function wireRealness(){
     chips.forEach(c=>{ c.classList.remove("on"); c.setAttribute("aria-pressed","false"); });
     if(wasOn){ delete S.a.q8_realness; }
     else { el.classList.add("on"); el.setAttribute("aria-pressed","true"); S.a.q8_realness=el.dataset.v; }
-    saveProgress();
+    saveProgress(); gateByTags();
   });
 }
 /* mecanismo 12: o blur so' se desfaz quando a pessoa clica em "Reveal my read" */

@@ -47,4 +47,7 @@ navegar conforme o número de mecanismos cresceu.)*
   desfoque, dar uma ação, deixar), o usuário escolheu dar uma ação, com copy do Coworking: "How real does it feel right now?"
   (tags Not yet / A little / Quite / Fully). A resposta só é guardada (`q8_realness`), sem uso em pontuação ou resultado, e a
   tela não promete que ela muda a leitura.
+- **Tag obrigatória para revelar (2026-10-28):** em `rev5` e `rev8` o botão "Reveal my read" só libera depois de marcar pelo menos uma
+  tag, para gerar compromisso/ação antes da leitura. Pedido do usuário depois de ver as telas na prática (a versão opcional deixava
+  revelar sem clicar). Acompanhar abandono nessas duas telas.
 

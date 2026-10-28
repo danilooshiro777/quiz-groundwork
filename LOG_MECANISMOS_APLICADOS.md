@@ -844,3 +844,26 @@ resposta (é só tela, anônima, e não cruza com leads).
 **SHA-256 do `<script>`:** passou de `175b789b…` para `9786cdac38c1f7ea1bb6115812454c50259e20df45b9aded3f1424bbe93ec79f` (a
 mudança é intencional: copy nova da `rev8` e `q8_realness`; copy/pontuação existentes intactas).
 
+### Revisão no mesmo dia: tag obrigatória para revelar, em `rev5` e `rev8` (2026-10-28)
+
+**Pedido do usuário** (ao ver na prática): "a pessoa consegue revelar sem antes clicar nas opções, não gostei, quero que ela
+clique nas opções, para gerar o ar de compromisso/ação". Vale para as **duas** telas de desfoque: `rev5` (tags "When does it hit
+hardest?") e `rev8` (tags "How real does it feel right now?").
+
+**Aplicado:** o botão "Reveal my read" (`#unlock`) nasce `disabled` (mesmo visual de botão apagado das perguntas, `.cta[disabled]`)
+e `gateByTags()` o libera quando há pelo menos uma `.tagChip.on`; desmarcar tudo apaga o botão de novo. `rev5` continua de seleção
+múltipla (basta 1), `rev8` de seleção única (tocar na marcada desmarca e apaga o botão). O rótulo "Optional" da `rev8` saiu (era a
+variante do pedido para o caso opcional). Textos, tempos e transição do desfoque iguais.
+
+**Efeito no dado:** `q8_realness` agora existe sempre que a `rev8` aparece e a pessoa passa dela (antes podia faltar). As tags da
+`rev5` continuam sem ser guardadas (decisão anterior de deixar como está; só agora são obrigatórias).
+
+**Testado (375x812, cópia sem banco):** botão apagado ao abrir nas duas telas, tocar nele não revela (desfoque segue 6px); acende com
+1 tag; desmarcar todas apaga; "Reveal my read" libera o texto; sem o rótulo "Optional". Corrida completa: resultado igual ao de antes
+(`internal_block`/`relational`), `q8_realness` = `a_little` nas 3 chamadas.
+
+**Pontos de atenção (não alterados):** a regra obrigatória é mais atrito, então vale olhar o abandono em `rev5`/`rev8` na telemetria
+de funil (23/24) depois do deploy.
+
+**SHA-256 do `<script>`:** `c8d6143ca27b10b9653f216cc8efc3c721a962fbc22c7ffb4807d9c746226a30` (anterior da mesma data: `9786cdac…`).
+
