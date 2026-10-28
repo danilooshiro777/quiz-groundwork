@@ -43,4 +43,8 @@ navegar conforme o número de mecanismos cresceu.)*
   não mexer. Opções (atrasar, mover, tirar) em `LOG_MECANISMOS_PENDENTES.md` e `LOG_OPCOES_DESCARTADAS.md`.
 - **Mecanismo 05.1 fica como está (2026-10-28):** o fill do botão não aparece quando o botão está fora da tela (ex.: Q5 em
   375x812) e o opt-out via "Back" não sobrevive a recarregar. Usuário decidiu não mexer. Ver `LOG_MECANISMOS_PENDENTES.md`.
+- **`rev8` ganha pergunta de tag (2026-10-28):** o desfoque sem ação antes do botão não fazia sentido. Entre as opções (tirar o
+  desfoque, dar uma ação, deixar), o usuário escolheu dar uma ação, com copy do Coworking: "How real does it feel right now?"
+  (tags Not yet / A little / Quite / Fully). A resposta só é guardada (`q8_realness`), sem uso em pontuação ou resultado, e a
+  tela não promete que ela muda a leitura.
 

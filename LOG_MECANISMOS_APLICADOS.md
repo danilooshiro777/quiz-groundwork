@@ -802,3 +802,45 @@ do Mecanismo 18), porque todos usam `#hintToast`.
 **Somente CSS:** SHA-256 do `<script>` continua `175b789b2dbe05e08d6b886e5a182ae5529f4fc0505808a5b563a7f5516f00f7`
 (copy e motor de pontuação intactos). Verificado em 375px na tela `r1`: borda 2px `rgb(242,165,65)`, faixa de 61px.
 
+## Pergunta de tag na `rev8`: `q8_realness` (2026-10-28)
+
+**Pedido:** a `rev8` borrava o texto sem nenhuma ação antes do "Reveal my read" (a `rev5` tem as tags do Mecanismo 17). Copy
+trazida do Coworking pelo usuário e colada como prompt de implementação.
+
+**Copy (do usuário, verbatim):** "Picture the change you just picked." (linha 1, `--muted`, pequena) / "How real does it feel right
+now?" (linha 2, Newsreader, `--fs-lg`) / tags "Not yet" · "A little" · "Quite" · "Fully" / rótulo "Optional" (pequeno, acima da
+linha 1, porque a Q5 permite pular; o prompt mandava acrescentar nesse caso). Nenhum texto existente foi alterado
+(só 3 linhas de lógica removidas: o `p_answers`, e o `col.innerHTML`/`wireGate` do `render1` da `rev8`).
+
+**Comportamento:**
+- Mesma tag (`.tagChip`) do Mecanismo 17, com o mesmo desfoque de 0,5s ao tocar em "Reveal my read", mesmo botão
+  ("Reveal my read" -> "Continue") e "Tuning in" de 0,9s antes (e movimento reduzido sem ele).
+- **Opcional**, seleção **única**: tocar em outra tag troca; tocar na marcada desmarca (campo vira ausente).
+- Aparece só quando a `rev8` aparece (regra de `skipScreen("rev8")` intacta); no caso de pular, vai direto à Q9, sem tags.
+- Ao abrir a tela ela sempre começa sem marcação, como a `rev5` (dado e tela andam juntos): `delete S.a.q8_realness` no início
+  de `rev8()`. Menu debug (`?debug=1`): a tela continua alcançável e mostra as tags.
+- Acessibilidade: `role="group"` com `aria-labelledby` na linha 2, `aria-pressed` em cada tag, teclado Tab/Enter/Espaço com o
+  anel âmbar global (2px, `button:focus-visible`), medido com teclas reais.
+
+**Dado:** valores `not_yet`, `a_little`, `quite`, `fully` em `S.a.q8_realness`, que segue no `p_answers` do lead (`answers` jsonb);
+só vale se a `rev8` aparece para a pessoa (`answersForLead()` tira o campo quando `skipScreen("rev8")`). **Não entra em pontuação,
+ramificação nem resultado** (`tally()` só lê as chaves de `Q`; contagens usam `QKEYS`). Telemetria de funil **não** recebe a
+resposta (é só tela, anônima, e não cruza com leads).
+
+**Diferenças em relação ao texto do pedido (decididas na implementação):**
+1. Não existe `funnel-content.json` neste projeto: os textos ficam no `index.html`.
+2. As tags da Q5 **não são salvas nem enviadas** (só mudam de classe) e são de seleção múltipla; para a `rev8` foi preciso
+   seleção única e um jeito de guardar, então o armazenamento é novo (junto das respostas), não "o mesmo da Q5".
+3. O pedido falava em quebrar em duas linhas em 390px: as 4 tags cabem em uma linha (e quebram sozinhas se faltar espaço).
+
+**Testado (cópia sem banco e banco real):**
+- 390x844: antes, tag marcada e depois de revelar conferidos; 1280px: mesmo layout centrado.
+- Corridas completas com as mesmas respostas: tag "Quite", tag "Fully" e nenhuma tag deram o mesmo resultado (texto e
+  vilão `internal_block`/persona `relational`); `p_answers` com `q8_realness` = `quite` / `fully` / ausente.
+- Tag marcada, "Back", Q8 trocada para resposta que some com a `rev8`: nenhuma das 3 chamadas ao banco levou `q8_realness`.
+- Banco real (modo debug, sem telemetria): 3 chamadas `upsert_lead` com 204; a linha `claude-teste-q8real@example.com` tinha
+  `answers->>'q8_realness' = 'quite'`, `completed = true`; depois apagada (0 linhas de teste restantes).
+
+**SHA-256 do `<script>`:** passou de `175b789b…` para `9786cdac38c1f7ea1bb6115812454c50259e20df45b9aded3f1424bbe93ec79f` (a
+mudança é intencional: copy nova da `rev8` e `q8_realness`; copy/pontuação existentes intactas).
+

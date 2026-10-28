@@ -261,6 +261,12 @@
   .tagChip{background:var(--surface);border:1px solid var(--border);border-radius:99px;
     padding:8px 16px;font-size:var(--fs-sm);cursor:pointer;transition:border-color .15s,background .15s}
   .tagChip.on{background:var(--accent-wash);border-color:var(--accent);color:var(--accent-deep)}
+  /* pergunta de tag da rev8 (q8_realness): mesma tag do mecanismo 17, so o bloco de texto acima e' novo */
+  .realQ{margin:0 0 18px}
+  .realOpt{font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 6px}
+  .realL1{font-size:var(--fs-sm);color:var(--muted);margin:0 0 4px}
+  .realL2{font-family:var(--serif);font-size:var(--fs-lg);line-height:1.3;color:var(--ink);margin:0}
+  .realQ .tagWrap{margin:12px 0 0}
 
   /* ---- mecanismo 13: mapa de sinal (radar) ---- */
   .chartCard{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);
@@ -588,10 +594,17 @@ function validEmail(v){ return EMAIL_RE.test(cleanEmail(v)); }
 let LID=crypto.randomUUID();
 function rotateLeadId(){ LID=crypto.randomUUID(); }
 let leadSyncChain=Promise.resolve(), lastLeadBody="", leadTimer=null;
+/* q8_realness e' so guardada (nao entra em pontuacao, ramificacao nem resultado) e so vale se a rev8 aparece pra essa
+   pessoa; se ela voltou e mudou respostas de modo que a rev8 some, o valor antigo nao vai junto */
+function answersForLead(){
+  const a=Object.assign({},S.a);
+  if(skipScreen("rev8")) delete a.q8_realness;
+  return a;
+}
 function syncLead(extra){
   if(!validEmail(S.email)) return;
   const payload=Object.assign({
-    p_lead_id:LID, p_email:cleanEmail(S.email), p_name:S.name||null, p_answers:S.a,
+    p_lead_id:LID, p_email:cleanEmail(S.email), p_name:S.name||null, p_answers:answersForLead(),
     p_completed:null, p_villain:null, p_persona:null
   }, extra||{});
   const body=JSON.stringify(payload);
@@ -870,9 +883,10 @@ const V={
       '</div>';
     const gateNav='<div class="nav" id="revNav"><button class="back" id="back">Back</button>'+
       '<button class="cta" id="unlock">Reveal my read <span aria-hidden="true">→</span></button></div>';
+    delete S.a.q8_realness;   /* como as tags da rev5, a tela sempre abre sem marcação (dado e tela andam juntos) */
     const render1=()=>{
-      col.innerHTML=head("Reinforcement")+revealHTML+gateNav;
-      wireGate();
+      col.innerHTML=head("Reinforcement")+realnessQuestion()+revealHTML+gateNav;
+      wireRealness(); wireGate();
     };
     if(window.matchMedia("(prefers-reduced-motion:reduce)").matches){ render1(); return; }
     col.innerHTML=head("Reinforcement")+
@@ -1021,6 +1035,27 @@ function tagRefine(){
 }
 function wireTags(){
   document.querySelectorAll(".tagChip").forEach(el=>el.onclick=()=>{ const on=el.classList.toggle("on"); el.setAttribute("aria-pressed",on); });
+}
+/* rev8: pergunta de tag opcional, uma so resposta (q8_realness). Guardada junto das respostas, sem uso em pontuacao */
+const REALNESS_OPTIONS=[["not_yet","Not yet"],["a_little","A little"],["quite","Quite"],["fully","Fully"]];
+function realnessQuestion(){
+  return '<div class="realQ" role="group" aria-labelledby="realL2">'+
+    '<p class="realOpt">Optional</p>'+
+    '<p class="realL1">Picture the change you just picked.</p>'+
+    '<p class="realL2" id="realL2">How real does it feel right now?</p>'+
+    '<div class="tagWrap">'+
+    REALNESS_OPTIONS.map(o=>'<button type="button" class="tagChip" aria-pressed="false" data-v="'+o[0]+'">'+o[1]+'</button>').join("")+
+    '</div></div>';
+}
+function wireRealness(){
+  const chips=[...document.querySelectorAll(".realQ .tagChip")];
+  chips.forEach(el=>el.onclick=()=>{
+    const wasOn=el.classList.contains("on");
+    chips.forEach(c=>{ c.classList.remove("on"); c.setAttribute("aria-pressed","false"); });
+    if(wasOn){ delete S.a.q8_realness; }
+    else { el.classList.add("on"); el.setAttribute("aria-pressed","true"); S.a.q8_realness=el.dataset.v; }
+    saveProgress();
+  });
 }
 /* mecanismo 12: o blur so' se desfaz quando a pessoa clica em "Reveal my read" */
 function wireGate(){

@@ -25,7 +25,7 @@ atualizar a linha correspondente aqui.
 | 10 | `r2` | Stat 97.87% | **Mecanismo 13** (radar de sinal, "Your signal map so far"), **Mecanismo 10** (status banner, "You're already through more than half of this...") | Sempre |
 | 11 | `q7` | Campo de idade (não é multi-choice) | **Mecanismo 02** (marcos, via `head()` em `V.q7()`), **Mecanismo 18** (toast de badge, via `oninput`) | Mesma regra de marco dos demais `q*`. **Fora do Mecanismo 05** — não é escolha única via `question()` |
 | 12 | `q8` | Pergunta 8/10 | Mesmos de `q1` + **Mecanismo 01** (toast) + **Mecanismo 05** (auto-avanço, atrasado quando `toastBusy`: 2,6s se a próxima tela é revelação, 1,5s se é pergunta comum — coincide com o badge de 75% e/ou o toast do Mecanismo 01) | Toast: `predictPersona()===null` E correlação real. Mesma regra de prioridade do Mecanismo 18 que em `r1` |
-| 13 | `rev8` | Reveal "confirms what we've suspected" | **T3**, **Mecanismo 12** (blur + "Reveal my read", **sem** tags) | Só existe se persona prevista bater com a persona de `q8` |
+| 13 | `rev8` | Reveal "confirms what we've suspected" | **T3**, **Mecanismo 12** (blur + "Reveal my read"), **pergunta de tag `q8_realness`** ("How real does it feel right now?", opcional, seleção única, guardada junto das respostas; desde 2026-10-28) | Só existe se persona prevista bater com a persona de `q8` |
 | 14 | `q9` | Pergunta 9/10 | Mesmos de `q1` + **Mecanismo 05** (auto-avanço) | — |
 | 15 | `prime` | Priming (respiração/palavra) | Nenhum mecanismo extra | — |
 | 16 | `r3` | Citações acadêmicas | Nenhum mecanismo extra | — |
