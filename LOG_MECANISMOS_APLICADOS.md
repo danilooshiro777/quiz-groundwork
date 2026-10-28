@@ -624,6 +624,17 @@ Clicáveis, alternam estado (`.tagChip.on`), opcionais.
 
 **Onde entrou:** `rev5` (não está em `rev8`).
 
+**Reteste em 2026-10-28 (375x812, cópia sem banco, código atual):**
+- Aparece só em `rev5` (`tagRefine()` é chamada uma única vez, em `rev5`; não existe em `rev8` nem em outra tela).
+- 4 tags, abaixo do texto borrado e acima de "Back"/"Reveal my read", com a pergunta "When does it hit hardest?" em
+  `--fs-xs` na cor `--faint`. Tocar alterna `.on` (âmbar) e `aria-pressed` true/false; qualquer combinação, inclusive
+  nenhuma; "Reveal my read" e "Continue" funcionam sem marcar nada.
+- Depois de "Reveal my read" as tags continuam na tela, com o mesmo estado, e ainda podem ser alteradas.
+- Tamanho de cada tag: 96/103/116/126px de largura por **40px de altura** (abaixo dos 44px de alvo de toque).
+- A seleção **não é guardada nem enviada**: `wireTags()` só troca a classe; nada em `localStorage` (só `groundwork_progress` e
+  `gw_tid`), nada em `S.a`/`p_answers`, não entra no resultado. Ao sair da tela e voltar (Continue -> Back) as tags voltam
+  todas desmarcadas e o texto volta borrado (o blur é o comportamento do Mecanismo 12).
+
 ---
 
 ## Mecanismos 08/09 — Matriz de Simplicidade de Fogg (auditoria + autofoco)
