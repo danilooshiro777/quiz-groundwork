@@ -710,6 +710,35 @@ juntos.
 bloco `if(DEBUG)` (JS, `document.getElementById("refbadge").hidden=false`). Nenhuma
 mudança em `Q`/`R`/`T`.
 
+### Reauditoria mobile em 2026-10-28 (somente medição, nada alterado no `index.html`)
+
+Cópia sem banco, `?debug=1`, 21 telas, viewports 320x568, 375x667, 375x812, 667x375 (paisagem), 1280x800; o painel de teste às vezes muda o próprio
+tamanho (ex.: ao abrir o resultado), então o resultado em 320px foi medido num `iframe` de 320px.
+
+**Funciona bem:** peso total ~190KB sem compressão (HTML 80KB, fontes 104KB com `preload` e `font-display:swap`, logo 6KB); `viewport` sem trava de zoom
+e com `viewport-fit=cover`; safe-area tratada; letra a 125% e 150% sem estourar e com o botão sempre visível; nenhuma tela passa da largura em 320-412px
+(exceto o resultado em 320px, abaixo); botões principais e respostas com 56px ou mais; campos de 16px (sem zoom do iOS); barra fixa mantém o botão visível
+em todas as 19 telas, inclusive em paisagem.
+
+**Achados (ordem de importância):**
+1. **O botão Voltar do celular sai do quiz.** Não há `pushState`/`popstate`: `history.length` e o endereço não mudam entre telas (medido). Quem aperta
+   Voltar no meio do quiz abandona a página; o progresso fica salvo, mas só reaparece como banner de retomada.
+2. **A tecla Enter/Ir do teclado não faz nada** em `q7`, e-mail e nome: os campos não estão em `<form>` e não há `keydown` (testado com Enter real no e-mail).
+   Quem digita tem que tocar no botão.
+3. **Campos sem atributos de celular:** e-mail sem `autocomplete="email"`, `autocapitalize="none"`, `autocorrect="off"`, `spellcheck="false"`, `enterkeyhint`;
+   nome sem `autocomplete="given-name"`, `autocapitalize="words"`; idade sem `inputmode="numeric"`.
+4. **Estados `:hover` sem `@media(hover:hover)`** (`.opt`, `.cta`, `.back`, `.ybtn`, `.word`, `.skip`): no toque o hover costuma "grudar" e pintar de âmbar a
+   resposta que aparece no mesmo lugar da pergunta seguinte. Visto só no código; confirmar num celular real.
+5. **Paisagem (667x375):** a barra fixa ocupa 76px (20% da altura) e na Q4 nenhuma resposta aparece sem rolar (sem a barra aparece 1 ou 2); cabeçalho e título já
+   consomem ~280px.
+6. **Alvos de toque abaixo de 44px:** "Back" 33x38 (17 telas), tags 40px de altura (`rev5`, `rev8`), "Skip this" 56x38 (priming 2), "Start over" 65x38 (resultado).
+7. **Resultado em 320px estoura a largura** (scrollWidth 376): dois `<code>` do cartão provisório de checkout (`PRECIFICACAO_PRODUTO_PRINC…`,
+   `ESTEIRA_DE_OFERTAS_ARQUITE…`); 360, 375, 390 e 412px limpos. Some quando o checkout real entrar.
+8. **Metadados:** `<html>` sem `lang`, `<title>` dentro do `<body>`, sem `meta description` nem `og:title`/`og:description` (só `og:image`); prévia de link
+   (WhatsApp) cai no `<title>` "Groundwork Funnel".
+9. **Polimento:** `.shell{min-height:100vh}` (no iOS a barra do Safari faz a página sempre rolar um pouco; `100dvh` resolve); sem `touch-action:manipulation`
+   (zoom por toque duplo nos botões), sem `-webkit-tap-highlight-color`, sem `text-size-adjust`.
+
 ---
 
 ## Mecanismos 23/24 — Telemetria de funil (abandono por pergunta), 100% anônima
