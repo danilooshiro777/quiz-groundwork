@@ -1081,3 +1081,20 @@ barra do botão 76px e botão "Continue" 54px (iguais). 844x390 (paisagem): Q1, 
 
 **SHA-256 do `<script>`:** inalterado, `e49da902…` (mudança só de CSS).
 
+### Cabeçalho cortado em paisagem: margem do notch e cabeçalho mais baixo (2026-10-31)
+
+**Origem:** o usuário viu, no iPhone deitado, o cabeçalho com a logo "Groundwork" um pouco cortado e pediu para descê-lo um pouco.
+
+**Causas:** (1) a página usa `viewport-fit=cover` (conteúdo até embaixo do notch/ilha), mas a margem de segurança só tratava topo e base (`:root{padding-top/bottom:env(...)}`), **não as laterais**: com o iPhone deitado o notch cobre uns 47-59px de um lado e a logo,
+a 24px da borda, ficava embaixo dele (e as respostas e o botão "Back" também); (2) a logo ficava a 6px do topo na paisagem. Não reproduzível no painel (sem notch); conferido por simulação.
+
+**Aplicado (só CSS):** `:root` ganha `padding-left/right:env(safe-area-inset-left/right,0px)`; em paisagem o cabeçalho passa a `padding:10px 24px 8px` (39px; a logo a 10px do topo, antes 6px), `.stage` com 4px no topo e `.track` com margem de baixo 8px
+(compensam os 6px a mais; perguntas continuam cabendo), toast de 40px (cobre o cabeçalho de 39px).
+
+**Medido:** 844x390: logo a 10px do topo, 9px abaixo; Q1, Q2, Q3, Q4, Q6, Q8, Q9 e Q10 sem rolar (documento 390 de 390), Q5 +65px como antes. Notch simulado com 47px de cada lado (padding inline no `:root`): logo, respostas e "Back" passam de x=24 para x=71,
+respostas entre 71 e 773px, sem rolagem lateral. 844x390, 667x375 e 568x320: cabeçalho fixo de 39px, 19 de 19 botões visíveis, nenhuma tela passa da largura, nenhum tocável abaixo de 44px. Retrato 390x844: cabeçalho 44px, 19 de 19 botões, inalterado.
+
+**Não confirmado no iPhone** (o efeito do notch só existe no aparelho; a margem vale `0` onde não há notch).
+
+**SHA-256 do `<script>`:** inalterado, `e49da902…` (mudança só de CSS).
+
