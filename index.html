@@ -719,6 +719,15 @@ function navHTML(cta,dis){
   return '<div class="nav"><button class="back" id="back">Back</button>'+
     '<button class="cta" id="go"'+(dis?" disabled":"")+'><span class="ctaFill"></span>'+cta+' <span aria-hidden="true">→</span></button></div>';
 }
+/* teclado do celular: Enter/Ir/Proximo no campo faz o mesmo que tocar no botao, so' se o botao esta ativo */
+function enterToGo(inp){
+  inp.onkeydown=e=>{
+    if(e.key!=="Enter") return;
+    e.preventDefault();
+    const g=document.getElementById("go");
+    if(g&&!g.disabled) g.click();
+  };
+}
 /* Mecanismo 05: opt-out silencioso do auto-avanco via primeiro clique em "Back" */
 let autoAdvanceOff=false;
 function wire(){
@@ -905,11 +914,11 @@ const V={
     col.className="col";
     col.innerHTML=head("Question 7 of 10")+
       '<h1 class="qtitle">One quick last thing — how old are you?</h1><div style="height:24px"></div>'+
-      '<input type="number" id="age" min="16" max="99" placeholder="Your age" value="'+esc(S.age)+'">'+
+      '<input type="number" id="age" min="16" max="99" enterkeyhint="next" placeholder="Your age" value="'+esc(S.age)+'">'+
       navHTML("Continue",!S.age);
     const inp=document.getElementById("age");
     inp.oninput=()=>{S.age=inp.value;S.a.q7=inp.value||null;document.getElementById("go").disabled=!inp.value;checkBadges();saveProgress();};
-    inp.focus();
+    inp.focus(); enterToGo(inp);
     wire();
   },
   prime(){
@@ -962,7 +971,7 @@ const V={
     col.innerHTML=head("Almost there")+
       '<h1 class="qtitle">Where should I send your result?</h1>'+
       '<p class="qhelp">Your read is ready. I’ll keep a copy for you.</p>'+
-      '<input type="email" id="em" placeholder="you@email.com" value="'+esc(S.email)+'">'+
+      '<input type="email" id="em" enterkeyhint="next" placeholder="you@email.com" value="'+esc(S.email)+'">'+
       navHTML("Continue",!validEmail(S.email));
     const inp=document.getElementById("em");
     inp.oninput=()=>{
@@ -973,7 +982,7 @@ const V={
       if(ok) leadTimer=setTimeout(syncLead,1200);
     };
     inp.onblur=flushLead;
-    inp.focus();
+    inp.focus(); enterToGo(inp);
     wire();
     document.getElementById("go").onclick=()=>{ flushLead(); next(); };
   },
@@ -982,11 +991,11 @@ const V={
     col.innerHTML=head("Almost there")+
       '<h1 class="qtitle">And what should I call you?</h1>'+
       '<p class="qhelp">Your result is written to you, not to a category.</p>'+
-      '<input type="text" id="nm" placeholder="Your first name" value="'+esc(S.name)+'">'+
+      '<input type="text" id="nm" enterkeyhint="go" placeholder="Your first name" value="'+esc(S.name)+'">'+
       navHTML("See my result",!S.name);
     const inp=document.getElementById("nm");
     inp.oninput=()=>{S.name=inp.value;document.getElementById("go").disabled=!inp.value.trim();};
-    inp.focus();
+    inp.focus(); enterToGo(inp);
     wire();
     document.getElementById("go").onclick=()=>{ syncLead(); next(); };
   },

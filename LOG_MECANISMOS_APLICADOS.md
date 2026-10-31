@@ -933,3 +933,18 @@ largura**. A barra grudou em 10 telas (375x667), 16 (320x568), 4 (375x812) e 3 (
 
 **SHA-256 do `<script>`:** inalterado, `c8d6143ca27b10b9653f216cc8efc3c721a962fbc22c7ffb4807d9c746226a30` (mudança só de CSS).
 
+### Correção do achado 2 da auditoria mobile: Enter/Ir do teclado (2026-10-30)
+
+**Como estava:** apertar Enter em `q7` (idade), e-mail e nome não fazia nada (os campos não estão em `<form>` e não havia `keydown`); medido com
+Enter real: a tela continuava a mesma com o botão aceso.
+
+**Aplicado:** `enterToGo(inp)` (nova função): no `keydown` com `Enter`, se `#go` existe e não está desativado, faz `go.click()`, então reaproveita o que cada
+tela já faz no clique (e-mail: `flushLead()` + `next()`; nome: `syncLead()` + `next()`; idade: `next()`). Com o botão apagado (idade vazia, e-mail incompleto, nome vazio)
+o Enter não faz nada. Também `enterkeyhint="next"` na idade e no e-mail e `enterkeyhint="go"` no nome (o teclado do iPhone mostra "next"/"go" em vez de "return").
+
+**Testado (painel 390x844 com teclas reais, cópia sem banco):** e-mail incompleto + Enter fica na tela; e-mail válido + Enter vai ao nome com o cursor no campo; nome vazio + Enter
+fica; nome "Ana" + Enter vai ao resultado; idade vazia + Enter fica; idade 34 + Enter vai à Q8. Corrida completa: mesmo resultado de antes (`internal_block`/`relational`),
+3 chamadas ao banco, `completed=true`.
+
+**SHA-256 do `<script>`:** `07b154c85a3e9e60ee644e7f15d6e0b9d0864072df1db3826d69a4c3889861c9` (anterior `c8d6143c…`); mudança de lógica de teclado, copy e pontuação intactas.
+
