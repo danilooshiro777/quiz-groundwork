@@ -42,8 +42,11 @@
   button{font:inherit;color:inherit}
 
   .shell{min-height:100vh;display:flex;flex-direction:column}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:18px 24px;border-bottom:1px solid var(--border);background:var(--ground)}
+  /* cabecalho fixo e compacto (45px): a logo fica sempre a vista; o toast (z-index 22, mesma altura) cobre ele por cima.
+     Em janelas baixas (paisagem, celulares pequenos) ele nao gruda, pra nao tirar espaco das respostas. */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:21;
+    padding:10px 24px;border-bottom:1px solid var(--border);background:var(--ground)}
+  @media(max-height:560px){ .topbar{position:static} }
   .brand{display:flex;align-items:center;line-height:0;flex:0 0 auto}
   .brand img{display:block;height:24px;width:auto;max-width:none}
   .refbadge{font-size:var(--fs-xs);color:var(--faint);border:1px solid var(--border);
@@ -282,7 +285,7 @@
 
   /* ---- correlation hint toast ---- */
   /* faixa no topo, por cima do cabeçalho (so' logo): nunca cobre opcao, botao nem texto do quiz */
-  .hintToast{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:61px;box-sizing:border-box;
+  .hintToast{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:45px;box-sizing:border-box;
     display:flex;align-items:center;justify-content:center;padding:0 24px;
     background:var(--surface);color:var(--ink);border-bottom:2px solid var(--accent);
     font-size:var(--fs-sm);line-height:1.35;text-align:center;

@@ -1016,3 +1016,19 @@ No computador o efeito continua (`hover:hover` e `pointer:fine` verdadeiros).
 
 **SHA-256 do `<script>`:** inalterado, `e49da902…` (mudança só de CSS).
 
+### Cabeçalho fixo e compacto, toast ajustado (2026-10-31)
+
+**Origem:** o usuário notou que o toast ficava fixo no topo ao rolar, mas a logo "Groundwork" do cabeçalho rolava e sumia (e já tinha sugerido fixar o cabeçalho, como a barra do botão).
+
+**Como estava:** `.topbar` comum (60px, `position:static`); tela comprida (Reforço 3) rolada 300px deixava o cabeçalho a -300px da janela. Toast fixo de 61px.
+
+**Aplicado (só CSS):** `.topbar{position:sticky;top:0;z-index:21;padding:10px 24px}` (44px fora do debug; 50px no debug por causa da etiqueta de versão), `@media(max-height:560px){.topbar{position:static}}`
+(paisagem e celulares baixos: não gruda), toast `height:45px` (era 61px; `z-index:22` por cima do cabeçalho). A barra de progresso ("Question X of 10") continua rolando com a página.
+
+**Medido no painel:** cabeçalho colado no topo depois de rolar 300px (390x700); toast de 45px cobre o cabeçalho de 44px por inteiro; texto de todos os toasts cabe: 390px e 320px, quatro mensagens em 1 linha (17px) e a de
+correlação em 2 linhas (36px, cabe nos 43px úteis); paisagem 667x375: `position:static`; 320x568: sticky, sem rolagem horizontal.
+
+**Não confirmado no iPhone:** o usuário não conseguiu ver a demonstração no aparelho e pediu para commitar mesmo assim, desfazendo se algo estiver estranho. Para desfazer: `git revert` deste commit.
+
+**SHA-256 do `<script>`:** inalterado, `e49da902…` (mudança só de CSS).
+
