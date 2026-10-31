@@ -689,6 +689,11 @@ const pendingTimers=[];
 function later(fn,ms){ const t=setTimeout(fn,ms); pendingTimers.push(t); return t; }
 function cancelPending(){ pendingTimers.splice(0).forEach(clearTimeout); }
 function go(n,viaPop){ cancelPending(); i=Math.max(0,Math.min(FLOW.length-1,n)); render(); if(!viaPop) histPush(i); }
+/* comecar (ou recomecar) apaga as respostas do preenchimento anterior: quem voltou ate a tela inicial e toca em "Tap to start"
+   comeca do zero, sem pergunta ja marcada. Voltar com o navegador e avancar de novo, sem tocar nele, mantem as respostas. */
+function resetRun(){
+  S.a={};S.name="";S.email="";S.age="";S.priming=null;hintShown=false;clearProgress();shownBadges=new Set();
+}
 /* Historico do navegador: cada tela vira uma entrada, assim o Voltar do celular (botao do Android, gesto da borda no iPhone)
    volta uma tela em vez de sair do quiz. A tela "load" nao vira entrada (so' passa). "e" separa o preenchimento atual
    de um anterior ("Start over"): entradas de uma rodada antiga nao sao mostradas, o Voltar sai do quiz. */
@@ -851,7 +856,7 @@ const V={
       '</div></div>'+
       '<div class="nav"><span></span><button class="cta" id="go">Tap to start <span aria-hidden="true">→</span></button></div>';
     wire(); staticField();
-    document.getElementById("go").onclick=()=>{ rotateLeadId(); next(); };
+    document.getElementById("go").onclick=()=>{ resetRun(); rotateLeadId(); next(); };
   },
   r1(){
     col.className="col";
@@ -1229,7 +1234,7 @@ function renderResult(){
     const cnt=document.getElementById("yesCount"); if(cnt) cnt.textContent=yesCount+"/3";
   });
   document.getElementById("again").onclick=()=>{
-    S.a={};S.name="";S.email="";S.age="";S.priming=null;hintShown=false;clearProgress();shownBadges=new Set();EPOCH++;go(0);
+    resetRun();EPOCH++;go(0);
   };
 }
 function ybtn(n,txt){

@@ -988,3 +988,16 @@ avanço automático desligado depois do Voltar; revelação velha pulada (rev5 -
 
 **SHA-256 do `<script>`:** `c015e473296cd10cce908eeaeb64c2e36b83a31ae64deaf3ab06afc1322b2f26` (anterior `50e6a5db…`); copy e pontuação intactas.
 
+### Correção: respostas pré-marcadas ao recomeçar pela tela inicial (2026-10-30)
+
+**Como estava (achado do usuário no iPhone, reproduzido no painel):** com o Voltar do navegador (item 1 da auditoria mobile) dá para chegar à tela inicial; as respostas ficam guardadas de propósito
+ao voltar, então "Tap to start" abria a Q1 e a Q2 com a resposta antiga marcada (Q1 `..X..`, Q2 `X..`). Antes do item 1 isso não aparecia (a tela inicial não tem botão "Back").
+
+**Aplicado:** `resetRun()` (nova função, as mesmas atribuições que o "Start over" já fazia: `S.a`, nome, e-mail, idade, `priming`, `hintShown`, progresso salvo, `shownBadges`), chamada em "Tap to start" e no "Start over".
+Voltar e **avançar** com o navegador, sem tocar em "Tap to start", mantém as respostas.
+
+**Testado (painel):** início limpo abre a Q1 sem marcação; responder Q1 e Q2, voltar até a tela inicial e avançar com o navegador mantém a Q1 marcada; tocar em "Tap to start" abre a Q1 sem marcação (botão desativado);
+"Start over" + "Tap to start" abre a Q1 sem marcação; zero erros de console.
+
+**SHA-256 do `<script>`:** `e49da9027bd35da768da7cb778930aee994d50810292dbb67c78f49d1105d61c` (anterior `c015e473…`); copy e pontuação intactas.
+
