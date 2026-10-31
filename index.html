@@ -688,7 +688,34 @@ let resumeSnapshot=null;
 const pendingTimers=[];
 function later(fn,ms){ const t=setTimeout(fn,ms); pendingTimers.push(t); return t; }
 function cancelPending(){ pendingTimers.splice(0).forEach(clearTimeout); }
-function go(n){ cancelPending(); i=Math.max(0,Math.min(FLOW.length-1,n)); render(); }
+function go(n,viaPop){ cancelPending(); i=Math.max(0,Math.min(FLOW.length-1,n)); render(); if(!viaPop) histPush(i); }
+/* Historico do navegador: cada tela vira uma entrada, assim o Voltar do celular (botao do Android, gesto da borda no iPhone)
+   volta uma tela em vez de sair do quiz. A tela "load" nao vira entrada (so' passa). "e" separa o preenchimento atual
+   de um anterior ("Start over"): entradas de uma rodada antiga nao sao mostradas, o Voltar sai do quiz. */
+let EPOCH=0;
+function histPush(n){
+  if(FLOW[n]==="load") return;
+  try{
+    const cur=history.state, ours=cur&&cur.gw===1&&cur.e===EPOCH;
+    if(ours&&cur.i===n) return;
+    history.pushState({gw:1,i:n,pos:ours?cur.pos+1:0,e:EPOCH},"");
+  }catch(err){}
+}
+function histBack(){
+  const st=history.state;
+  if(st&&st.gw===1&&st.e===EPOCH&&st.pos>0) history.back(); else prev();
+}
+window.addEventListener("popstate",e=>{
+  const st=e.state;
+  if(!st||st.gw!==1) return;
+  if(st.e!==EPOCH){ try{ history.go(-(st.pos+1)); }catch(err){} return; }
+  let n=st.i; if(n===i) return;
+  if(n<i) autoAdvanceOff=true;
+  const dir=n<i?-1:1;
+  while(n>0&&n<FLOW.length-1&&skipScreen(FLOW[n])) n+=dir;   /* a resposta mudou e essa revelacao deixou de valer */
+  go(n,true);
+  if(n!==st.i){ try{ history.replaceState({gw:1,i:n,pos:st.pos,e:EPOCH},""); }catch(err){} }
+});
 /* telas de revelacao so existem quando a frase delas e' verdadeira pra essa pessoa; a mesma regra vale na ida e na volta */
 function skipScreen(s){
   if(s==="rev5") return !(predictVillain()==="internal_block"&&S.a.q5&&S.a.q5!=="none");
@@ -732,7 +759,7 @@ function enterToGo(inp){
 let autoAdvanceOff=false;
 function wire(){
   const b=document.getElementById("back");
-  if(b) b.onclick=()=>{ autoAdvanceOff=true; prev(); };
+  if(b) b.onclick=()=>{ autoAdvanceOff=true; histBack(); };
   const g=document.getElementById("go"); if(g) g.onclick=next;
 }
 
@@ -806,6 +833,7 @@ const V={
         shownBadges=new Set(resumeSnapshot.badges||[]);
         const idx=FLOW.indexOf(nextKey||"email");
         resumeSnapshot=null;
+        for(let k=1;k<idx;k++){ if(!skipScreen(FLOW[k])) histPush(k); }
         go(idx);
       };
       document.getElementById("resumeClear").onclick=()=>{
@@ -1080,7 +1108,7 @@ function wireRealness(){
 }
 /* mecanismo 12: o blur so' se desfaz quando a pessoa clica em "Reveal my read" */
 function wireGate(){
-  const b=document.getElementById("back"); if(b) b.onclick=prev;
+  const b=document.getElementById("back"); if(b) b.onclick=histBack;
   const u=document.getElementById("unlock");
   if(u) u.onclick=()=>{
     const t=document.getElementById("revealText"); if(t) t.style.filter="blur(0)";
@@ -1201,7 +1229,7 @@ function renderResult(){
     const cnt=document.getElementById("yesCount"); if(cnt) cnt.textContent=yesCount+"/3";
   });
   document.getElementById("again").onclick=()=>{
-    S.a={};S.name="";S.email="";S.age="";S.priming=null;hintShown=false;clearProgress();shownBadges=new Set();go(0);
+    S.a={};S.name="";S.email="";S.age="";S.priming=null;hintShown=false;clearProgress();shownBadges=new Set();EPOCH++;go(0);
   };
 }
 function ybtn(n,txt){
@@ -1273,6 +1301,7 @@ if(DEBUG){
   jump.appendChild(menu);
   document.body.appendChild(jump);
 }
+try{ history.replaceState({gw:1,i:0,pos:0,e:0},""); }catch(err){}
 try{ render(); }
 catch(err){
   col.innerHTML='<div class="rein"><p class="lead">This screen failed to render.</p>'+

@@ -965,3 +965,26 @@ corrida completa com o mesmo resultado de antes (`internal_block`/`relational`),
 
 **SHA-256 do `<script>`:** `50e6a5dbb02c9fd3b66abe2c8ca4049b289abc4b7be257c54f717034df347d96` (anterior `07b154c8…`); copy e pontuação intactas.
 
+### Correção do achado 1 da auditoria mobile: botão Voltar do celular (2026-10-30)
+
+**Como estava:** o histórico do navegador não mudava entre as telas (`history.length` igual antes e depois de avançar 3 telas). Voltar do navegador/celular
+(botão do Android, gesto da borda no iPhone) saía do quiz para a página anterior; testado: da Q3 o Voltar foi para a página de antes do quiz.
+
+**Aplicado (script, ~33 linhas):** cada tela vira uma entrada do histórico (`histPush` dentro de `go()`, com `pushState({gw:1,i,pos,e})`) e `popstate` mostra a tela da entrada.
+- A tela `load` não vira entrada: Voltar do e-mail vai à Q10, não ao carregamento (que reavançava sozinho; era um defeito antigo do botão "Back").
+- O botão "Back" da tela passa a usar o mesmo histórico (`histBack`, com `prev()` de reserva), e o Voltar do navegador também desliga o avanço automático (05.1), como o botão.
+- Se uma tela de revelação deixou de valer (resposta mudada), o Avançar/Voltar do navegador a pula, como `next()`/`prev()` (`skipScreen`).
+- Retomada pelo aviso: "Continue" cria as entradas das telas anteriores, então Voltar vai à tela anterior (não ao início).
+- "Start over" abre uma nova rodada (`EPOCH`): entradas antigas não são mostradas e o Voltar sai do quiz.
+- Do resultado, Voltar mostra a tela do nome (preenchida); avançar de novo mostra o resultado (nova chamada ao banco por e-mail, sem linha duplicada). Na tela de priming, que não tem botão "Back", o Voltar do navegador agora funciona.
+- Primeira entrada: `replaceState` na carga. Recarregar a página no meio recomeça em `s0` (com o aviso de retomada se houver progresso).
+
+**Testado (painel 390x844, cópia sem banco, Voltar/Avançar reais do navegador):** da Q3 o Voltar volta à Q2 com a resposta marcada (histórico 12 -> 15 ao avançar 3 telas; botão "Back" da tela
+não cria entrada); Q2 <- Q1 <- s0 e de volta pelo Avançar; percurso inteiro de 20 entradas e volta do resultado por name <- email <- q10 <- r3 <- prime <- q9 <- rev8 <- q8 <- q7 <- r2 <- q6
+<- rev5 <- q5 <- r1 <- q4 <- q3 <- q2 <- q1 <- s0 sem erros; resultado -> nome preenchido -> resultado de novo; "Start over" + Voltar sai do quiz; retomada: Continue em Q6 e volta por rev5 <- q5 <- r1 <- ... <- s0;
+avanço automático desligado depois do Voltar; revelação velha pulada (rev5 -> Q6). Zero erros de console.
+
+**Não testado (precisa do iPhone):** o gesto de arrastar da borda esquerda e o botão de voltar do Safari/Chrome do iOS (testados no iPhone na conversa).
+
+**SHA-256 do `<script>`:** `c015e473296cd10cce908eeaeb64c2e36b83a31ae64deaf3ab06afc1322b2f26` (anterior `50e6a5db…`); copy e pontuação intactas.
+
