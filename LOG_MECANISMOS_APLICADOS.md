@@ -948,3 +948,20 @@ fica; nome "Ana" + Enter vai ao resultado; idade vazia + Enter fica; idade 34 + 
 
 **SHA-256 do `<script>`:** `07b154c85a3e9e60ee644e7f15d6e0b9d0864072df1db3826d69a4c3889861c9` (anterior `c8d6143c…`); mudança de lógica de teclado, copy e pontuação intactas.
 
+### Correção do achado 3 da auditoria mobile: atributos dos campos (2026-10-30)
+
+**Como estava:** os 3 campos só tinham `type` (e `enterkeyhint` do item 2); sem `name`, `autocomplete`, `autocapitalize`, `autocorrect`, `spellcheck` nem `inputmode`. Medido
+também: um preenchimento automático que só dispara `change` (sem `input`) deixava o botão apagado.
+
+**Aplicado:**
+- e-mail: `name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email"`;
+- nome: `name="given-name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false"`;
+- idade: `name="age" autocomplete="off"`. **Sem `inputmode="numeric"` de propósito:** no iOS o teclado numérico não traz a tecla de avançar, e o Enter do item 2 deixaria de funcionar na idade;
+- `inp.onchange=inp.oninput` nos três campos (preenchimento automático que só avisa `change` passa a acender o botão).
+
+**Testado (painel, cópia sem banco):** atributos conferidos nos 3 campos; `change` sem `input` acende o botão nos 3; Enter continua funcionando (e-mail -> nome -> resultado);
+corrida completa com o mesmo resultado de antes (`internal_block`/`relational`), 3 chamadas ao banco, `completed=true`. O efeito do preenchimento sugerido depende do iPhone
+(cartão "Meus dados" em Ajustes > Contatos) e foi conferido pelo usuário no aparelho (ver nota de teste na conversa).
+
+**SHA-256 do `<script>`:** `50e6a5dbb02c9fd3b66abe2c8ca4049b289abc4b7be257c54f717034df347d96` (anterior `07b154c8…`); copy e pontuação intactas.
+

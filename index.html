@@ -914,10 +914,11 @@ const V={
     col.className="col";
     col.innerHTML=head("Question 7 of 10")+
       '<h1 class="qtitle">One quick last thing — how old are you?</h1><div style="height:24px"></div>'+
-      '<input type="number" id="age" min="16" max="99" enterkeyhint="next" placeholder="Your age" value="'+esc(S.age)+'">'+
+      '<input type="number" id="age" name="age" autocomplete="off" min="16" max="99" enterkeyhint="next" placeholder="Your age" value="'+esc(S.age)+'">'+
       navHTML("Continue",!S.age);
     const inp=document.getElementById("age");
     inp.oninput=()=>{S.age=inp.value;S.a.q7=inp.value||null;document.getElementById("go").disabled=!inp.value;checkBadges();saveProgress();};
+    inp.onchange=inp.oninput;
     inp.focus(); enterToGo(inp);
     wire();
   },
@@ -971,7 +972,7 @@ const V={
     col.innerHTML=head("Almost there")+
       '<h1 class="qtitle">Where should I send your result?</h1>'+
       '<p class="qhelp">Your read is ready. I’ll keep a copy for you.</p>'+
-      '<input type="email" id="em" enterkeyhint="next" placeholder="you@email.com" value="'+esc(S.email)+'">'+
+      '<input type="email" id="em" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" enterkeyhint="next" placeholder="you@email.com" value="'+esc(S.email)+'">'+
       navHTML("Continue",!validEmail(S.email));
     const inp=document.getElementById("em");
     inp.oninput=()=>{
@@ -981,6 +982,7 @@ const V={
       clearTimeout(leadTimer);
       if(ok) leadTimer=setTimeout(syncLead,1200);
     };
+    inp.onchange=inp.oninput;
     inp.onblur=flushLead;
     inp.focus(); enterToGo(inp);
     wire();
@@ -991,10 +993,11 @@ const V={
     col.innerHTML=head("Almost there")+
       '<h1 class="qtitle">And what should I call you?</h1>'+
       '<p class="qhelp">Your result is written to you, not to a category.</p>'+
-      '<input type="text" id="nm" enterkeyhint="go" placeholder="Your first name" value="'+esc(S.name)+'">'+
+      '<input type="text" id="nm" name="given-name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Your first name" value="'+esc(S.name)+'">'+
       navHTML("See my result",!S.name);
     const inp=document.getElementById("nm");
     inp.oninput=()=>{S.name=inp.value;document.getElementById("go").disabled=!inp.value.trim();};
+    inp.onchange=inp.oninput;
     inp.focus(); enterToGo(inp);
     wire();
     document.getElementById("go").onclick=()=>{ syncLead(); next(); };
