@@ -961,7 +961,7 @@ também: um preenchimento automático que só dispara `change` (sem `input`) dei
 
 **Testado (painel, cópia sem banco):** atributos conferidos nos 3 campos; `change` sem `input` acende o botão nos 3; Enter continua funcionando (e-mail -> nome -> resultado);
 corrida completa com o mesmo resultado de antes (`internal_block`/`relational`), 3 chamadas ao banco, `completed=true`. O efeito do preenchimento sugerido depende do iPhone
-(cartão "Meus dados" em Ajustes > Contatos). **Não foi confirmado no iPhone:** o aparelho do usuário não tem nome/e-mail salvos, então nenhuma sugestão apareceu na cópia de teste (que abre por `http://`, onde o iOS também pode não sugerir). O usuário aceitou o item como feito; a confirmação real fica para o site em `https://`, num aparelho com os dados salvos.
+(cartão "Meus dados" em Ajustes > Contatos). **Confirmado no iPhone em 2026-10-30:** no iPhone do usuário não havia nome/e-mail salvos (nada apareceu); no iPhone da esposa, com os dados salvos, a primeira tentativa na cópia de teste também não mostrou sugestão (provavelmente cache, segundo o usuário); no site real `https://the-check.vip` aberto no Chrome do iPhone, **a sugestão apareceu e funcionou**. Site publicado conferido: hash do `<script>` igual ao local (`50e6a5db…`) e todos os recursos desta sessão presentes (Enter, atributos, `q8_realness`, tags obrigatórias, barra fixa). Página de teste `campos.html` (6 campos) montada para isolar atributos; não foi mais necessária.
 
 **SHA-256 do `<script>`:** `50e6a5dbb02c9fd3b66abe2c8ca4049b289abc4b7be257c54f717034df347d96` (anterior `07b154c8…`); copy e pontuação intactas.
 
