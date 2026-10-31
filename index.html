@@ -43,10 +43,10 @@
 
   .shell{min-height:100vh;display:flex;flex-direction:column}
   /* cabecalho fixo e compacto (45px): a logo fica sempre a vista; o toast (z-index 22, mesma altura) cobre ele por cima.
-     Em janelas baixas (paisagem, celulares pequenos) ele nao gruda, pra nao tirar espaco das respostas. */
+     Em celular baixo em retrato ele nao gruda, pra nao tirar espaco das respostas; em paisagem ha um modo compacto proprio (fim do CSS). */
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:21;
     padding:10px 24px;border-bottom:1px solid var(--border);background:var(--ground)}
-  @media(max-height:560px){ .topbar{position:static} }
+  @media(max-height:560px) and (orientation:portrait){ .topbar{position:static} }
   .brand{display:flex;align-items:center;line-height:0;flex:0 0 auto}
   .brand img{display:block;height:24px;width:auto;max-width:none}
   .refbadge{font-size:var(--fs-xs);color:var(--faint);border:1px solid var(--border);
@@ -312,6 +312,25 @@
     .s0{padding:38px 24px}
     .brand img{height:23.2px}
   }
+  /* PAISAGEM em celular (janela larga e baixa, ate 500px de altura): cabecalho e barra do botao mais finos e as respostas em
+     2 colunas, pra elas aparecerem sem rolar (antes: 0 de 6 respostas visiveis na Q4 em 844x390). O cabecalho continua fixo. */
+  @media (orientation:landscape) and (max-height:500px){
+    .topbar{padding-top:6px;padding-bottom:6px}
+    .brand img{height:20px}
+    .stage{padding-top:8px;padding-bottom:8px}
+    .track{margin:4px 0 10px}
+    .qtitle{font-size:var(--fs-xl);margin-bottom:4px}
+    .reliefKicker{margin-bottom:2px}
+    .qhelp{margin-bottom:6px}
+    .col>div[style*="height:20px"]{height:6px!important}
+    .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+    .opts .opt:last-child:nth-child(odd){grid-column:1/-1}
+    .opt{padding:9px 12px}
+    .col>.nav{margin-top:-6px;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+    .cta{padding-top:8px;padding-bottom:8px}
+    .hintToast{height:36px}
+  }
+}
 </style>
 
 <div class="shell">

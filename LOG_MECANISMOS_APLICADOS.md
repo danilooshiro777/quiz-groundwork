@@ -1032,3 +1032,20 @@ correlação em 2 linhas (36px, cabe nos 43px úteis); paisagem 667x375: `positi
 
 **SHA-256 do `<script>`:** inalterado, `e49da902…` (mudança só de CSS).
 
+### Correção do achado 5 da auditoria mobile: modo paisagem (2026-10-31)
+
+**Origem:** o usuário testou no iPhone: no retrato o cabeçalho fixo funcionou, "deitei o celular no modo paisagem e não foi".
+
+**Como estava (844x390, iPhone deitado, Q4):** cabeçalho de 50px que rolava e sumia (`position:static` abaixo de 560px de altura), barra do botão de 76px, respostas em uma coluna: a 1ª resposta começava em 289px e a barra em 314px,
+ou seja, **0 de 6 respostas visíveis sem rolar**; documento de 871px para uma janela de 390px.
+
+**Aplicado (só CSS):** `@media (orientation:landscape) and (max-height:500px)` no fim do CSS (vence o `@media(max-width:600px)`): cabeçalho mais fino (6px de padding, logo de 20px, 33px fora do debug) e **continua fixo**; menos espaço no topo e na barra de progresso;
+título `--fs-xl`; **respostas em 2 colunas** (`.opts` em grade, a última ímpar ocupa a linha inteira); `.opt` com 9px/12px de padding; barra do botão compacta (58px); toast de 36px (cobre o cabeçalho de 33px). A regra de não grudar o cabeçalho
+passou a valer só para celular baixo em **retrato** (`max-height:560px` e `orientation:portrait`).
+
+**Medido (cópia sem banco, `?debug=1`):** 844x390: Q1 5/5, Q2 3/3, Q3 5/5, Q4 6/6, Q6 3/3, Q8 4/4, Q9 3/3, Q10 4/4 respostas visíveis sem rolar (documento 390 de 390); Q5 4/5 (+44px, textos mais longos); menor resposta 46px.
+As 19 telas com botão: botão visível e nenhuma passa da largura em 844x390, 667x375, 932x430 e 568x320; telas que ainda rolam: leitura longa (priming, reforços), Q5 e as revelações; em 667x375 e 568x320 algumas perguntas rolam de +8 a +119px.
+Toast em paisagem: 36px cobre o cabeçalho de 33px, mensagem mais longa em 1 linha. Retrato 390x844 inalterado (cabeçalho 44px, respostas em uma coluna, 60px).
+
+**SHA-256 do `<script>`:** inalterado, `e49da902…` (mudança só de CSS).
+
