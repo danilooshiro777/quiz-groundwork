@@ -94,7 +94,8 @@
     padding:10px 24px calc(12px + env(safe-area-inset-bottom,0px));
     background:var(--ground);box-shadow:0 -14px 16px -8px var(--ground)}
   @media(max-width:600px){ .col>.nav{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px} }
-  .back{background:none;border:0;color:var(--muted);cursor:pointer;padding:8px 0;font-size:var(--fs-sm)}
+  /* alvo de toque de 44px sem mexer no texto: o padding lateral e' compensado pela margem negativa, entao o texto fica onde estava */
+  .back{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 12px;margin:0 -12px;min-height:44px;font-size:var(--fs-sm)}
   @media(hover:hover){ .back:hover{color:var(--ink)} }
   .cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#15130F;
     border:0;border-radius:var(--r-sm);padding:14px 24px;font-weight:600;cursor:pointer;
@@ -163,7 +164,7 @@
     padding:13px 22px;cursor:pointer;font-weight:500;transition:border-color .15s,background .15s}
   @media(hover:hover){ .word:hover{border-color:var(--accent);background:var(--accent-wash)} }
   .skip{background:none;border:0;color:var(--faint);cursor:pointer;font-size:var(--fs-sm);
-    text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+    text-decoration:underline;text-underline-offset:3px;padding:0 12px;margin:0 -12px;min-height:44px}
   @media(hover:hover){ .skip:hover{color:var(--muted)} }
   .checkrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 
@@ -269,7 +270,7 @@
   /* ---- mecanismo 17: tags de refinamento ---- */
   .tagWrap{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
   .tagChip{background:var(--surface);border:1px solid var(--border);border-radius:99px;
-    padding:8px 16px;font-size:var(--fs-sm);cursor:pointer;transition:border-color .15s,background .15s}
+    padding:8px 16px;min-height:44px;font-size:var(--fs-sm);cursor:pointer;transition:border-color .15s,background .15s}
   .tagChip.on{background:var(--accent-wash);border-color:var(--accent);color:var(--accent-deep)}
   /* pergunta de tag da rev8 (q8_realness): mesma tag do mecanismo 17, so o bloco de texto acima e' novo */
   .realQ{margin:0 0 18px}

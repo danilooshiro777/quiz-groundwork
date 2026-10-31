@@ -1049,3 +1049,14 @@ Toast em paisagem: 36px cobre o cabeçalho de 33px, mensagem mais longa em 1 lin
 
 **SHA-256 do `<script>`:** inalterado, `e49da902…` (mudança só de CSS).
 
+### Correção do achado 6 da auditoria mobile: alvos de toque de 44px (2026-10-31)
+
+**Como estava (390x844, medido nas 21 telas e no aviso de retomada):** "Back" 33x38 (16 telas), tags de `rev5` e `rev8` 40px de altura (larguras 65 a 126px), "Skip this" 56x38 (priming 2), "Start over" 65x38 (resultado), "Clear it and restart" 123x38 (aviso de retomada). Respostas (60px ou mais) e botões principais (54px) já passavam.
+
+**Aplicado (só CSS, 3 regras):** `.back` e `.skip` com `min-height:44px`, `padding:0 12px` e `margin:0 -12px` (o padding lateral é compensado pela margem negativa, então o texto fica onde estava); `.tagChip` com `min-height:44px` (a tag fica 4px mais alta).
+
+**Medido depois (390x844):** nenhum elemento tocável abaixo de 44px em nenhuma tela: "Back" 57x44, "Skip this" 80x44, "Start over" 89x44, "Clear it and restart" 147x44, tags 44px de altura (continuam em 2 linhas). O texto do "Back" e do "Skip this" continua começando em x=18px (igual a antes);
+barra do botão 76px e botão "Continue" 54px (iguais). 844x390 (paisagem): Q1, Q2, Q3, Q4, Q6, Q8, Q9 e Q10 inteiras sem rolar (documento 390 de 390), Q5 +37px, barra 56px, 19 de 19 telas com o botão visível.
+
+**SHA-256 do `<script>`:** inalterado, `e49da902…` (mudança só de CSS).
+
