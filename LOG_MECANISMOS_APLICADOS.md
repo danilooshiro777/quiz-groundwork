@@ -1060,3 +1060,24 @@ barra do botão 76px e botão "Continue" 54px (iguais). 844x390 (paisagem): Q1, 
 
 **SHA-256 do `<script>`:** inalterado, `e49da902…` (mudança só de CSS).
 
+### Auditoria e correção das respostas em paisagem (2026-10-31)
+
+**Origem:** o usuário achou as respostas "meio bagunçadas" no modo paisagem (versão do commit 38f8369).
+
+**Achados (844x390, medidos e vistos na tela):**
+1. **A última linha de respostas encostava na barra do botão** (folga 0) e o esmaecimento da barra (`box-shadow` de 14px) apagava a borda de baixo das respostas, que pareciam cortadas.
+2. **A resposta ímpar ocupava a linha inteira** (640px contra 317px das outras): Q1, Q2, Q3, Q5, Q6, Q9, quebrava a regularidade da grade.
+3. **A coluna de conteúdo limitada a 640px** numa tela de 844px fazia respostas curtas quebrarem em 2 linhas sem necessidade (linhas de 46 e de 73px misturadas).
+4. **Q5:** a última resposta ficava quase toda escondida embaixo da barra (só uma tira aparecia).
+5. Achado extra da varredura: o "Continue" da paisagem ficou com 42px de altura (os 8px de padding do modo compacto), abaixo dos 44px do item 6.
+
+**Aplicado (só CSS, dentro do `@media (orientation:landscape) and (max-height:500px)`):** `.col:has(.opts){max-width:800px}` (perguntas usam a largura da tela deitada); a resposta ímpar volta a ocupar uma coluna só (regra do `grid-column:1/-1` removida);
+`.opts` com `margin-bottom:10px` e `.col>.nav{margin-top:0}` (10px de folga até a barra); filete `box-shadow:0 -1px 0 var(--border)` no lugar do esmaecimento; `.stage{padding-bottom:0}`; `.cta{min-height:44px}`.
+
+**Medido depois:** 844x390: respostas de mesma largura (395px), folga de 10px, nenhuma sobreposição; Q1, Q2, Q3, Q4, Q6, Q8, Q9 e Q10 sem rolar (documento 390 de 390); só a Q5 rola (+65px, textos longos). 932x430: igual, só a Q5 rola.
+667x375: colunas de 307px, Q1 (+35px) e Q5 (+80px) rolam. 19 de 19 telas com botão visível, nenhuma passa da largura e nenhum tocável abaixo de 44px em 932x430, 844x390, 667x375 e 568x320. Retrato 390x844 inalterado (respostas em 1 coluna, 60px, barra 76px, cabeçalho 44px).
+
+**Limites conhecidos:** Q5 (5 respostas de 2 linhas cada) não cabe sem rolar em nenhuma paisagem de celular; em 667x375 e 568x320 algumas perguntas rolam um pouco.
+
+**SHA-256 do `<script>`:** inalterado, `e49da902…` (mudança só de CSS).
+

@@ -318,17 +318,18 @@
   @media (orientation:landscape) and (max-height:500px){
     .topbar{padding-top:6px;padding-bottom:6px}
     .brand img{height:20px}
-    .stage{padding-top:8px;padding-bottom:8px}
+    .stage{padding-top:8px;padding-bottom:0}
+    .col:has(.opts){max-width:800px}          /* perguntas usam a largura da tela deitada: menos quebra de linha nas respostas */
     .track{margin:4px 0 10px}
     .qtitle{font-size:var(--fs-xl);margin-bottom:4px}
     .reliefKicker{margin-bottom:2px}
     .qhelp{margin-bottom:6px}
     .col>div[style*="height:20px"]{height:6px!important}
-    .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
-    .opts .opt:last-child:nth-child(odd){grid-column:1/-1}
+    .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}   /* a resposta ímpar fica numa coluna só, como as outras */
     .opt{padding:9px 12px}
-    .col>.nav{margin-top:-6px;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
-    .cta{padding-top:8px;padding-bottom:8px}
+    .col>.nav{margin-top:0;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));
+      box-shadow:0 -1px 0 var(--border)}      /* filete fino em vez do esmaecimento, que apagava a borda da ultima linha de respostas */
+    .cta{padding-top:8px;padding-bottom:8px;min-height:44px}
     .hintToast{height:36px}
   }
 }
