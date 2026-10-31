@@ -1001,3 +1001,18 @@ Voltar e **avançar** com o navegador, sem tocar em "Tap to start", mantém as r
 
 **SHA-256 do `<script>`:** `e49da9027bd35da768da7cb778930aee994d50810292dbb67c78f49d1105d61c` (anterior `c015e473…`); copy e pontuação intactas.
 
+### Correção do achado 4 da auditoria mobile: hover grudado no toque (2026-10-30)
+
+**Como estava (achado do usuário no iPhone, antes de eu ter proposto a correção):** "começando do zero, apertei o Tap to start e a Q1, 'Ending the feeling that money never lasts', já está pré-selecionada;
+na Q3, Q4 e Q8 também". Não era resposta marcada: era o `:hover` grudado. No iPhone o último toque deixa o `:hover` no ponto do dedo e a resposta que aparece ali ganha a borda âmbar (`.opt:hover`),
+da mesma cor da borda de uma resposta marcada. Q1 (após "Tap to start"), Q3, Q4 e Q8 são as telas que abrem logo depois de um toque no botão, com uma resposta debaixo do dedo.
+
+**Reproduzido no painel (modo celular, `hover:none`) com clique real de mouse em "Tap to start":** a Q1 abriu com a 4ª resposta com borda `rgb(242,165,65)` e as cinco com `aria-checked` falso (botão "Continue" apagado).
+
+**Aplicado (só CSS):** as 8 regras `:hover` (`.opt`, `.back`, `.cta`, `.cta.ghost`, `.word`, `.skip`, `.ybtn`, `.jump button`) ficam dentro de `@media(hover:hover)`, então só valem em aparelho com mouse.
+No computador o efeito continua (`hover:hover` e `pointer:fine` verdadeiros).
+
+**Testado:** mesmo clique, mesma posição, na versão corrigida: a 4ª resposta continua sob o ponteiro mas as cinco bordas ficam iguais (`rgba(237,230,218,.12)`); nenhuma resposta marcada de verdade.
+
+**SHA-256 do `<script>`:** inalterado, `e49da902…` (mudança só de CSS).
+
