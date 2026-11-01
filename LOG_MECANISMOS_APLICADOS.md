@@ -1149,3 +1149,17 @@ respostas entre 71 e 773px, sem rolagem lateral. 844x390, 667x375 e 568x320: cab
 **Não confirmado em aparelho.** Desfazer: `git revert` do commit.
 
 **SHA-256 do `<script>`:** inalterado, `55772513…` (só CSS).
+
+### Auditoria mobile, item 8: metadados da página (2026-11-01)
+
+**Origem:** o item 8 da auditoria apontou idioma não declarado, `<title>` dentro do `<body>`, falta de descrição e de título para compartilhamento.
+
+**Aplicado:** `<html lang="en">` (a página é em inglês; ajuda leitor de tela, correção ortográfica do teclado e a detecção de idioma do navegador); `<title>` movido para dentro do `<head>` (texto igual, "Groundwork Funnel"); `<meta charset="utf-8">` (antes `utf8`, que funciona mas não é o nome padrão); tags de compartilhamento que não dependem de copy: `og:type=website`, `og:site_name=Groundwork`, `og:url=https://the-check.vip/`. A imagem de compartilhamento (`og:image`, 1200x630) já existia e responde 200 no site.
+
+**Verificado:** estrutura lida por um analisador de HTML (lang `en`, título dentro do `head`); imagem de compartilhamento responde `200 image/png`.
+
+**Pendente (decisão do usuário, é texto novo):** título final da página, `meta description`, `og:title`, `og:description` e `twitter:title/description`. O título atual, "Groundwork Funnel", é nome interno (aparece na aba e no compartilhamento) e por isso `og:title`/`og:description` foram deixados de fora até haver texto aprovado.
+
+**Observação:** sem `lang`, o Chrome para quem tem o navegador em português pode oferecer ou aplicar tradução automática da página, o que altera a copy que a pessoa lê. Com `lang="en"` a detecção fica correta, mas a tradução ainda pode ser oferecida; `<meta name="google" content="notranslate">` desliga isso (não aplicado, decisão do usuário).
+
+**SHA-256 do `<script>`:** inalterado, `55772513…` (só o `<head>`).
