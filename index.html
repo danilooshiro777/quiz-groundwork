@@ -766,10 +766,17 @@ function prev(){
   go(n);
 }
 function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+/* rotulo do canto direito do cabecalho: telas que nao sao pergunta herdam a secao da pergunta vizinha,
+   em vez de cair em "Your result" no meio do quiz */
+const SEC_OF_SCREEN={r1:"Your experience",rev5:"What would help",r2:"What would help",q7:"Getting started",
+  rev8:"Getting started",prime:"Getting started",r3:"Getting started"};
+function secLabel(){ const s=FLOW[i]; return (Q[s]&&Q[s].sec)||SEC_OF_SCREEN[s]||"Your result"; }
+/* rotulo do canto esquerdo nas telas de reforco/preparo: mostra so' o andamento, sem nomear a tecnica */
+function progressLabel(){ return answeredCount()+" of 10 answered"; }
 function head(label){
   const done=answeredCount(), frac=done/10, pct=15+frac*85;
   const ticks=[25,50,75].map(p=>'<span class="tick'+(frac*100>=p?' hit':'')+'" style="left:'+(15+(p/100)*85)+'%"></span>').join("");
-  return '<div class="meta"><span>'+label+'</span><span>'+(Q[FLOW[i]]?Q[FLOW[i]].sec:"Your result")+'</span></div>'+
+  return '<div class="meta"><span>'+label+'</span><span>'+secLabel()+'</span></div>'+
          '<div class="track">'+ticks+'<div class="fill" style="width:'+pct+'%"></div></div>';
 }
 function navHTML(cta,dis){
@@ -885,7 +892,7 @@ const V={
   },
   r1(){
     col.className="col";
-    col.innerHTML=head("Reinforcement")+
+    col.innerHTML=head(progressLabel())+
       '<div class="rein">'+
       '<p class="lead">I know what it’s like to do everything right and watch nothing move.</p>'+
       '<p>Thousands of people gave answers almost exactly like yours. They felt the same thing, at this same point.</p>'+
@@ -897,7 +904,7 @@ const V={
   },
   r2(){
     col.className="col";
-    col.innerHTML=head("Reinforcement")+
+    col.innerHTML=head(progressLabel())+
       '<div class="rein">'+
       '<p class="lead">Based on your answers, you’re not alone in this. Not even close.</p>'+
       '<span class="stat">'+T.STAT+'</span>'+
@@ -916,7 +923,7 @@ const V={
       ["Mary Ainsworth","Johns Hopkins University","Ainsworth, M. D. S., &amp; Bell, S. M. (1970). Attachment, Exploration, and Separation. Child Development, 41(1), 49–67.","Patterns set in childhood repeat in adult life, without the person seeing where they came from."]
     ].map(c=>'<div class="cite"><div class="who">'+c[0]+'</div><div class="where">'+c[1]+'</div>'+
       '<div class="ref">'+c[2]+'</div><div class="gloss">'+c[3]+'</div></div>').join("");
-    col.innerHTML=head("Reinforcement")+
+    col.innerHTML=head(progressLabel())+
       '<div class="rein">'+
       '<p class="lead">This isn’t theory.</p>'+
       '<div><div class="sig">Signal 1 · first hand</div><p>I went through this same pattern myself, before I could put a name on it. Then I led the analysis of '+T.CORPUS_N+' real accounts, until I saw it wasn’t just me. It was a pattern, and it repeats.</p></div>'+
@@ -936,11 +943,11 @@ const V={
     const gateNav='<div class="nav" id="revNav"><button class="back" id="back">Back</button>'+
       '<button class="cta" id="unlock" disabled>Reveal my read <span aria-hidden="true">→</span></button></div>';
     const render1=()=>{
-      col.innerHTML=head("Reinforcement")+revealHTML+tagRefine()+gateNav;
+      col.innerHTML=head(progressLabel())+revealHTML+tagRefine()+gateNav;
       wireTags(); wireGate();
     };
     if(window.matchMedia("(prefers-reduced-motion:reduce)").matches){ render1(); return; }
-    col.innerHTML=head("Reinforcement")+
+    col.innerHTML=head(progressLabel())+
       '<div class="tuning" id="tuningRow"><span class="bars"><i></i><i></i><i></i><i></i></span> Tuning in</div>';
     later(()=>{
       const tuning=document.getElementById("tuningRow"); if(tuning) tuning.remove();
@@ -957,11 +964,11 @@ const V={
       '<button class="cta" id="unlock" disabled>Reveal my read <span aria-hidden="true">→</span></button></div>';
     delete S.a.q8_realness;   /* como as tags da rev5, a tela sempre abre sem marcação (dado e tela andam juntos) */
     const render1=()=>{
-      col.innerHTML=head("Reinforcement")+realnessQuestion()+revealHTML+gateNav;
+      col.innerHTML=head(progressLabel())+realnessQuestion()+revealHTML+gateNav;
       wireRealness(); wireGate();
     };
     if(window.matchMedia("(prefers-reduced-motion:reduce)").matches){ render1(); return; }
-    col.innerHTML=head("Reinforcement")+
+    col.innerHTML=head(progressLabel())+
       '<div class="tuning" id="tuningRow"><span class="bars"><i></i><i></i><i></i><i></i></span> Tuning in</div>';
     later(()=>{
       const tuning=document.getElementById("tuningRow"); if(tuning) tuning.remove();
@@ -997,7 +1004,7 @@ const V={
         '<div class="words">'+["Money","Fear","Tired","Empty"].map(w=>'<button class="word" data-w="'+w+'">'+w+'</button>').join("")+'</div>'+
         '<div id="afterTap"></div>';
     }
-    col.innerHTML=head("Priming")+
+    col.innerHTML=head(progressLabel())+
       '<p class="qhelp" style="margin-bottom:22px">'+esc(ledge)+'</p>'+
       '<div class="rein">'+body+'</div>'+
       '<div class="nav"><button class="skip" id="skipp">Skip this</button>'+
@@ -1299,7 +1306,7 @@ function maybeShowHint(){
   hintShown=true;
   setTimeout(()=>{
     if(toastBusy){ hintShown=false; return; } /* badge tem prioridade, T2 tenta de novo no proximo gatilho */
-    showToast("Something's coming through — "+hint.n+" of your last "+hint.of+" answers line up.",2600);
+    showToast("Something's coming through — "+hint.n+" of your last "+hint.of+" answers line up.",4500);
   },900);
 }
 

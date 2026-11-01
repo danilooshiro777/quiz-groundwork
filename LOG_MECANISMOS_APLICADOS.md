@@ -1098,3 +1098,20 @@ respostas entre 71 e 773px, sem rolagem lateral. 844x390, 667x375 e 568x320: cab
 
 **SHA-256 do `<script>`:** inalterado, `e49da902…` (mudança só de CSS).
 
+
+### Cabeçalho coerente + toast de correlação mais longo (2026-11-01)
+
+**Origem:** o usuário refez as passadas pelos toasts no celular e viu: (1) o toast "Something's coming through…" sumia antes de dar para ler; (2) o canto superior esquerdo mostrava o nome da técnica ("Priming", "Reinforcement"); (3) o canto superior direito alternava entre "Your experience / What would help / Getting started" e "Your result" no meio do quiz.
+
+**Causas (conferidas na versão publicada, com registro de tempo):** (1) o toast durava 2,6s (medido 2602ms) e aparece 0,9s depois de uma tela de reforço com texto longo; (3) `head()` só lia a seção das telas de pergunta; r1, rev5, r2, rev8, prime, r3 e a Q7 (que não tem seção) caíam no texto padrão "Your result".
+
+**Aplicado (muda o `<script>`):**
+- Toast de correlação: 2,6s → 4,5s. Os 4 toasts de progresso continuam em 2,6s.
+- Canto direito: telas que não são pergunta herdam a seção da vizinha (`SEC_OF_SCREEN`): r1 → Your experience; rev5 e r2 → What would help; Q7, rev8, prime, r3 → Getting started. Só carregamento, e-mail, nome e resultado dizem "Your result".
+- Canto esquerdo: reforços, reveals e a tela de preparo passam a mostrar "N of 10 answered" (`progressLabel()`), sem nomear a técnica. "Question N of 10" e "Almost there" ficam como estavam.
+
+**Medido (cópia local, 375x812, passada 1 inteira):** r1 "4 of 10 answered | Your experience"; Q5/Q6 "What would help"; r2 "6 of 10 answered | What would help"; Q7 a Q10, prime e r3 "Getting started"; toast de correlação visível 4,5s (6643ms a 11145ms).
+
+**Não confirmado no iPhone.** Desfazer: `git revert` do commit.
+
+**SHA-256 do `<script>`:** mudou de `e49da902…` para `55772513…` (rótulos do cabeçalho e duração de um toast; texto de copy, pontuação e ramificação intactos).

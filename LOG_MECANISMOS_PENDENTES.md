@@ -154,3 +154,9 @@ enviado. Envio de e-mail exige consentimento (CASL), a levar ao advogado junto c
 
 **Reabre se:** o usuário quiser priorizar, ou houver ferramenta de envio de e-mail integrada ao banco.
 
+
+## Toast de correlação: número e gatilho da Q8 (2026-11-01)
+
+- O usuário pediu que o toast mostrasse "5" em vez de "2 of your last 7". **Não aplicado:** o número é contado das respostas reais da pessoa; mostrar um valor maior que o real seria inventar. Alternativas (decisão do usuário): mostrar o toast só quando o número real for ≥ 3 (ou ≥ 4); ou contar também as respostas de persona que apontam para o mesmo lado. Hoje o mínimo é 2.
+- O gatilho da Q8 (toast só se `predictPersona()===null` e o toast ainda não apareceu na r1) não foi reproduzido numa passada de teste (Q1 "Understanding why…", Q3 "How I see myself", Q4 "No money…", Q5 primeira opção). Por leitura do código, o caminho é muito estreito. Investigar antes de depender dele.
+- Observações de copy em inglês a revisar com o usuário (copy travada, nada alterado): Q7 diz "One quick last thing" mas ainda faltam Q8 a Q10; frases acima das perguntas Q4/Q5 ("The ones you recognize stop running in the background.") aparecem antes de a pergunta ser lida; o toast diz "line up" sem dizer com quê; a tela de reforço 2 traz "97.87%" fixo e a de reforço 3 "12,783 real accounts" (confirmar de onde vêm os números).

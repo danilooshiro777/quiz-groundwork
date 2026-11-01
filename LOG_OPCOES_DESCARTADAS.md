@@ -48,3 +48,13 @@ completos de cada decisão estão em [LOG_MECANISMOS_APLICADOS.md](LOG_MECANISMO
 Cada linha já tem as variantes prontas — é só reativar a que perdeu no lugar da vencedora
 (trocando a string na função correspondente) pra rodar como variante B do teste, sem
 precisar re-derivar o texto do zero.
+
+## Cabeçalho e toast de correlação (2026-11-01)
+
+| Item | Opção aplicada | Opções descartadas / não aplicadas |
+|---|---|---|
+| Canto esquerdo das telas de reforço/preparo | "N of 10 answered" | "Reinforcement" e "Priming" (revelam a técnica); deixar em branco; "Your read" |
+| Canto direito nas telas que não são pergunta | Herdar a seção da pergunta vizinha | Manter "Your result" em todas (alternava no meio do quiz); remover o rótulo |
+| Seção da Q7 (idade) | "Getting started" | "What would help" (seção da Q6) |
+| Duração do toast de correlação | 4,5s | 2,6s (curto demais para ler); 3,5s |
+| Número no toast "N of your last M" | Número real | Forçar "5" (inventaria o dado); mínimo ≥ 3 ou ≥ 4 (a decidir) |
