@@ -1196,3 +1196,13 @@ respostas entre 71 e 773px, sem rolagem lateral. 844x390, 667x375 e 568x320: cab
 **Verificado:** nenhum script altera `document.title`; o título da aba ficou o aprovado ao carregar e depois de avançar da tela inicial até a Q3 (cópia local). Nenhum dos textos contém clear, fix, solve, cure, heal, diagnose, therapy, lock, noise, pattern, free, funnel nem "!". A palavra "Funnel" saiu do título; sobrou só em nomes internos do código (`logFunnelEvent` e a função de banco `log_funnel_event`), que não aparecem para o público e não foram alterados.
 
 **SHA-256 do `<script>`:** inalterado, `55772513…`.
+
+### Tradução automática do navegador desligada (2026-11-01)
+
+**Origem:** o usuário aprovou desligar a oferta de tradução automática, que alterava a copy lida por quem usa o navegador em português.
+
+**Aplicado (só o `<head>`):** `<html lang="en" translate="no">` (padrão HTML, respeitado por Chrome e Safari) e `<meta name="google" content="notranslate">` (reforço para o Chrome).
+
+**Efeito esperado:** o navegador deixa de oferecer ou aplicar a tradução sozinho. Quem quiser traduzir para ler ainda pode usar uma ferramenta externa; não há como o quiz distinguir um leitor que precisaria da tradução. Atenção na revisão da copy: o usuário, ao ler em português, deve conferir sempre o texto em inglês original.
+
+**Não confirmado em aparelho.** Desfazer: `git revert` do commit. **SHA-256 do `<script>`:** inalterado, `55772513…`.
