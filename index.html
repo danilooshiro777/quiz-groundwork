@@ -332,6 +332,14 @@
     .cta{padding-top:8px;padding-bottom:8px;min-height:44px}
     .hintToast{height:40px}
   }
+  /* paisagem em iPhones atuais (altura a partir de 380px): mais ar entre cabecalho, barra de progresso e os textos antes das respostas;
+     nas telas mais baixas (667x375) isso empurraria respostas pra fora, entao ficam como acima */
+  @media (orientation:landscape) and (min-height:380px) and (max-height:500px){
+    .stage{padding-top:10px}
+    .track{margin:7px 0 14px}
+    .qtitle{margin-bottom:6px}
+    .reliefKicker{margin-bottom:4px}
+  }
 }
 </style>
 

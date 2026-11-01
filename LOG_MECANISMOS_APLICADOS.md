@@ -1115,3 +1115,17 @@ respostas entre 71 e 773px, sem rolagem lateral. 844x390, 667x375 e 568x320: cab
 **Não confirmado no iPhone.** Desfazer: `git revert` do commit.
 
 **SHA-256 do `<script>`:** mudou de `e49da902…` para `55772513…` (rótulos do cabeçalho e duração de um toast; texto de copy, pontuação e ramificação intactos).
+
+### Mais ar entre cabeçalho, barra de progresso e textos, em paisagem (2026-11-01)
+
+**Origem:** o usuário notou que, logo abaixo do cabeçalho (logo + "Groundwork"), o "Question N of 10", a barra de progresso e os textos antes das respostas (frase em âmbar da Q4/Q5, título, ajuda) ficaram colados e poluídos. Era efeito do modo paisagem compacto, que apertou esses espaços para as respostas caberem sem rolar.
+
+**Aplicado (só CSS), em paisagem com altura de 380 a 500px:** espaço do cabeçalho até "Question N" 4→10px, "Question N" até a barra 4→7px, barra até o título 8→14px, frase âmbar até o título 2→4px, título até a ajuda/respostas 4→6px (cerca de 19px a mais no total).
+
+**Medido (844x390, com a etiqueta de depuração, que deixa o cabeçalho 9px mais alto que no uso real):** Q1, Q2, Q3, Q4, Q6, Q7, Q8 e Q9 sem rolar (0px); Q5 continua rolando, como antes. Em 667x375 (iPhone SE/mini) o espaço maior empurrava as respostas (Q1 de 43 para 60px de rolagem, Q3 de 12 para 29, Q4 de 14 para 33), então nessa altura ficou como estava (43/0/12/14, idêntico ao anterior). Retrato não mudou.
+
+**Opção descartada:** aplicar o espaço maior em todas as alturas de paisagem (faz rolar mais nas telas baixas).
+
+**Não confirmado no iPhone.** Desfazer: `git revert` do commit.
+
+**SHA-256 do `<script>`:** inalterado, `55772513…` (só CSS).
