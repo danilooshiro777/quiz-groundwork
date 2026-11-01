@@ -1129,3 +1129,23 @@ respostas entre 71 e 773px, sem rolagem lateral. 844x390, 667x375 e 568x320: cab
 **Não confirmado no iPhone.** Desfazer: `git revert` do commit.
 
 **SHA-256 do `<script>`:** inalterado, `55772513…` (só CSS).
+
+### Auditoria mobile, item 9 (acabamento) + teste em tamanhos Android (2026-11-01)
+
+**Origem:** o usuário perguntou se os ajustes valem para Android; combinado testar os tamanhos Android no painel e fechar o item 9 da auditoria.
+
+**Aplicado (só CSS):**
+- `.shell{min-height:100dvh}` com `100vh` de reserva: acompanha a barra de endereço do celular que encolhe e cresce (no iPhone o `100vh` conta a tela com a barra escondida).
+- Botões com `touch-action:manipulation` (sem atraso nem zoom de toque duplo) e `-webkit-tap-highlight-color:transparent` (sem o clarão cinza do toque).
+- `text-size-adjust:100%` em `html`: celular deitado não aumenta o texto por conta própria.
+
+**Testado (painel Chromium, sem banco, passada inteira Q1 a e-mail, sem usar a etiqueta de depuração):**
+- 360x740 e 412x915 em pé: nenhuma tela passa da largura, nenhum botão ou campo abaixo de 44px, botão "Continue" sempre dentro da tela; 412x915 sem rolagem em quase todas as perguntas.
+- 800x360 deitado (Android, tela cheia): Q2 a Q4 e Q6 a Q10 sem rolar; Q1 rola 50px e Q5 95px, com a barra do botão fixa.
+- 800x300 deitado (Android, com a barra do Chrome visível): sem estouro de largura, tocáveis ≥ 44px, botão sempre visível; Q1 rola 110px, Q3 52, Q4 54, Q8 31, Q10 5 (altura limitada; o conteúdo continua alcançável rolando).
+
+**Limites:** o painel não simula a barra de endereço que muda de tamanho, o teclado do Android encolhendo a tela, nem o preenchimento automático do Google; isso só se vê num Android de verdade (telas de idade, e-mail e nome).
+
+**Não confirmado em aparelho.** Desfazer: `git revert` do commit.
+
+**SHA-256 do `<script>`:** inalterado, `55772513…` (só CSS).
