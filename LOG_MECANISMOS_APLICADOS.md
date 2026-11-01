@@ -1163,3 +1163,19 @@ respostas entre 71 e 773px, sem rolagem lateral. 844x390, 667x375 e 568x320: cab
 **Observação:** sem `lang`, o Chrome para quem tem o navegador em português pode oferecer ou aplicar tradução automática da página, o que altera a copy que a pessoa lê. Com `lang="en"` a detecção fica correta, mas a tradução ainda pode ser oferecida; `<meta name="google" content="notranslate">` desliga isso (não aplicado, decisão do usuário).
 
 **SHA-256 do `<script>`:** inalterado, `55772513…` (só o `<head>`).
+
+### Espaço sob o cabeçalho em paisagem: corte de altura baixado de 380 para 320px (2026-11-01)
+
+**Origem:** o usuário testou no iPhone deitado, depois do push do `b190bc1`, e disse que o espaço entre cabeçalho, "Question N of 10", barra de progresso e textos ainda estava muito próximo.
+
+**Causa:** o espaço maior só valia para paisagem com altura de 380px ou mais. O iPhone deitado, com a barra do Safari/Chrome visível, tem altura útil em torno de 340px, então ele continuou na regra apertada. O erro foi meu: medi em 844x390 (tela cheia) e esqueci que a altura real de uso é menor.
+
+**Aplicado (só CSS):** o mesmo espaço maior (cabeçalho→"Question" 10px, "Question"→barra 7, barra→título 14, frase âmbar→título 4, título→respostas 6) passa a valer de 320 a 500px de altura.
+
+**Medido em 844x340 (rolagem além da tela, com a barra do botão fixa):** antes (regra apertada) Q1 17px, Q3 12, Q4 14; agora Q1 34, Q3 29, Q4 33, Q8 8; Q2, Q6, Q9, Q10 sem rolar; Q5 já rolava (134). Ou seja, ~17-19px a mais de rolagem nas perguntas de 5 respostas e nas de 6 (a terceira fileira de respostas aparece cortada até rolar).
+
+**Opção ainda aberta (decisão do usuário):** ganhar o espaço de volta tirando a linha "Question N of 10 / seção" em paisagem (menos poluição, mas some a numeração), ou deixar como está e aceitar a rolagem de ~30px.
+
+**Não confirmado no iPhone.** Desfazer: `git revert` do commit.
+
+**SHA-256 do `<script>`:** inalterado, `55772513…` (só CSS).
