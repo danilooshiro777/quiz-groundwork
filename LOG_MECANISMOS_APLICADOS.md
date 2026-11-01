@@ -1179,3 +1179,20 @@ respostas entre 71 e 773px, sem rolagem lateral. 844x390, 667x375 e 568x320: cab
 **Não confirmado no iPhone.** Desfazer: `git revert` do commit.
 
 **SHA-256 do `<script>`:** inalterado, `55772513…` (só CSS).
+
+### Título, descrição e textos de compartilhamento aprovados (2026-11-01)
+
+**Origem:** o Coworking devolveu o pacote de textos aprovado pelo usuário (prompt `PROMPT_METADADOS_TITULO_DESCRICAO.md`).
+
+**Aplicado (só o `<head>` estático; nenhum script, layout ou imagem):**
+- `<title>`: `Get a read on what may be in the way | Groundwork` (49 caracteres; antes "Groundwork Funnel").
+- `meta description`: `A short read on what may be standing between you and what you want. Ten questions, then one result with a name.` (111).
+- `og:title` e `twitter:title`: `What may be in the way? Get a read.` (35).
+- `og:description` e `twitter:description`: `Ten short questions. One read, with a name.` (43).
+- `og:site_name` = `Groundwork`; `og:image:alt` = `Groundwork`; `<link rel="canonical" href="https://the-check.vip/">`; `og:url` igual; `og:type` = `website`; `<html lang="en">`. `og:image`, tamanho e `twitter:card` ficaram como estavam.
+
+**Desvio do pedido original:** o projeto não tem `funnel-content.json` nem etapa de build (é um `index.html` único), então não houve bloco `seo` num JSON nem geração do cabeçalho. A fonte única é o próprio `<head>` do `index.html`, que é o que o servidor entrega no primeiro pedido (sem depender de JavaScript).
+
+**Verificado:** nenhum script altera `document.title`; o título da aba ficou o aprovado ao carregar e depois de avançar da tela inicial até a Q3 (cópia local). Nenhum dos textos contém clear, fix, solve, cure, heal, diagnose, therapy, lock, noise, pattern, free, funnel nem "!". A palavra "Funnel" saiu do título; sobrou só em nomes internos do código (`logFunnelEvent` e a função de banco `log_funnel_event`), que não aparecem para o público e não foram alterados.
+
+**SHA-256 do `<script>`:** inalterado, `55772513…`.
