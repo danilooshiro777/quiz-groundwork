@@ -169,3 +169,12 @@ enviado. Envio de e-mail exige consentimento (CASL), a levar ao advogado junto c
 - **O que medir:** quantas pessoas chegam ao resultado e não fazem os 3 toques (nunca veem preço na B), contra a taxa de clique nos botões de checkout em cada versão.
 - **Risco conhecido da B:** quem lê o resultado e não toca nos 3 botões não vê a oferta. O cartão "Checkout — not built here" continua sempre visível e não foi alterado.
 - **Reabre se:** os eventos mostrarem que muita gente para antes do terceiro toque (a diferença entre `result` e `offer_view`).
+
+
+## Oferta, garantia (seção E): versão 2 em stand-by (2026-11-02)
+
+- **Aplicada (versão 1, texto do usuário, sem alteração):** "Run the first days. If you decide Groundwork isn't for you, write to support within 14 days of your order and you'll be refunded."
+- **Em stand-by para teste (versão 2):** "Run the first days. If you decide Groundwork isn't for you, email contact@gwork.vip within 14 days of your purchase and you'll be refunded." O e-mail entraria como texto simples, sem link, para não tirar a pessoa do quiz.
+- **Por que a versão 2 existe:** a página gwork.vip/refund.html pede o contato por e-mail (contact@gwork.vip), diz "purchase" e que não é preciso explicar o motivo; o quiz não tem nenhum outro contato na tela.
+- **Diferenças já conhecidas entre a versão 1 e a página de reembolso (nada é falso):** forma de pedir ("support" em vez do e-mail) e "order" em vez de "purchase". A página também diz: resposta em 3 a 5 dias úteis, reembolso enviado em até 7 dias úteis, vale para os complementos.
+- **Reabre se:** houver dúvida de clientes sobre como pedir o reembolso, ou se quiser testar se um contato concreto aumenta a confiança no botão.
