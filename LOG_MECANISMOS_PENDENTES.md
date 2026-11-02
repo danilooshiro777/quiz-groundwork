@@ -178,3 +178,18 @@ enviado. Envio de e-mail exige consentimento (CASL), a levar ao advogado junto c
 - **Por que a versão 2 existe:** a página gwork.vip/refund.html pede o contato por e-mail (contact@gwork.vip), diz "purchase" e que não é preciso explicar o motivo; o quiz não tem nenhum outro contato na tela.
 - **Diferenças já conhecidas entre a versão 1 e a página de reembolso (nada é falso):** forma de pedir ("support" em vez do e-mail) e "order" em vez de "purchase". A página também diz: resposta em 3 a 5 dias úteis, reembolso enviado em até 7 dias úteis, vale para os complementos.
 - **Reabre se:** houver dúvida de clientes sobre como pedir o reembolso, ou se quiser testar se um contato concreto aumenta a confiança no botão.
+
+
+## Oferta: o que ficou pendente (2026-11-02)
+
+- **Link de checkout real por variante** (`OFFER.checkout`): hoje vazio, o botão rola até o cartão provisório. Plataforma escolhida: MundPay (ver LOG_PLATAFORMA_PAGAMENTO.md).
+- **Teste dos eventos novos no Supabase de produção:** o usuário autorizou (opção A), mas o envio de teste foi bloqueado pelo sistema de permissões. Nada foi enviado.
+  Ficou pronto `SQL_FUNNEL_LIMPAR_TESTE_OFERTA_2026-11-02.sql` (apaga só a sessão fixa `00000000-0000-4000-8000-00000000c0de`). Sem o teste, só dá para saber se o servidor aceita os
+  nomes `offer_*` olhando os números depois de publicar (se vierem zero, a função recusa nomes novos e é preciso ajustá-la).
+- **Oferta sempre visível (A):** deixada para teste futuro (ver seção própria acima).
+- **Garantia, versão 2** (e-mail contact@gwork.vip em texto): em stand-by (ver seção própria).
+- **Botão "Not today. Email me my read.":** desligado até haver envio de e-mail (e consentimento CASL).
+- **Bloco de comunidade e feed:** desligado até a confirmação do HuskyApp.
+- **Botão fixo (sticky) da oferta:** não feito; reavaliar depois dos primeiros números.
+- **Observações (nada alterado):** o toast de 100% diz "diagnosis complete" ("diagnosis" está na lista de palavras proibidas); a lista da seção A soma 12 vídeos
+  e o total diz 15 (confirmar se os outros 3 estão dentro das operações); "write to support" não diz onde (a versão 2 resolve).

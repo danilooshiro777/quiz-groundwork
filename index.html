@@ -225,6 +225,25 @@
     display:flex;flex-direction:column;gap:12px}
   .price{font-family:var(--serif);font-size:var(--fs-2xl);font-variant-numeric:tabular-nums}
 
+  /* ---- oferta (aparece depois dos 3 "Sound right?"); mesmos tokens, sem animacao ---- */
+  .of{display:flex;flex-direction:column;gap:34px;min-width:0}
+  .of-bridge{font-family:var(--serif);font-size:var(--fs-xl);line-height:1.2}
+  .of h2{font-size:var(--fs-xl)}
+  .of .of-big{font-size:var(--fs-2xl)}
+  .of-sub{color:var(--muted)}
+  .of-op{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:18px 20px;
+    display:flex;flex-direction:column;gap:6px}
+  .of-op .k{font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .of-op h3{font-size:var(--fs-lg)}
+  .of-list{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:6px}
+  .of-total{color:var(--muted);font-size:var(--fs-sm)}
+  .of-cta{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .of-cta .cta{justify-content:center;text-align:center;width:100%}
+  .of-micro{font-size:var(--fs-sm);color:var(--muted);text-align:center}
+  .of-qa{border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:4px}
+  .of-qa strong{font-weight:600}
+  .of-link{background:none;border:0;color:var(--muted);cursor:pointer;min-height:44px;font-size:var(--fs-sm);text-decoration:underline}
+
   figure{margin:0}
   .chartwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);
     border-radius:var(--r-md);padding:20px}
@@ -511,6 +530,72 @@ const R = {
   }
 };
 
+/* ============================ OFFER ============================
+   Oferta que aparece depois dos 3 "Sound right?" (opcao B; a A, sempre visivel, esta nos pendentes). Copy do usuario, sem reescrever.
+   Chaves iguais as previstas para results._shared.offer, para virar JSON depois sem mexer na estrutura.
+   Tokens: {{Name}} {{display_name}} {{MECHANISM}} {{TRACK_NAME}} {{PRICE}}.
+   checkout: PROVISORIO. Vazio = o botao rola ate o cartao "Checkout — not built here"; com link = abre o link da variante. */
+const OFFER = {
+  enabled:true,
+  forbidden:["learn","lesson","study","teach","homework","worksheet","course","trauma","anxiety","conditioning","cognitive","therapy","diagnosis","educational","friend","amigo"],
+  checkout:{concrete_lack:"",health_burnout:"",internal_block:""},
+  track:{concrete_lack:"Cutoff Noise Track",health_burnout:"Overload Noise Track",internal_block:"Origin Noise Track"},
+  slug:{concrete_lack:"cutoff",health_burnout:"overload",internal_block:"origin"},
+  bridge:"Here’s what’s inside it.",
+  inside:{
+    eyebrow:"YOUR GROUNDWORK",
+    title:"{{Name}}, this is your {{TRACK_NAME}}.",
+    sub:"Three operations. Twenty-one days. Built around the pattern you just got named: {{display_name}}.",
+    ops:[
+      {title:"1 · Name it", op:"Operation 1, The Naming",
+       text:"One sheet: a sentence, a name, a decade. You do it once, in about three minutes, with the video open next to you. The examples in your version are written for {{display_name}}."},
+      {title:"2 · Separate it", op:"Operation 2, The Return",
+       text:"Five steps, done once. There’s a line built into it so nobody gets blamed, you included."},
+      {title:"3 · Reinstall it", op:"Operation 3, The Two Windows",
+       text:"Ninety seconds in the morning, ninety at night, for 21 days. One sentence, yours. That’s 42 guided sessions. The guidance fades on purpose, so by the end you’re running it yourself."}],
+    also:{
+      title:"Also inside",
+      items:["The field rule. What to do at 2 p.m. when the noise gets loud.",
+             "The day it doesn’t work. For the day you skip, slip, or feel nothing.",
+             "Five videos on the money side: The Cost Audit, The Handling, The Vehicle, The Landing, The Standing Practice.",
+             "Two videos to close it out: The Pact and The Letter.",
+             "Two bonus audios: The Rehearsal and The Release."],
+      total:"Total: 15 videos, 8 audios."}
+  },
+  community:{enabled:false},   /* "A community section and a feed inside the app": so o usuario liga, depois da confirmacao do HuskyApp */
+  cta:{label:"Start my {{TRACK_NAME}} — {{PRICE}}",
+       micro1:"One payment · 14-day guarantee",
+       micro2:"14-day guarantee · One payment · No subscription"},
+  email_link:{enabled:false, text:"Not today. Email me my read."},   /* desligado: o projeto nao envia e-mail */
+  small:{
+    title:"It’s small on purpose.",
+    text:["Some programs hand you thirty-eight labels and an hour with a pen. This one hands you three things to do. One of them takes three minutes, once.",
+          "Count it by use, not by files: 42 guided sessions in 21 days."]},
+  doubts:{
+    title:"What you’re probably thinking.",
+    items:[
+      {q:"“I’ve tried things before.”", a:"This isn’t one more thing to think about. It’s a sentence you say twice a day and an X on a calendar. The calendar measures whether you did it. It never asks how you felt."},
+      {q:"“What if I miss a day?”", a:"You don’t restart the count. Day 9 missed is day 9 missed. Day 10 is still day 10."},
+      {q:"“What if I do it and feel nothing?”", a:"There’s a video for exactly that day. It’s called The day it doesn’t work."},
+      {q:"“Do I have to believe in this?”", a:"No. Everything inside is something you do, not something you have to believe."},
+      {q:"“How much time does it take?”", a:"Three minutes, once. Then ninety seconds, twice a day."},
+      {q:"“Is this medical or mental-health care?”", a:"No. Groundwork is a practice you do. It doesn’t replace a doctor or a licensed professional, and if what you’re carrying is heavy, talk to one as well."}]},
+  proof_slot:"",   /* vazio = nao renderiza. Nada de depoimento inventado. */
+  price:{
+    title:"One payment. {{PRICE}}.",
+    text:["No subscription. No renewal.",
+          "That works out to about CAD$1.38 per guided session across the first 21 days."]},
+  guarantee:{
+    title:"14 days. If it isn’t for you, you get your money back.",
+    text:"Run the first days. If you decide Groundwork isn’t for you, write to support within 14 days of your order and you’ll be refunded."},
+  leave:{
+    title:"Two ways to leave this page.",
+    text:["You can close it with your read and go back to your day. The pattern will be where it was this morning, running before you notice it.",
+          "Or you can put three minutes on tonight’s sheet, name it, and start the two windows tomorrow.",
+          "Either way, {{Name}}, you now know what it’s called: {{display_name}}."]},
+  ps:"P.S. Three operations, 21 days, {{PRICE}} once. The first one takes about three minutes. If the first days aren’t for you, the 14-day guarantee covers it."
+};
+
 /* ============================ STATE ============================ */
 const S = { a:{}, name:"", email:"", age:"", priming:null, primingHit:false, yes:[] };
 
@@ -682,7 +767,7 @@ function logFunnelEvent(screen){
   if(DEBUG||loggedScreens.has(screen)) return;
   loggedScreens.add(screen);
   fetch(SUPABASE_URL+"/rest/v1/rpc/log_funnel_event", {
-    method:"POST",
+    method:"POST", keepalive:true,   /* o clique no botao da oferta pode abrir outra pagina logo em seguida */
     headers:{ "apikey":SUPABASE_ANON_KEY, "Content-Type":"application/json" },
     body:JSON.stringify({p_session_id:TID, p_screen:screen})
   }).catch(()=>{});
@@ -1288,9 +1373,71 @@ function renderResult(){
   document.getElementById("again").onclick=()=>{
     resetRun();EPOCH++;go(0);
   };
+  bindOffer(vk);
 }
 function ybtn(n,txt){
   return '<button class="ybtn" aria-pressed="false"><span>'+esc(txt)+'</span><span class="tag">Yes</span></button>';
+}
+
+/* ---------- oferta: aparece so depois do terceiro "Sound right?" ---------- */
+function offerHTML(vk){
+  const r=R[vk], O=OFFER, nm=S.name||"there";
+  const fill=s=>String(s)
+    .replace(/\{\{Name\}\}/g,()=>nm).replace(/\{\{display_name\}\}/g,()=>r.name)
+    .replace(/\{\{MECHANISM\}\}/g,()=>M).replace(/\{\{TRACK_NAME\}\}/g,()=>O.track[vk])
+    .replace(/\{\{PRICE\}\}/g,()=>T.PRICE);
+  const e=s=>esc(fill(s));
+  const paras=a=>a.map(t=>'<p>'+e(t)+'</p>').join("");
+  const cta=(n,micro,extra)=>'<div class="of-cta"><button class="cta of-go" data-pos="'+n+'">'+e(O.cta.label)+' <span aria-hidden="true">→</span></button>'+
+    (micro?'<p class="of-micro">'+e(micro)+'</p>':"")+(extra||"")+'</div>';
+  const emailLink=O.email_link.enabled?'<button class="of-link" type="button">'+e(O.email_link.text)+'</button>':"";
+  const I=O.inside;
+  return '<section class="of" id="offerSec">'+
+    '<p class="of-bridge">'+e(O.bridge)+'</p>'+
+    '<div class="rsec" data-ob="A"><div class="rlabel">'+e(I.eyebrow)+'</div><h2 class="of-big">'+e(I.title)+'</h2><p class="of-sub">'+e(I.sub)+'</p>'+
+      I.ops.map(o=>'<div class="of-op"><div class="k">'+e(o.op)+'</div><h3>'+e(o.title)+'</h3><p>'+e(o.text)+'</p></div>').join("")+
+      '<div class="rsec"><div class="rlabel">'+e(I.also.title)+'</div><ul class="of-list">'+I.also.items.map(t=>'<li>'+e(t)+'</li>').join("")+'</ul><p class="of-total">'+e(I.also.total)+'</p></div>'+
+    '</div>'+
+    cta(1,O.cta.micro1)+
+    '<div class="rsec" data-ob="B"><h2>'+e(O.small.title)+'</h2>'+paras(O.small.text)+'</div>'+
+    '<div class="rsec" data-ob="C"><h2>'+e(O.doubts.title)+'</h2>'+
+      O.doubts.items.map(x=>'<div class="of-qa"><strong>'+e(x.q)+'</strong><p>'+e(x.a)+'</p></div>').join("")+
+      (O.proof_slot?'<p>'+e(O.proof_slot)+'</p>':"")+'</div>'+
+    '<div class="rsec" data-ob="D"><h2 class="of-big">'+e(O.price.title)+'</h2>'+paras(O.price.text)+'</div>'+
+    '<div class="rsec" data-ob="E"><h2>'+e(O.guarantee.title)+'</h2><p>'+e(O.guarantee.text)+'</p></div>'+
+    cta(2,O.cta.micro2)+
+    '<div class="rsec" data-ob="F"><h2>'+e(O.leave.title)+'</h2>'+paras(O.leave.text)+'</div>'+
+    cta(3,"",emailLink)+
+    '<p class="of-ps" data-ob="G">'+e(O.ps)+'</p>'+
+  '</section>';
+}
+function bindOffer(vk){
+  const slot=col.querySelector(".offer");          /* cartao "Checkout — not built here": a oferta entra logo antes dele */
+  if(!OFFER.enabled||!slot) return;
+  const ev=n=>logFunnelEvent(n+"_"+OFFER.slug[vk]);
+  const seen=(el,name)=>{
+    if(!("IntersectionObserver" in window)){ ev(name); return; }
+    const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ ev(name); io.disconnect(); } },{threshold:.5});
+    io.observe(el);
+  };
+  let shown=false;
+  const reveal=()=>{
+    if(shown) return; shown=true;
+    const wrap=document.createElement("div"); wrap.innerHTML=offerHTML(vk);
+    const sec=wrap.firstElementChild;
+    slot.parentNode.insertBefore(sec,slot);
+    seen(sec.querySelector(".of-bridge"),"offer_view");
+    ["B","D","E"].forEach(b=>seen(sec.querySelector('[data-ob="'+b+'"]'),"offer_scroll_"+b));
+    sec.querySelectorAll(".of-go").forEach(btn=>btn.onclick=()=>{
+      ev("offer_cta_"+btn.dataset.pos);
+      const url=OFFER.checkout[vk];
+      if(url){ location.assign(url); return; }
+      slot.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});
+    });
+  };
+  col.querySelectorAll(".ybtn").forEach(el=>el.addEventListener("click",()=>{
+    if(col.querySelectorAll('.ybtn[aria-pressed="true"]').length===3) reveal();
+  }));
 }
 
 /* ---------- boot ---------- */
@@ -1352,6 +1499,23 @@ if(DEBUG){
     const b=document.createElement("button");
     b.textContent=LABEL[s];
     b.onclick=()=>{go(n);jump.open=false;};
+    menu.appendChild(b);
+  });
+  /* atalhos para a oferta, uma por variante: preenche respostas que dao aquela variante, vai ao resultado, toca os 3 "Sound right?" e rola ate a oferta */
+  const OFFER_SEEDS={
+    "Offer · Cutoff":{q1:"money",q2:"many",q3:["money"],q4:"money",q5:"none",q6:"alone",q8:"career",q9:"doubter",q10:"dinner"},
+    "Offer · Overload":{q1:"work",q2:"once",q3:["health"],q4:"wornout",q5:"none",q6:"close",q8:"love",q9:"believer",q10:"dinner"},
+    "Offer · Origin":{q1:"why",q2:"many",q3:["self"],q4:"pain",q5:"enough",q6:"alone",q8:"calm",q9:"skeptic",q10:"dinner"}};
+  Object.keys(OFFER_SEEDS).forEach(lab=>{
+    const b=document.createElement("button");
+    b.textContent=lab;
+    b.onclick=()=>{
+      S.a=JSON.parse(JSON.stringify(OFFER_SEEDS[lab])); if(!S.name) S.name="Alex";
+      go(FLOW.indexOf("result"));
+      col.querySelectorAll(".ybtn").forEach(y=>y.click());
+      const sec=document.getElementById("offerSec"); if(sec){ sec.scrollIntoView(); window.scrollBy(0,-64); }
+      jump.open=false;
+    };
     menu.appendChild(b);
   });
   jump.appendChild(summary);

@@ -1206,3 +1206,45 @@ respostas entre 71 e 773px, sem rolagem lateral. 844x390, 667x375 e 568x320: cab
 **Efeito esperado:** o navegador deixa de oferecer ou aplicar a tradução sozinho. Quem quiser traduzir para ler ainda pode usar uma ferramenta externa; não há como o quiz distinguir um leitor que precisaria da tradução. Atenção na revisão da copy: o usuário, ao ler em português, deve conferir sempre o texto em inglês original.
 
 **Não confirmado em aparelho.** Desfazer: `git revert` do commit. **SHA-256 do `<script>`:** inalterado, `55772513…`.
+
+
+## Oferta entre os "Sound right?" e o cartão de checkout (2026-11-02)
+
+**O quê:** seção nova com o texto do usuário (ponte, A "What's inside", botão 1, B, C, D, E, botão 2, F, botão 3, P.S.), no tom e nos
+componentes da identidade C. **Aparece só depois do terceiro "Sound right?" tocado** (opção B). Antes disso não existe nada no DOM.
+Entra logo antes do cartão "Checkout — not built here", que não foi alterado.
+
+**Como:**
+- Texto no objeto `OFFER` do script (mesmas chaves previstas para `results._shared.offer`, mais `enabled`, `forbidden`, `proof_slot`).
+  Tokens `{{Name}}`, `{{display_name}}` (= nome do padrão), `{{MECHANISM}}`, `{{TRACK_NAME}}`, `{{PRICE}}` (= `T.PRICE`, saída idêntica a "CAD$57.99").
+- `offerHTML(vk)` monta a seção, `bindOffer(vk)` a revela e liga os eventos; uma única linha nova no fim de `renderResult` (`bindOffer(vk);`).
+  O gatilho dos 3 toques é um `addEventListener` à parte: o contador da barra 0/3 não foi tocado.
+- CSS novo só com classes `of-*`; sem animação; sem rolagem horizontal (testado em 320px).
+- Botões: 3 cópias do mesmo botão (posições 1, 2, 3), todas para o checkout **da variante da pessoa**. **Link provisório:** campo vazio por
+  variante (`OFFER.checkout`); vazio = o botão rola até o cartão "Checkout — not built here"; preenchido = abre o link.
+- Eventos (função `log_funnel_event` existente, 1 vez por sessão e nome): `offer_view_<v>` (quando o topo da oferta aparece na tela),
+  `offer_cta_<1|2|3>_<v>` e `offer_scroll_<B|D|E>_<v>`; `<v>` = `cutoff`, `overload` ou `origin`.
+- `?debug=1`: 3 entradas novas no menu ("Offer · Cutoff/Overload/Origin"); preenchem respostas, vão ao resultado, tocam os 3 botões e rolam até a oferta.
+  No debug nenhum evento é enviado.
+
+**Decisões do usuário nesta rodada:** oferta só após os 3 toques (B; A fica nos pendentes); garantia na versão 1, texto dele (versão 2 em stand-by);
+sem links de rodapé nem qualquer saída do quiz (bloco G do pedido, refund/privacy/terms/support, não foi feito).
+
+**Diferenças em relação ao pedido (decididas na implementação):**
+1. Não existe `funnel-content.json` neste projeto (já registrado): o texto fica no `index.html`, em `OFFER`.
+2. Não existem as telas `close_3yes` e `checkout`: o resultado é uma tela só; a oferta é uma seção dentro dela.
+3. Apóstrofos e aspas do texto viraram os tipográficos (’ “ ”), como no resto da página. Palavras idênticas.
+4. Uma mudança em código existente: `keepalive:true` na chamada de `logFunnelEvent`, para o evento do botão não se perder se a página mudar logo depois do clique.
+5. Botão fixo no mobile: **não feito** ("na dúvida, não faça"; o topo já é fixo).
+6. Botão "Not today. Email me my read.": existe, `email_link.enabled:false` (o projeto não envia e-mail).
+7. Bloco "A community section and a feed inside the app": só a chave `community.enabled:false`; não renderiza. A página gwork.vip diz que Community e Feed estão incluídos.
+8. `proof_slot` vazio: não renderiza; nada de depoimento.
+
+**Rede de segurança (cópia de teste sem banco, as 21 telas × 3 variantes, respostas fixas):** antes e depois, **0 telas diferentes**, o HTML do
+resultado com a oferta removida é **idêntico** ao de antes, e as chamadas de rede são as mesmas (21 eventos de tela + 1 envio do lead por corrida,
+mesmas cargas depois de normalizar os UUIDs). Só muda o que vem depois dos 3 toques. Palavras proibidas: nenhuma nas 3 variantes; sem `{{` nem `undefined`.
+**Testado:** nada antes do 3º toque, aparece no 3º; oferta imediatamente antes do cartão; 3 botões; botão com campo vazio rola até o cartão; eventos com o nome
+certo; 320px sem rolagem horizontal; as 3 entradas do debug; capturas 390 e 1280 nas 3 variantes.
+**Não testado:** envio real dos eventos novos ao Supabase (ver pendentes); botão com link real (não existe ainda); aparelho real.
+
+**Script SHA-256:** `216a6ce466e9fe309f69f0457bba08aab20dac5ad67e1fb7141944cbd7e99cde` (antes `55772513…`). Q, R, T, pontuação e as 21 telas não foram alteradas.

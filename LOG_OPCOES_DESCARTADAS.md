@@ -58,3 +58,18 @@ precisar re-derivar o texto do zero.
 | Seção da Q7 (idade) | "Getting started" | "What would help" (seção da Q6) |
 | Duração do toast de correlação | 4,5s | 2,6s (curto demais para ler); 3,5s |
 | Número no toast "N of your last M" | Número real | Forçar "5" (inventaria o dado); mínimo ≥ 3 ou ≥ 4 (a decidir) |
+
+
+## Oferta: decisões da rodada (2026-11-02)
+
+| Item | Opção aplicada | Opções descartadas / não aplicadas |
+|---|---|---|
+| Links de rodapé na oferta (refund, privacy, terms, support) | Nenhum link no quiz | Links para gwork.vip; cópias das políticas no the-check.vip (o usuário: nada pode competir o foco com o quiz; as políticas ficam só na página institucional) |
+| Quando a oferta aparece | Só depois dos 3 "Sound right?" (B) | Sempre visível abaixo da barra 0/3 (A, em teste futuro) |
+| Texto da garantia (E) | Versão 1, do usuário: "write to support within 14 days of your order" | Versão 2: "email contact@gwork.vip within 14 days of your purchase" (stand-by) |
+| Onde mora o texto | Objeto `OFFER` no script | Arquivo `funnel-content.json` (não existe no projeto; exigiria o quiz buscar um arquivo ao carregar) |
+| Destino dos botões | Campo por variante, vazio = rola até o cartão provisório | Link inventado; esconder os botões até haver checkout |
+| Evento da variante | Sufixo no nome (`offer_cta_1_cutoff`) | Coluna nova na tabela (exigiria mudar o banco) |
+| Botão fixo no mobile | Não feito | Barra fixa depois do bloco A |
+| Revelação da oferta | Aparece abaixo, sem rolar sozinho | Rolagem automática até a oferta (move a pessoa sem ela pedir) |
+| Aspas/apóstrofos | Tipográficos, como no resto da página | Retos, como no texto do pedido |
