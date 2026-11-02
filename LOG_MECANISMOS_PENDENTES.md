@@ -160,3 +160,12 @@ enviado. Envio de e-mail exige consentimento (CASL), a levar ao advogado junto c
 - O usuário pediu que o toast mostrasse "5" em vez de "2 of your last 7". **Não aplicado:** o número é contado das respostas reais da pessoa; mostrar um valor maior que o real seria inventar. Alternativas (decisão do usuário): mostrar o toast só quando o número real for ≥ 3 (ou ≥ 4); ou contar também as respostas de persona que apontam para o mesmo lado. Hoje o mínimo é 2.
 - O gatilho da Q8 (toast só se `predictPersona()===null` e o toast ainda não apareceu na r1) não foi reproduzido numa passada de teste (Q1 "Understanding why…", Q3 "How I see myself", Q4 "No money…", Q5 primeira opção). Por leitura do código, o caminho é muito estreito. Investigar antes de depender dele.
 - Observações de copy em inglês a revisar com o usuário (copy travada, nada alterado): Q7 diz "One quick last thing" mas ainda faltam Q8 a Q10; frases acima das perguntas Q4/Q5 ("The ones you recognize stop running in the background.") aparecem antes de a pergunta ser lida; o toast diz "line up" sem dizer com quê; a tela de reforço 2 traz "97.87%" fixo e a de reforço 3 "12,783 real accounts" (confirmar de onde vêm os números).
+
+
+## Oferta: aparece só depois dos 3 "Sound right?" (B) — oferta sempre visível (A) fica para teste (2026-11-02)
+
+- **Decidido pelo usuário:** a seção de oferta (entre os 3 "Sound right?" e o cartão de checkout) aparece **só depois do terceiro toque** (opção B).
+- **Pendente de teste (opção A):** deixar a oferta **sempre visível** logo abaixo da barra 0/3, sem exigir os 3 toques. O usuário quer publicar a B primeiro e comparar a conversão depois.
+- **O que medir:** quantas pessoas chegam ao resultado e não fazem os 3 toques (nunca veem preço na B), contra a taxa de clique nos botões de checkout em cada versão.
+- **Risco conhecido da B:** quem lê o resultado e não toca nos 3 botões não vê a oferta. O cartão "Checkout — not built here" continua sempre visível e não foi alterado.
+- **Reabre se:** os eventos mostrarem que muita gente para antes do terceiro toque (a diferença entre `result` e `offer_view`).
