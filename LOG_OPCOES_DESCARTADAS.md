@@ -100,5 +100,6 @@ precisar re-derivar o texto do zero.
 | Tempo da operação 1 | "about five minutes" | "about three minutes" |
 | Resposta "How much time does it take?" | "About five minutes, once. About three more, once. Then ninety seconds, twice a day." | "Three minutes, once. Then ninety seconds, twice a day." |
 | Onde trocar | Objeto `OFFER` em `index.html` | `funnel-content.json`, que não existe neste projeto |
-| "Three minutes" nos blocos B e F | Ficam como estão (vale o prompt) | Trocar para "five minutes" para casar com a operação 1 |
+| "Three minutes" no bloco B ("It’s small on purpose") | Fica como está: fala da Operação 2 | Trocar para "five minutes" |
+| Tempo no bloco F ("Two ways to leave this page") | "Or you can put five minutes on tonight’s sheet…" (prompt novo, 2026-11-03) | "Or you can put three minutes on tonight’s sheet…" (antiga) |
 

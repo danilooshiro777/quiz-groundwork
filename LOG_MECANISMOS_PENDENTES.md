@@ -207,7 +207,9 @@ Depois da troca do bloco A, a operação 1 passou a levar "about five minutes". 
 - Bloco F ("Two ways to leave this page."): "Or you can put three minutes on tonight’s sheet, name it, and start the two windows tomorrow."
 Não alterei nada.
 
-**RESOLVIDO 2026-11-03:** ficam como estão. Decisão do dono: na copy vale o prompt, porque o Coworking tinha todas as informações quando o escreveu. B e F não mudam.
+**RESOLVIDO 2026-11-03:** decisão do dono: na copy vale o prompt, porque o Coworking tinha todas as informações quando o escreveu.
+- Bloco B fica como está: "One of them takes three minutes, once." fala da Operação 2 (cinco passos, cerca de três minutos) e está certo.
+- Bloco F mudou por um prompt novo: "Or you can put five minutes on tonight’s sheet, name it, and start the two windows tomorrow." Só "three" virou "five".
 
 ## Oferta: linha de total desligada (2026-11-03)
 
