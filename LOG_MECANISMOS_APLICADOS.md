@@ -197,7 +197,7 @@ como dado interno de sistema, não conquista da pessoa:
 | 25% das perguntas | Static Thinning | "Static thinning — 25% read." |
 | 50% das perguntas | Signal Tuning In | "Tuning in — 50% read." |
 | 75% das perguntas | Signal Coming Into Focus | "Coming into focus — 75% read." |
-| 100% das perguntas | Signal Read | "Signal read — diagnosis complete." |
+| 100% das perguntas | Signal Read | "Signal coming through — 100% read." (trocado em 2026-11-03; antes: "Signal read — diagnosis complete.") |
 
 **Vocabulário evitado, por regra explícita do chat de copy:** nada de "lock/locked" (o
 produto já usa "Blocked Signal" pro problema — travar não pode soar como conquista) nem
@@ -1248,3 +1248,30 @@ certo; 320px sem rolagem horizontal; as 3 entradas do debug; capturas 390 e 1280
 **Não testado:** envio real dos eventos novos ao Supabase (ver pendentes); botão com link real (não existe ainda); aparelho real.
 
 **Script SHA-256:** `216a6ce466e9fe309f69f0457bba08aab20dac5ad67e1fb7141944cbd7e99cde` (antes `55772513…`). Q, R, T, pontuação e as 21 telas não foram alteradas.
+
+## Aviso de 100%: "diagnosis" sai (2026-11-03)
+
+**O quê.** O quarto aviso de progresso (aos 100% das respostas, logo antes da tela do e-mail) passou de
+"Signal read — diagnosis complete." para **"Signal coming through — 100% read."** (34 caracteres). Texto aprovado no chat de copy.
+Os avisos de 25, 50 e 75% ficaram como estavam.
+
+**Como.** Uma linha em `index.html`, no array `BADGES` (`{pct:100, key:"signal_read", toast:…}`). `git diff`: 1 inserção, 1 remoção.
+Gatilhos, duração (2,6 s), posição, estilo e ordem das telas não foram tocados.
+
+**Diferença em relação ao pedido.** O pedido falava em trocar o texto no `funnel-content.json`; esse arquivo não existe neste projeto
+(o texto vive no script de `index.html`, como todo o resto). Mudei no lugar onde o texto realmente está.
+
+**Busca por "diagnos" no projeto (nada além do aviso foi alterado):**
+- `index.html:509`: citação de uma pessoa real nos dados do quiz ("some have gotten some grim diagnosis"). É fala de terceiros, não copy do funil; não mexi.
+- `index.html:540`: a própria lista de palavras proibidas da oferta (`OFFER.forbidden`). Precisa conter a palavra.
+- `index.html:793`: o aviso de 100% (trocado).
+- Logs e arquivos `PROMPT_*.md`: citam a palavra só como proibida ou como o texto antigo.
+
+**Rede de segurança (cópia local com `?debug=1`, passada completa do quiz, antes e depois):** os 4 avisos aparecem na mesma ordem e nos mesmos
+momentos (diferença de até 120 ms, ruído da minha automação). A única diferença é o texto do quarto. Altura do aviso: 45 px, igual aos outros três.
+
+**Largura 320 px.** O texto novo fica em uma linha só e cabe dentro da tela (245 px de texto; os outros três têm entre 151 e 210 px).
+Não usei a reserva "Signal picked up — 100% read." (29 caracteres), porque não foi necessária.
+
+**Hash do script (SHA-256 do maior `<script>`):** `b5813a825faf1b501b597d8ab849dec5d37ba16eda0ac76af452eac7973a4640`
+(anterior: `216a6ce466e9fe309f69f0457bba08aab20dac5ad67e1fb7141944cbd7e99cde`).

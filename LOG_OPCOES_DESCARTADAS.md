@@ -73,3 +73,12 @@ precisar re-derivar o texto do zero.
 | Botão fixo no mobile | Não feito | Barra fixa depois do bloco A |
 | Revelação da oferta | Aparece abaixo, sem rolar sozinho | Rolagem automática até a oferta (move a pessoa sem ela pedir) |
 | Aspas/apóstrofos | Tipográficos, como no resto da página | Retos, como no texto do pedido |
+
+## Aviso de 100%: decisões da rodada (2026-11-03)
+
+| Decisão | Aplicado | Descartado ou em reserva |
+|---|---|---|
+| Texto do aviso aos 100% | "Signal coming through — 100% read." (34 caracteres) | "Signal read — diagnosis complete." (tem a palavra proibida "diagnosis") |
+| Reserva se o texto cortasse em 320 px | Não foi preciso | "Signal picked up — 100% read." (29 caracteres) |
+| Onde trocar | No script de `index.html` (array `BADGES`) | `funnel-content.json`, que não existe neste projeto |
+

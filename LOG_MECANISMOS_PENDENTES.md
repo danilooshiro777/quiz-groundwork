@@ -191,5 +191,7 @@ enviado. Envio de e-mail exige consentimento (CASL), a levar ao advogado junto c
 - **Botão "Not today. Email me my read.":** desligado até haver envio de e-mail (e consentimento CASL).
 - **Bloco de comunidade e feed:** desligado até a confirmação do HuskyApp.
 - **Botão fixo (sticky) da oferta:** não feito; reavaliar depois dos primeiros números.
-- **Observações (nada alterado):** o toast de 100% diz "diagnosis complete" ("diagnosis" está na lista de palavras proibidas); a lista da seção A soma 12 vídeos
-  e o total diz 15 (confirmar se os outros 3 estão dentro das operações); "write to support" não diz onde (a versão 2 resolve).
+- **Observações (nada alterado):** a lista da seção A soma 12 vídeos e o total diz 15 (confirmar se os outros 3 estão dentro das operações; os áudios também não
+  batem: 2 listados, total 8; e a entrega será por PDF dentro do app, então "vídeos" e "áudios" podem estar falsos: prompt em `PROMPT_CONTAGEM_VIDEOS_AUDIOS.md`);
+  "write to support" não diz onde (decisão: o suporte fica dentro do app, só para quem comprou; prompt em `PROMPT_SUPORTE_GARANTIA.md`).
+- **Resolvido em 2026-11-03:** o aviso de 100% ("diagnosis complete") foi trocado por "Signal coming through — 100% read." (ver LOG_MECANISMOS_APLICADOS.md).
