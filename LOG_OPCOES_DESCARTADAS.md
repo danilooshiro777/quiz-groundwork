@@ -103,3 +103,13 @@ precisar re-derivar o texto do zero.
 | "Three minutes" no bloco B ("It’s small on purpose") | Fica como está: fala da Operação 2 | Trocar para "five minutes" |
 | Tempo no bloco F ("Two ways to leave this page") | "Or you can put five minutes on tonight’s sheet…" (prompt novo, 2026-11-03) | "Or you can put three minutes on tonight’s sheet…" (antiga) |
 
+
+## Resultado e oferta: cinco trechos (2026-11-03)
+
+| Trecho | Aplicado | Anterior (guardado) |
+|---|---|---|
+| R1 `mech`, Origin | "An inherited line, repeated almost word for word —" | "An inherited belief, repeated almost word for word —" |
+| R2 `layer`, 3 variantes | "It got put there by repetition, long before you could argue with it." | "It got put there by repetition, before you were seven or eight." |
+| O1 resposta de “I’ve tried things before.” | "Most of what you’ve tried asks you to say something new over the noise. This starts by naming the noise and handing it back. Only then is there anything to repeat, and the calendar counts whether you did it, never how you felt." | "This isn’t one more thing to think about. It’s a sentence you say twice a day and an X on a calendar. The calendar measures whether you did it. It never asks how you felt." |
+| O2 "3 · Reinstall it" | (frase removida) | "One sentence, yours." |
+| O3 "1 · Name it" | "One sheet, done once, in about five minutes, with the briefing open next to you." | "One sheet: a sentence, a name, a decade. You do it once, in about five minutes, with the briefing open next to you." |

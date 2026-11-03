@@ -1320,3 +1320,19 @@ o título e o subtítulo do bloco A são idênticos. As únicas diferenças são
 
 **Hash do script (SHA-256 do maior `<script>`):** `9cd7091ab9fce3ad27cef8ef18632e1401f6d211dae621504e07204a86124193` (anterior: `523ebea508ebdb28c3db22841095ac5384178e5dfa280a3ba4a8dce5bbb1234e`).
 
+
+## Resultado e oferta: cinco trechos trocados (2026-11-03)
+
+**O que mudou (pedido do dono, texto exato do prompt):**
+- **R1, resultado, `mech`, só Origin (internal_block):** "An inherited belief, repeated almost word for word —" → "An inherited line, repeated almost word for word —".
+- **R2, resultado, `layer`, 3 variantes:** "It got put there by repetition, before you were seven or eight." → "It got put there by repetition, long before you could argue with it."
+- **O1, oferta, resposta de “I’ve tried things before.”:** "This isn’t one more thing to think about. It’s a sentence you say twice a day and an X on a calendar. The calendar measures whether you did it. It never asks how you felt."
+  → "Most of what you’ve tried asks you to say something new over the noise. This starts by naming the noise and handing it back. Only then is there anything to repeat, and the calendar counts whether you did it, never how you felt."
+- **O2, oferta, "3 · Reinstall it":** a frase "One sentence, yours." saiu.
+- **O3, oferta, "1 · Name it":** "One sheet: a sentence, a name, a decade. You do it once, in about five minutes, with the briefing open next to you." → "One sheet, done once, in about five minutes, with the briefing open next to you."
+
+**Rede de segurança (cópia local com `?debug=1`, 3 variantes, resultado e oferta, texto completo da tela):** mesmo número de linhas antes e depois
+(Cutoff 179, Overload 179, Origin 173). Mudaram 4 linhas em Cutoff e Overload e 5 em Origin. Desfazendo só os cinco trechos no texto de depois, ele fica
+idêntico ao de antes nas 3 variantes. Nenhuma palavra proibida nos textos novos.
+
+**Hash do script (SHA-256 do maior `<script>`):** `01ae8ed3750cc2a0d498e4659fa861716aedd6e39168bd60ecdfc8b6345749d5` (anterior: `3499cabf5f1863b9968187e27780a188133f022101c794cff61dfb3ba588f04c`).
