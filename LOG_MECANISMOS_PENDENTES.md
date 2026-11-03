@@ -205,7 +205,9 @@ enviado. Envio de e-mail exige consentimento (CASL), a levar ao advogado junto c
 Depois da troca do bloco A, a operação 1 passou a levar "about five minutes". Dois trechos que o pedido mandou não mexer ainda dizem três minutos:
 - Bloco B ("It’s small on purpose."): "One of them takes three minutes, once."
 - Bloco F ("Two ways to leave this page."): "Or you can put three minutes on tonight’s sheet, name it, and start the two windows tomorrow."
-Não alterei nada. Decidir se viram "five minutes" (ou outro texto) antes de publicar.
+Não alterei nada.
+
+**RESOLVIDO 2026-11-03:** ficam como estão. Decisão do dono: na copy vale o prompt, porque o Coworking tinha todas as informações quando o escreveu. B e F não mudam.
 
 ## Oferta: linha de total desligada (2026-11-03)
 
