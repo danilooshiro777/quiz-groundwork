@@ -1275,3 +1275,24 @@ Não usei a reserva "Signal picked up — 100% read." (29 caracteres), porque n�
 
 **Hash do script (SHA-256 do maior `<script>`):** `b5813a825faf1b501b597d8ab849dec5d37ba16eda0ac76af452eac7973a4640`
 (anterior: `216a6ce466e9fe309f69f0457bba08aab20dac5ad67e1fb7141944cbd7e99cde`).
+
+## Garantia da oferta: texto novo com o suporte dentro do app (2026-11-03)
+
+**O quê.** Só o texto do bloco E (garantia) mudou:
+- Antes: "Run the first days. If you decide Groundwork isn’t for you, write to support within 14 days of your order and you’ll be refunded."
+- Agora: "Run the first days. If it isn’t for you, you have 14 days from your order to ask for a refund, and support is inside the app."
+
+O título ("14 days. If it isn’t for you, you get your money back."), as microcopys dos botões, o P.S. e os outros blocos não foram tocados.
+
+**Como.** Uma linha em `index.html`, no objeto `OFFER.guarantee.text`. `git diff`: 1 inserção, 1 remoção. Apóstrofo tipográfico (’), como no resto da página.
+
+**Diferença em relação ao pedido.** O pedido falava em `funnel-content.json` (`results._shared.offer`); esse arquivo não existe neste projeto, o texto vive no script de `index.html`.
+
+**Regras conferidas.** O texto novo não tem link, e-mail, nome de página nem "contact", e não acrescenta horário, tempo de resposta, canal nem prazo de reembolso. Nenhuma palavra da lista proibida.
+Não existe regra, componente nem teste que compare o texto da garantia com a página de reembolso; mesmo assim, há uma diferença de conteúdo entre as duas (ver LOG_MECANISMOS_PENDENTES.md).
+
+**Rede de segurança (cópia local com `?debug=1`, 3 variantes, antes e depois):** o HTML da seção de oferta, com a frase trocada, é idêntico nas três (Cutoff, Overload, Origin).
+A única diferença é a frase da garantia. Capturas conferidas a 320 px nas três variantes e em desktop (Cutoff).
+
+**Hash do script (SHA-256 do maior `<script>`):** `523ebea508ebdb28c3db22841095ac5384178e5dfa280a3ba4a8dce5bbb1234e` (anterior: `b5813a825faf1b501b597d8ab849dec5d37ba16eda0ac76af452eac7973a4640`).
+

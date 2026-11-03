@@ -173,9 +173,12 @@ enviado. Envio de e-mail exige consentimento (CASL), a levar ao advogado junto c
 
 ## Oferta, garantia (seção E): versão 2 em stand-by (2026-11-02)
 
-- **Aplicada (versão 1, texto do usuário, sem alteração):** "Run the first days. If you decide Groundwork isn't for you, write to support within 14 days of your order and you'll be refunded."
+- **Atualização 2026-11-03:** a versão 1 foi substituída pela **versão 3** (ver abaixo e LOG_MECANISMOS_APLICADOS.md). A versão 2 continua em stand-by.
+- **Versão 3, aplicada em 2026-11-03:** "Run the first days. If it isn’t for you, you have 14 days from your order to ask for a refund, and support is inside the app."
+- **Era a aplicada até 2026-11-02 (versão 1, texto do usuário):** "Run the first days. If you decide Groundwork isn't for you, write to support within 14 days of your order and you'll be refunded."
 - **Em stand-by para teste (versão 2):** "Run the first days. If you decide Groundwork isn't for you, email contact@gwork.vip within 14 days of your purchase and you'll be refunded." O e-mail entraria como texto simples, sem link, para não tirar a pessoa do quiz.
 - **Por que a versão 2 existe:** a página gwork.vip/refund.html pede o contato por e-mail (contact@gwork.vip), diz "purchase" e que não é preciso explicar o motivo; o quiz não tem nenhum outro contato na tela.
+- **Divergência a decidir (versão 3 contra a página gwork.vip/refund.html):** a página diz "Email contact@gwork.vip from the address you used to buy"; o quiz agora diz que o suporte "is inside the app". Os dois canais precisam existir de fato, ou uma das duas frases muda. Não decidi; fica com o usuário.
 - **Diferenças já conhecidas entre a versão 1 e a página de reembolso (nada é falso):** forma de pedir ("support" em vez do e-mail) e "order" em vez de "purchase". A página também diz: resposta em 3 a 5 dias úteis, reembolso enviado em até 7 dias úteis, vale para os complementos.
 - **Reabre se:** houver dúvida de clientes sobre como pedir o reembolso, ou se quiser testar se um contato concreto aumenta a confiança no botão.
 
@@ -183,7 +186,8 @@ enviado. Envio de e-mail exige consentimento (CASL), a levar ao advogado junto c
 ## Oferta: o que ficou pendente (2026-11-02)
 
 - **Link de checkout real por variante** (`OFFER.checkout`): hoje vazio, o botão rola até o cartão provisório. Plataforma escolhida: MundPay (ver LOG_PLATAFORMA_PAGAMENTO.md).
-- **Teste dos eventos novos no Supabase de produção:** o usuário autorizou (opção A), mas o envio de teste foi bloqueado pelo sistema de permissões. Nada foi enviado.
+- **Teste dos eventos novos no Supabase de produção: FEITO em 2026-11-03** (Origin, Cutoff e Overload; 7 eventos `offer_*` por variante, todos gravados). A linha original abaixo está superada. Os rastros de teste (sessão `7b61acaa-f958-4b18-81ab-a356727af1f1` e o lead `teste.eventos.oferta@example.com`) seguem no banco até a limpeza combinada.
+- (antes) **Teste dos eventos novos no Supabase de produção:** o usuário autorizou (opção A), mas o envio de teste foi bloqueado pelo sistema de permissões. Nada foi enviado.
   Ficou pronto `SQL_FUNNEL_LIMPAR_TESTE_OFERTA_2026-11-02.sql` (apaga só a sessão fixa `00000000-0000-4000-8000-00000000c0de`). Sem o teste, só dá para saber se o servidor aceita os
   nomes `offer_*` olhando os números depois de publicar (se vierem zero, a função recusa nomes novos e é preciso ajustá-la).
 - **Oferta sempre visível (A):** deixada para teste futuro (ver seção própria acima).
@@ -193,5 +197,5 @@ enviado. Envio de e-mail exige consentimento (CASL), a levar ao advogado junto c
 - **Botão fixo (sticky) da oferta:** não feito; reavaliar depois dos primeiros números.
 - **Observações (nada alterado):** a lista da seção A soma 12 vídeos e o total diz 15 (confirmar se os outros 3 estão dentro das operações; os áudios também não
   batem: 2 listados, total 8; e a entrega será por PDF dentro do app, então "vídeos" e "áudios" podem estar falsos: prompt em `PROMPT_CONTAGEM_VIDEOS_AUDIOS.md`);
-  "write to support" não diz onde (decisão: o suporte fica dentro do app, só para quem comprou; prompt em `PROMPT_SUPORTE_GARANTIA.md`).
+  "write to support" não dizia onde: **resolvido em 2026-11-03** com "support is inside the app" (garantia versão 3).
 - **Resolvido em 2026-11-03:** o aviso de 100% ("diagnosis complete") foi trocado por "Signal coming through — 100% read." (ver LOG_MECANISMOS_APLICADOS.md).

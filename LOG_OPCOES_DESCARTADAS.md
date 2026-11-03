@@ -82,3 +82,11 @@ precisar re-derivar o texto do zero.
 | Reserva se o texto cortasse em 320 px | Não foi preciso | "Signal picked up — 100% read." (29 caracteres) |
 | Onde trocar | No script de `index.html` (array `BADGES`) | `funnel-content.json`, que não existe neste projeto |
 
+## Garantia: decisões da rodada (2026-11-03)
+
+| Decisão | Aplicado | Descartado ou em reserva |
+|---|---|---|
+| Texto da garantia (bloco E) | Versão 3: "Run the first days. If it isn’t for you, you have 14 days from your order to ask for a refund, and support is inside the app." | Versão 1: "…write to support within 14 days of your order and you’ll be refunded." (não dizia onde era o suporte); versão 2 (em stand-by): "…email contact@gwork.vip within 14 days of your purchase and you’ll be refunded." |
+| Onde fica o suporte | Dentro do app, só para quem comprou | Suporte antes da compra no quiz (vira rota de saída); e-mail ou link no quiz |
+| Onde trocar | No script de `index.html` (`OFFER.guarantee.text`) | `funnel-content.json`, que não existe neste projeto |
+
