@@ -1296,3 +1296,27 @@ A única diferença é a frase da garantia. Capturas conferidas a 320 px nas tr�
 
 **Hash do script (SHA-256 do maior `<script>`):** `523ebea508ebdb28c3db22841095ac5384178e5dfa280a3ba4a8dce5bbb1234e` (anterior: `b5813a825faf1b501b597d8ab849dec5d37ba16eda0ac76af452eac7973a4640`).
 
+## Oferta, bloco A "What's inside": "video" sai, entra "briefing"; total desligado (2026-11-03)
+
+**O quê (igual nas 3 variantes):**
+- **Bloco A:** o título e o subtítulo ficaram iguais. Logo depois do subtítulo entraram dois parágrafos novos (entrega no app, os dois briefings de início).
+  As três operações e a lista "Also inside" foram reescritas com "briefing" no lugar de "video", 5 minutos para a operação 1, cerca de 3 minutos para a 2,
+  e "Six guided audios carry the 42 sessions" na 3. Os áudios bônus passaram a "companion audios".
+- **Linha de total:** saiu da tela. Fica guardada como `OFFER.inside.also.total = {enabled:false, text:"Total: 15 briefings, 8 audios."}`. Só o usuário liga,
+  depois de confirmar que as 15 páginas e os 8 áudios estarão no app no dia do primeiro comprador.
+- **Bloco C:** duas respostas trocadas ("There’s a briefing for exactly that day…" e "About five minutes, once. About three more, once. Then ninety seconds, twice a day.").
+- **P.S.:** "The first one takes about three minutes." passou a "…about five minutes.".
+
+**Como.** Texto no objeto `OFFER` do script. Duas mudanças pequenas em `offerHTML()`, necessárias para o pedido: os parágrafos novos (`inside.intro`)
+são renderizados depois do subtítulo, e a linha de total só aparece se `total.enabled` for `true`. Aspas e apóstrofos tipográficos (’), como no resto da página
+(o texto do pedido veio com apóstrofos retos).
+
+**Diferença em relação ao pedido.** O pedido falava em `funnel-content.json` (`results._shared.offer`); esse arquivo não existe neste projeto.
+
+**Busca por "video", "watch" e "PDF" no objeto `OFFER`:** nada encontrado. Nenhuma palavra proibida (incluindo "interactive") nos textos novos.
+
+**Rede de segurança (cópia local com `?debug=1`, 3 variantes, antes e depois):** os blocos B, D, E e F, os três botões com as microcopys, a ponte,
+o título e o subtítulo do bloco A são idênticos. As únicas diferenças são as pedidas: o miolo do bloco A, a linha de total, as duas respostas do bloco C e a frase do P.S.
+
+**Hash do script (SHA-256 do maior `<script>`):** `9cd7091ab9fce3ad27cef8ef18632e1401f6d211dae621504e07204a86124193` (anterior: `523ebea508ebdb28c3db22841095ac5384178e5dfa280a3ba4a8dce5bbb1234e`).
+

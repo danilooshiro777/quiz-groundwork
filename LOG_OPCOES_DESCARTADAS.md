@@ -90,3 +90,14 @@ precisar re-derivar o texto do zero.
 | Onde fica o suporte | Dentro do app, só para quem comprou | Suporte antes da compra no quiz (vira rota de saída); e-mail ou link no quiz |
 | Onde trocar | No script de `index.html` (`OFFER.guarantee.text`) | `funnel-content.json`, que não existe neste projeto |
 
+## Oferta, bloco A: decisões da rodada (2026-11-03)
+
+| Decisão | Aplicado | Descartado ou em reserva |
+|---|---|---|
+| Nome dos itens que eram "video" | "briefing" | "video" (hoje não existem vídeos) |
+| Linha de total | Fora da tela; guardada com `enabled:false` ("Total: 15 briefings, 8 audios.") | "Total: 15 videos, 8 audios." (antiga, na tela) |
+| Áudios bônus | "Two companion audios" | "Two bonus audios" |
+| Tempo da operação 1 | "about five minutes" | "about three minutes" |
+| Resposta "How much time does it take?" | "About five minutes, once. About three more, once. Then ninety seconds, twice a day." | "Three minutes, once. Then ninety seconds, twice a day." |
+| Onde trocar | Objeto `OFFER` em `index.html` | `funnel-content.json`, que não existe neste projeto |
+

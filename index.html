@@ -546,21 +546,23 @@ const OFFER = {
     eyebrow:"YOUR GROUNDWORK",
     title:"{{Name}}, this is your {{TRACK_NAME}}.",
     sub:"Three operations. Twenty-one days. Built around the pattern you just got named: {{display_name}}.",
+    intro:["Each briefing opens as an immersive experience inside the app. The audios and support live in the same place.",
+           "Two briefings to start: Start here, written for {{display_name}}, and What the Blocked Signal is."],
     ops:[
       {title:"1 · Name it", op:"Operation 1, The Naming",
-       text:"One sheet: a sentence, a name, a decade. You do it once, in about three minutes, with the video open next to you. The examples in your version are written for {{display_name}}."},
+       text:"One sheet: a sentence, a name, a decade. You do it once, in about five minutes, with the briefing open next to you. The examples in your version are written for {{display_name}}."},
       {title:"2 · Separate it", op:"Operation 2, The Return",
-       text:"Five steps, done once. There’s a line built into it so nobody gets blamed, you included."},
+       text:"Five steps, about three minutes, done once. There’s a line built into it so nobody gets blamed, you included."},
       {title:"3 · Reinstall it", op:"Operation 3, The Two Windows",
-       text:"Ninety seconds in the morning, ninety at night, for 21 days. One sentence, yours. That’s 42 guided sessions. The guidance fades on purpose, so by the end you’re running it yourself."}],
+       text:"Two briefings: Build your phrase, then Your two windows. After that, ninety seconds in the morning and ninety at night, for 21 days. One sentence, yours. Six guided audios carry the 42 sessions, and the guidance fades on purpose, so by the end you’re running it yourself."}],
     also:{
       title:"Also inside",
       items:["The field rule. What to do at 2 p.m. when the noise gets loud.",
              "The day it doesn’t work. For the day you skip, slip, or feel nothing.",
-             "Five videos on the money side: The Cost Audit, The Handling, The Vehicle, The Landing, The Standing Practice.",
-             "Two videos to close it out: The Pact and The Letter.",
-             "Two bonus audios: The Rehearsal and The Release."],
-      total:"Total: 15 videos, 8 audios."}
+             "Five more briefings: The Cost Audit, The Handling, The Vehicle, The Landing, The Standing Practice.",
+             "Two to close it out: The Pact and The Letter.",
+             "Two companion audios: The Rehearsal and The Release."],
+      total:{enabled:false, text:"Total: 15 briefings, 8 audios."}}   /* desligado: so o usuario liga, depois de confirmar as 15 paginas e os 8 audios no app */
   },
   community:{enabled:false},   /* "A community section and a feed inside the app": so o usuario liga, depois da confirmacao do HuskyApp */
   cta:{label:"Start my {{TRACK_NAME}} — {{PRICE}}",
@@ -576,9 +578,9 @@ const OFFER = {
     items:[
       {q:"“I’ve tried things before.”", a:"This isn’t one more thing to think about. It’s a sentence you say twice a day and an X on a calendar. The calendar measures whether you did it. It never asks how you felt."},
       {q:"“What if I miss a day?”", a:"You don’t restart the count. Day 9 missed is day 9 missed. Day 10 is still day 10."},
-      {q:"“What if I do it and feel nothing?”", a:"There’s a video for exactly that day. It’s called The day it doesn’t work."},
+      {q:"“What if I do it and feel nothing?”", a:"There’s a briefing for exactly that day. It’s called The day it doesn’t work."},
       {q:"“Do I have to believe in this?”", a:"No. Everything inside is something you do, not something you have to believe."},
-      {q:"“How much time does it take?”", a:"Three minutes, once. Then ninety seconds, twice a day."},
+      {q:"“How much time does it take?”", a:"About five minutes, once. About three more, once. Then ninety seconds, twice a day."},
       {q:"“Is this medical or mental-health care?”", a:"No. Groundwork is a practice you do. It doesn’t replace a doctor or a licensed professional, and if what you’re carrying is heavy, talk to one as well."}]},
   proof_slot:"",   /* vazio = nao renderiza. Nada de depoimento inventado. */
   price:{
@@ -593,7 +595,7 @@ const OFFER = {
     text:["You can close it with your read and go back to your day. The pattern will be where it was this morning, running before you notice it.",
           "Or you can put three minutes on tonight’s sheet, name it, and start the two windows tomorrow.",
           "Either way, {{Name}}, you now know what it’s called: {{display_name}}."]},
-  ps:"P.S. Three operations, 21 days, {{PRICE}} once. The first one takes about three minutes. If the first days aren’t for you, the 14-day guarantee covers it."
+  ps:"P.S. Three operations, 21 days, {{PRICE}} once. The first one takes about five minutes. If the first days aren’t for you, the 14-day guarantee covers it."
 };
 
 /* ============================ STATE ============================ */
@@ -1394,9 +1396,9 @@ function offerHTML(vk){
   const I=O.inside;
   return '<section class="of" id="offerSec">'+
     '<p class="of-bridge">'+e(O.bridge)+'</p>'+
-    '<div class="rsec" data-ob="A"><div class="rlabel">'+e(I.eyebrow)+'</div><h2 class="of-big">'+e(I.title)+'</h2><p class="of-sub">'+e(I.sub)+'</p>'+
+    '<div class="rsec" data-ob="A"><div class="rlabel">'+e(I.eyebrow)+'</div><h2 class="of-big">'+e(I.title)+'</h2><p class="of-sub">'+e(I.sub)+'</p>'+paras(I.intro)+
       I.ops.map(o=>'<div class="of-op"><div class="k">'+e(o.op)+'</div><h3>'+e(o.title)+'</h3><p>'+e(o.text)+'</p></div>').join("")+
-      '<div class="rsec"><div class="rlabel">'+e(I.also.title)+'</div><ul class="of-list">'+I.also.items.map(t=>'<li>'+e(t)+'</li>').join("")+'</ul><p class="of-total">'+e(I.also.total)+'</p></div>'+
+      '<div class="rsec"><div class="rlabel">'+e(I.also.title)+'</div><ul class="of-list">'+I.also.items.map(t=>'<li>'+e(t)+'</li>').join("")+'</ul>'+(I.also.total.enabled?'<p class="of-total">'+e(I.also.total.text)+'</p>':"")+'</div>'+
     '</div>'+
     cta(1,O.cta.micro1)+
     '<div class="rsec" data-ob="B"><h2>'+e(O.small.title)+'</h2>'+paras(O.small.text)+'</div>'+

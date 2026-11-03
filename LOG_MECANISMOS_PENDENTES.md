@@ -199,3 +199,15 @@ enviado. Envio de e-mail exige consentimento (CASL), a levar ao advogado junto c
   batem: 2 listados, total 8; e a entrega será por PDF dentro do app, então "vídeos" e "áudios" podem estar falsos: prompt em `PROMPT_CONTAGEM_VIDEOS_AUDIOS.md`);
   "write to support" não dizia onde: **resolvido em 2026-11-03** com "support is inside the app" (garantia versão 3).
 - **Resolvido em 2026-11-03:** o aviso de 100% ("diagnosis complete") foi trocado por "Signal coming through — 100% read." (ver LOG_MECANISMOS_APLICADOS.md).
+
+## Oferta: inconsistências de tempo que ficaram fora do pedido (2026-11-03)
+
+Depois da troca do bloco A, a operação 1 passou a levar "about five minutes". Dois trechos que o pedido mandou não mexer ainda dizem três minutos:
+- Bloco B ("It’s small on purpose."): "One of them takes three minutes, once."
+- Bloco F ("Two ways to leave this page."): "Or you can put three minutes on tonight’s sheet, name it, and start the two windows tomorrow."
+Não alterei nada. Decidir se viram "five minutes" (ou outro texto) antes de publicar.
+
+## Oferta: linha de total desligada (2026-11-03)
+
+- `OFFER.inside.also.total = {enabled:false, text:"Total: 15 briefings, 8 audios."}`. Ligar (`enabled:true`) só depois de confirmar que as 15 páginas e os 8 áudios estarão no app no dia do primeiro comprador.
+
