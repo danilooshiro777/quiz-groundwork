@@ -570,18 +570,25 @@ const OFFER = {
        micro2:"14-day guarantee · One payment · No subscription"},
   email_link:{enabled:false, text:"Not today. Email me my read."},   /* desligado: o projeto nao envia e-mail */
   small:{
-    title:"It’s small on purpose.",
-    text:["Some programs hand you thirty-eight labels and an hour with a pen. This one hands you three things to do. One of them takes three minutes, once.",
-          "Count it by use, not by files: 42 guided sessions in 21 days."]},
+    title:"You don’t need more. You need a direction.",
+    text:["A lot of programs sell volume. Dozens of labels. A pile of content with no start and no end."],
+    lead:"Two people in our research put it this way:",
+    quotes:["“Too much information, too many possibilities. Makes it hard to pin down any path.”",
+            "“Do not get so absorbed in consuming content that you actually forget to practice it.”"],
+    after:["I could have built this one the same way. I didn’t. You don’t need one more thing to trip over.",
+           "Groundwork is three operations, in order. A start, a middle, an end.",
+           "And it’s built so you need it less as you go. By day 21, the audio is just a bell, and you’re running it yourself.",
+           "It doesn’t stop at the desk, either. The field rule covers 2 p.m., when the noise comes back in the middle of your day.",
+           "On a normal day, it asks for three minutes. Guided, for 21 days."]},
   doubts:{
     title:"What you’re probably thinking.",
     items:[
-      {q:"“I’ve tried things before.”", a:"Most of what you’ve tried asks you to say something new over the noise. This starts by naming the noise and handing it back. Only then is there anything to repeat, and the calendar counts whether you did it, never how you felt."},
+      {q:"“I’ve tried things before.”", a:"Maybe it held for a few weeks, then faded. That’s what a fresh coat of paint does on a wall with mold in it. It looks better for a while, then the mold comes back through. This starts at the wall. You name the noise and hand it back first. Only then is there anything to repeat, and the calendar counts whether you did it, never how you felt."},
       {q:"“What if I miss a day?”", a:"You don’t restart the count. Day 9 missed is day 9 missed. Day 10 is still day 10."},
       {q:"“What if I do it and feel nothing?”", a:"There’s a briefing for exactly that day. It’s called The day it doesn’t work."},
       {q:"“Do I have to believe in this?”", a:"No. Everything inside is something you do, not something you have to believe."},
       {q:"“How much time does it take?”", a:"About five minutes, once. About three more, once. Then ninety seconds, twice a day."},
-      {q:"“Is this medical or mental-health care?”", a:"No. Groundwork is a practice you do. It doesn’t replace a doctor or a licensed professional, and if what you’re carrying is heavy, talk to one as well."}]},
+      {q:"“Is this medical or mental-health care?”", a:"No. Groundwork is a practice you do. It doesn’t replace a doctor or a licensed professional, and if what you’re carrying is heavy, talk to one as well. If you already are, keep going. This is something you can do on your own, between one conversation and the next."}]},
   proof_slot:"",   /* vazio = nao renderiza. Nada de depoimento inventado. */
   price:{
     title:"One payment. {{PRICE}}.",
@@ -1401,7 +1408,9 @@ function offerHTML(vk){
       '<div class="rsec"><div class="rlabel">'+e(I.also.title)+'</div><ul class="of-list">'+I.also.items.map(t=>'<li>'+e(t)+'</li>').join("")+'</ul>'+(I.also.total.enabled?'<p class="of-total">'+e(I.also.total.text)+'</p>':"")+'</div>'+
     '</div>'+
     cta(1,O.cta.micro1)+
-    '<div class="rsec" data-ob="B"><h2>'+e(O.small.title)+'</h2>'+paras(O.small.text)+'</div>'+
+    '<div class="rsec" data-ob="B"><h2>'+e(O.small.title)+'</h2>'+paras(O.small.text)+
+      '<div><p>'+e(O.small.lead)+'</p>'+O.small.quotes.map(q=>'<p style="margin-top:6px;font-style:italic;color:var(--muted)">'+e(q)+'</p>').join("")+'</div>'+
+      paras(O.small.after)+'</div>'+
     '<div class="rsec" data-ob="C"><h2>'+e(O.doubts.title)+'</h2>'+
       O.doubts.items.map(x=>'<div class="of-qa"><strong>'+e(x.q)+'</strong><p>'+e(x.a)+'</p></div>').join("")+
       (O.proof_slot?'<p>'+e(O.proof_slot)+'</p>':"")+'</div>'+

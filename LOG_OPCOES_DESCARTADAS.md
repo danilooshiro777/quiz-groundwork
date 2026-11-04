@@ -113,3 +113,13 @@ precisar re-derivar o texto do zero.
 | O1 resposta de “I’ve tried things before.” | "Most of what you’ve tried asks you to say something new over the noise. This starts by naming the noise and handing it back. Only then is there anything to repeat, and the calendar counts whether you did it, never how you felt." | "This isn’t one more thing to think about. It’s a sentence you say twice a day and an X on a calendar. The calendar measures whether you did it. It never asks how you felt." |
 | O2 "3 · Reinstall it" | (frase removida) | "One sentence, yours." |
 | O3 "1 · Name it" | "One sheet, done once, in about five minutes, with the briefing open next to you." | "One sheet: a sentence, a name, a decade. You do it once, in about five minutes, with the briefing open next to you." |
+
+## Oferta: bloco B e duas dúvidas (2026-11-04)
+
+| Decisão | Aplicado | Anterior ou descartado (guardado) |
+|---|---|---|
+| Título do bloco B | "You don’t need more. You need a direction." | "It’s small on purpose." |
+| Texto do bloco B | 9 parágrafos novos, com duas falas da pesquisa | "Some programs hand you thirty-eight labels and an hour with a pen. This one hands you three things to do. One of them takes three minutes, once." e "Count it by use, not by files: 42 guided sessions in 21 days." |
+| Estilo das falas | Itálico com `--muted`, sem componente novo | Cartão `.quote` da página (tem estrelas e nome de origem) |
+| Resposta de “I’ve tried things before.” | "Maybe it held for a few weeks, then faded. That’s what a fresh coat of paint does on a wall with mold in it. It looks better for a while, then the mold comes back through. This starts at the wall. You name the noise and hand it back first. Only then is there anything to repeat, and the calendar counts whether you did it, never how you felt." | "Most of what you’ve tried asks you to say something new over the noise. This starts by naming the noise and handing it back. Only then is there anything to repeat, and the calendar counts whether you did it, never how you felt." |
+| Fim da resposta sobre cuidado médico | Acrescentado "If you already are, keep going. This is something you can do on your own, between one conversation and the next." | Terminar em "talk to one as well." |

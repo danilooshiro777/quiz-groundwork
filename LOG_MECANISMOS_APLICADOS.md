@@ -1336,3 +1336,17 @@ o título e o subtítulo do bloco A são idênticos. As únicas diferenças são
 idêntico ao de antes nas 3 variantes. Nenhuma palavra proibida nos textos novos.
 
 **Hash do script (SHA-256 do maior `<script>`):** `01ae8ed3750cc2a0d498e4659fa861716aedd6e39168bd60ecdfc8b6345749d5` (anterior: `3499cabf5f1863b9968187e27780a188133f022101c794cff61dfb3ba588f04c`).
+
+## Oferta: bloco B novo e duas dúvidas (2026-11-04)
+
+**O que mudou (pedido do dono, texto exato do prompt, igual nas 3 variantes):**
+- **Bloco B (`OFFER.small`):** "It’s small on purpose." e os dois parágrafos saíram. Entrou "You don’t need more. You need a direction." com 9 parágrafos, incluindo duas falas da pesquisa em itálico.
+- **Resposta de “I’ve tried things before.”:** passou a "Maybe it held for a few weeks, then faded. That’s what a fresh coat of paint does on a wall with mold in it…".
+- **Resposta de “Is this medical or mental-health care?”:** a resposta atual ficou inteira e ganhou no fim "If you already are, keep going. This is something you can do on your own, between one conversation and the next."
+
+**Como.** Texto no objeto `OFFER`: `small.text`, `small.lead`, `small.quotes` e `small.after`. Uma mudança pequena em `offerHTML()`, necessária para o visual pedido: as duas falas saem logo abaixo do parágrafo que as apresenta, com 6px de distância.
+O estilo `.quote` da página não serve (é um cartão com estrelas), então as falas usam só itálico com `--muted`, sem classe nova. O evento `offer_scroll_B` continua igual.
+
+**Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saíram 5 linhas e entraram 12, só nesses três pontos, e o restante continua igual e na mesma ordem. Nenhuma palavra proibida nos textos novos.
+
+**Hash do script (SHA-256 do maior `<script>`):** `fa528209a6e30baea2e73834b0f6a524017d5950f5d585d8bb9bc59fa97d0af4` (anterior: `01ae8ed3750cc2a0d498e4659fa861716aedd6e39168bd60ecdfc8b6345749d5`).
