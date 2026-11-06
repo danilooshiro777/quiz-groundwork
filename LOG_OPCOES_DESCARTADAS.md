@@ -123,3 +123,13 @@ precisar re-derivar o texto do zero.
 | Estilo das falas | Itálico com `--muted`, sem componente novo | Cartão `.quote` da página (tem estrelas e nome de origem) |
 | Resposta de “I’ve tried things before.” | "Maybe it held for a few weeks, then faded. That’s what a fresh coat of paint does on a wall with mold in it. It looks better for a while, then the mold comes back through. This starts at the wall. You name the noise and hand it back first. Only then is there anything to repeat, and the calendar counts whether you did it, never how you felt." | "Most of what you’ve tried asks you to say something new over the noise. This starts by naming the noise and handing it back. Only then is there anything to repeat, and the calendar counts whether you did it, never how you felt." |
 | Fim da resposta sobre cuidado médico | Acrescentado "If you already are, keep going. This is something you can do on your own, between one conversation and the next." | Terminar em "talk to one as well." |
+
+## Oferta: blocos B, D, E, F, P.S. e dúvida (2026-11-06)
+
+| Trecho | Aplicado | Anterior (guardado) |
+|---|---|---|
+| Resposta de “I’ve tried things before.” | "…then the mold comes back through. It was never about trying harder. This starts at the wall. You name the noise and hand it back first. Only then is there anything to repeat, and the calendar counts whether you did it." | "…then the mold comes back through. This starts at the wall. You name the noise and hand it back first. Only then is there anything to repeat, and the calendar counts whether you did it, never how you felt." |
+| Preço por sessão | "That’s about CAD$1.38 per guided session." e "Now hold it next to what the noise has already cost you. That’s what The Cost Audit is for." | "That works out to about CAD$1.38 per guided session across the first 21 days." |
+| Título da garantia | "14 days. Your money back if it’s not a fit." | "14 days. If it isn’t for you, you get your money back." |
+| Texto da garantia | "Run the first days. If you decide to stop, you have 14 days from your order to ask for a refund, and support is inside the app." | "Run the first days. If it isn’t for you, you have 14 days from your order to ask for a refund, and support is inside the app." |
+| Fim do P.S. | "And if you decide to stop in the first 14 days, the guarantee covers it." | "If the first days aren’t for you, the 14-day guarantee covers it." |

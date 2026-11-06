@@ -1350,3 +1350,21 @@ O estilo `.quote` da página não serve (é um cartão com estrelas), então as 
 **Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saíram 5 linhas e entraram 12, só nesses três pontos, e o restante continua igual e na mesma ordem. Nenhuma palavra proibida nos textos novos.
 
 **Hash do script (SHA-256 do maior `<script>`):** `fa528209a6e30baea2e73834b0f6a524017d5950f5d585d8bb9bc59fa97d0af4` (anterior: `01ae8ed3750cc2a0d498e4659fa861716aedd6e39168bd60ecdfc8b6345749d5`).
+
+## Oferta: blocos B, D, E, F, P.S. e dúvida “I’ve tried things before.” (2026-11-06)
+
+**O que mudou (pedido do dono, texto exato do prompt, igual nas 3 variantes):**
+- **Conferência:** "1 · Name it" e "3 · Reinstall it" já estavam com as trocas do prompt anterior. Nada mudou ali.
+- **Bloco B (`OFFER.small`):** título e parágrafos 1 a 9 já estavam iguais ao pedido. Entraram os parágrafos 10 e 11 ("Reading about it and doing it…" e "If what you want is more to read…").
+- **Resposta de “I’ve tried things before.”:** entrou "It was never about trying harder." e saiu ", never how you felt" do fim.
+- **Resposta de “Is this medical or mental-health care?”:** já estava igual ao pedido. Nada mudou.
+- **Bloco D (`OFFER.price`):** a linha "That works out to about CAD$1.38…" virou duas: "That’s about CAD$1.38 per guided session." e "Now hold it next to what the noise has already cost you. That’s what The Cost Audit is for."
+- **Bloco E (`OFFER.guarantee`):** título "14 days. Your money back if it’s not a fit."; no texto, "If it isn’t for you" virou "If you decide to stop".
+- **Bloco F (`OFFER.leave`):** passou a 7 parágrafos. Os três de antes ficaram iguais e entraram quatro novos.
+- **P.S.:** o fim passou a "And if you decide to stop in the first 14 days, the guarantee covers it."
+
+**Como.** Só texto no objeto `OFFER`. O código que monta a oferta não mudou.
+
+**Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saíram 5 linhas e entraram 12, as mesmas nas 3 variantes, e o restante continua igual e na mesma ordem. Nenhuma palavra proibida nos textos novos.
+
+**Hash do script (SHA-256 do maior `<script>`):** `91eeabf56c313c715f8b1cb4b6a4fc77428d0f3f98656ce4c8c0846125c27ead` (anterior: `fa528209a6e30baea2e73834b0f6a524017d5950f5d585d8bb9bc59fa97d0af4`).
