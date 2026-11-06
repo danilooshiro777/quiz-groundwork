@@ -192,7 +192,7 @@ enviado. Envio de e-mail exige consentimento (CASL), a levar ao advogado junto c
   nomes `offer_*` olhando os números depois de publicar (se vierem zero, a função recusa nomes novos e é preciso ajustá-la).
 - **Oferta sempre visível (A):** deixada para teste futuro (ver seção própria acima).
 - **Garantia, versão 2** (e-mail contact@gwork.vip em texto): em stand-by (ver seção própria).
-- **Botão "Not today. Email me my read.":** desligado até haver envio de e-mail (e consentimento CASL).
+- **Botão "Not today. Email me my read.":** RESOLVIDO 2026-11-06, descartado pelo dono. O e-mail já é pedido antes do resultado, e o botão competiria com o de compra. Não ligar, mesmo quando houver envio de e-mail.
 - **Bloco de comunidade e feed:** desligado até a confirmação do HuskyApp.
 - **Botão fixo (sticky) da oferta:** não feito; reavaliar depois dos primeiros números.
 - **Observações (nada alterado):** a lista da seção A soma 12 vídeos e o total diz 15 (confirmar se os outros 3 estão dentro das operações; os áudios também não

@@ -133,3 +133,9 @@ precisar re-derivar o texto do zero.
 | Título da garantia | "14 days. Your money back if it’s not a fit." | "14 days. If it isn’t for you, you get your money back." |
 | Texto da garantia | "Run the first days. If you decide to stop, you have 14 days from your order to ask for a refund, and support is inside the app." | "Run the first days. If it isn’t for you, you have 14 days from your order to ask for a refund, and support is inside the app." |
 | Fim do P.S. | "And if you decide to stop in the first 14 days, the guarantee covers it." | "If the first days aren’t for you, the 14-day guarantee covers it." |
+
+## Oferta: botão de sair com a leitura por e-mail (2026-11-06)
+
+| Decisão | Aplicado | Descartado |
+|---|---|---|
+| Saída por e-mail ao lado da compra | Nenhuma. O contato posterior usa o e-mail pedido antes do resultado | Botão "Not today. Email me my read." (descartado pelo dono: compete com o botão de compra). Continua no código desligado: `OFFER.email_link.enabled:false` |
