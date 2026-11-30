@@ -1368,3 +1368,17 @@ O estilo `.quote` da página não serve (é um cartão com estrelas), então as 
 **Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saíram 5 linhas e entraram 12, as mesmas nas 3 variantes, e o restante continua igual e na mesma ordem. Nenhuma palavra proibida nos textos novos.
 
 **Hash do script (SHA-256 do maior `<script>`):** `91eeabf56c313c715f8b1cb4b6a4fc77428d0f3f98656ce4c8c0846125c27ead` (anterior: `fa528209a6e30baea2e73834b0f6a524017d5950f5d585d8bb9bc59fa97d0af4`).
+
+## Oferta: texto final, segunda fala e lista de dúvidas (2026-11-30)
+
+**Conferência.** Os itens 0 (Name it, Reinstall it), 3 (preço), 4 (garantia), 5 ("Two ways") e 6 (P.S.) já estavam iguais ao texto final. Também já estavam o título e os parágrafos 1–3 e 5–11 do bloco B, além das respostas de “I’ve tried things before.”, “What if I miss a day?”, “Do I have to believe in this?”, “How much time does it take?” e “Is this medical or mental-health care?”.
+
+**O que mudou (igual nas 3 variantes):**
+- **Bloco B, segunda fala:** “Do not get so absorbed in consuming content that you actually forget to practice it.” saiu, e entrou “I’ve mostly been studying all of this on my own without any real roadmap.”. Continua em itálico, com `--muted`.
+- **Dúvidas:** entrou “What if I’m doing it wrong?” como 2ª dúvida. A antiga “What if I do it and feel nothing?” virou “What if I do it and nothing changes?”, com a resposta nova. As outras dúvidas ficaram iguais e a lista ficou com 7 itens, no formato visual de antes.
+
+**Exceção à lista de palavras proibidas:** "studying" contém "study", mas está dentro de uma fala real, citada palavra por palavra. A pessoa descreve o caminho de "estudar sozinha sem roteiro", que é o que o bloco critica. Decisão do dono (2026-11-30): a lista vale para o texto que nós escrevemos, não para falas reais citadas.
+
+**Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saíram 3 linhas e entraram 5, só nesses pontos, e o restante continua igual e na mesma ordem. A fala antiga não aparece mais em lugar nenhum. A única palavra proibida encontrada é "studying", dentro da fala.
+
+**Hash do script (SHA-256 do maior `<script>`):** `89a0534ac1d5b6f76b4f3820aed88342ba714c14144cb5953fdfd259e86fc0fa` (anterior: `91eeabf56c313c715f8b1cb4b6a4fc77428d0f3f98656ce4c8c0846125c27ead`).

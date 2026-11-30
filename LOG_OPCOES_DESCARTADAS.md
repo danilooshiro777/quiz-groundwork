@@ -139,3 +139,12 @@ precisar re-derivar o texto do zero.
 | Decisão | Aplicado | Descartado |
 |---|---|---|
 | Saída por e-mail ao lado da compra | Nenhuma. O contato posterior usa o e-mail pedido antes do resultado | Botão "Not today. Email me my read." (descartado pelo dono: compete com o botão de compra). Continua no código desligado: `OFFER.email_link.enabled:false` |
+
+## Oferta: segunda fala e dúvidas (2026-11-30)
+
+| Trecho | Aplicado | Anterior (guardado) |
+|---|---|---|
+| Segunda fala do bloco B | “I’ve mostly been studying all of this on my own without any real roadmap.” | “Do not get so absorbed in consuming content that you actually forget to practice it.” (o dono proibiu esta fala na oferta) |
+| Dúvida nova | “What if I’m doing it wrong?” / "Every briefing ends with a checkpoint: exactly what should be in front of you when it’s done. If it’s there, you did it." | (não existia) |
+| Dúvida sobre não sentir nada | “What if I do it and nothing changes?” / "I won’t promise you a date. What you’ll have is a count: an X for every day you did it. And for the day it feels like nothing is moving, there’s a briefing called The day it doesn’t work." | “What if I do it and feel nothing?” / "There’s a briefing for exactly that day. It’s called The day it doesn’t work." |
+| Palavra proibida dentro de fala real | Fica ("studying" na fala citada) | Trocar ou tirar a fala |
