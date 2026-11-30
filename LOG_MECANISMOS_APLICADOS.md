@@ -1382,3 +1382,13 @@ O estilo `.quote` da página não serve (é um cartão com estrelas), então as 
 **Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saíram 3 linhas e entraram 5, só nesses pontos, e o restante continua igual e na mesma ordem. A fala antiga não aparece mais em lugar nenhum. A única palavra proibida encontrada é "studying", dentro da fala.
 
 **Hash do script (SHA-256 do maior `<script>`):** `89a0534ac1d5b6f76b4f3820aed88342ba714c14144cb5953fdfd259e86fc0fa` (anterior: `91eeabf56c313c715f8b1cb4b6a4fc77428d0f3f98656ce4c8c0846125c27ead`).
+
+## Oferta: bloco de preço (2026-11-30, mais tarde)
+
+**O que mudou (igual nas 3 variantes):** em `OFFER.price.text`, as linhas abaixo do título passaram a ser quatro: "No subscription. No renewal." (igual), a linha do CAD$1.38 comparada a streaming, a linha nova do "streaming scroll" e "Now hold it next to what the {{MECHANISM}} has already cost you. The Cost Audit measures it.". O título "One payment. {{PRICE}}." não mudou.
+
+**Como.** Só texto no objeto `OFFER`. O token `{{MECHANISM}}` já era substituído pela função `fill` de `offerHTML` (vira "Blocked Signal"), então nenhum código mudou.
+
+**Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saíram 2 linhas e entraram 3, todas no bloco de preço, e o restante continua igual e na mesma ordem. "That works out to…" e "That’s what The Cost Audit is for." não aparecem mais. Nenhuma palavra proibida nos textos novos.
+
+**Hash do script (SHA-256 do maior `<script>`):** `9c1f567faacf6f5f46936c7ead475a62c93105888c858ff1208e55e5fb2bf2b1` (anterior: `89a0534ac1d5b6f76b4f3820aed88342ba714c14144cb5953fdfd259e86fc0fa`).

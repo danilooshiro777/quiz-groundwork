@@ -148,3 +148,11 @@ precisar re-derivar o texto do zero.
 | Dúvida nova | “What if I’m doing it wrong?” / "Every briefing ends with a checkpoint: exactly what should be in front of you when it’s done. If it’s there, you did it." | (não existia) |
 | Dúvida sobre não sentir nada | “What if I do it and nothing changes?” / "I won’t promise you a date. What you’ll have is a count: an X for every day you did it. And for the day it feels like nothing is moving, there’s a briefing called The day it doesn’t work." | “What if I do it and feel nothing?” / "There’s a briefing for exactly that day. It’s called The day it doesn’t work." |
 | Palavra proibida dentro de fala real | Fica ("studying" na fala citada) | Trocar ou tirar a fala |
+
+## Oferta: bloco de preço (2026-11-30)
+
+| Trecho | Aplicado | Anterior (guardado) |
+|---|---|---|
+| Linha do custo por sessão | "About CAD$1.38 per guided session, or roughly what your streaming subscriptions cost in a month." | "That’s about CAD$1.38 per guided session." (antes dela: "That works out to about CAD$1.38 per guided session across the first 21 days.") |
+| Linha nova (streaming) | "I know the streaming scroll. So many options, I’m tired before I press play. Here, there’s no excess. You always know what’s next." | (não existia) |
+| Linha do Cost Audit | "Now hold it next to what the {{MECHANISM}} has already cost you. The Cost Audit measures it." (na tela: Blocked Signal) | "Now hold it next to what the noise has already cost you. That’s what The Cost Audit is for." |
