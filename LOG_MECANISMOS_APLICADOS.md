@@ -1392,3 +1392,11 @@ O estilo `.quote` da página não serve (é um cartão com estrelas), então as 
 **Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saíram 2 linhas e entraram 3, todas no bloco de preço, e o restante continua igual e na mesma ordem. "That works out to…" e "That’s what The Cost Audit is for." não aparecem mais. Nenhuma palavra proibida nos textos novos.
 
 **Hash do script (SHA-256 do maior `<script>`):** `9c1f567faacf6f5f46936c7ead475a62c93105888c858ff1208e55e5fb2bf2b1` (anterior: `89a0534ac1d5b6f76b4f3820aed88342ba714c14144cb5953fdfd259e86fc0fa`).
+
+## Oferta: linha de comparação no bloco de preço (2026-11-30, mais tarde)
+
+**O que mudou (igual nas 3 variantes):** entrou como primeira linha de `OFFER.price.text`: "Programs in this space run from a few hundred dollars online to thousands for a week-long retreat, before flights and a hotel.". As outras quatro linhas já estavam iguais ao pedido. Título, garantia e botões não mudaram. Sem nomes, preço riscado ou "valor original".
+
+**Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** nenhuma linha saiu e entrou 1, no bloco de preço. O restante continua igual e na mesma ordem. Mesmo estilo das outras linhas (17px, mesma cor). Nenhuma palavra proibida.
+
+**Hash do script (SHA-256 do maior `<script>`):** `b13c3b0452893654b3c4b831b21eed35373cccb8515045302be5fd263105ad9c` (anterior: `9c1f567faacf6f5f46936c7ead475a62c93105888c858ff1208e55e5fb2bf2b1`).
