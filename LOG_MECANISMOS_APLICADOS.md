@@ -1400,3 +1400,11 @@ O estilo `.quote` da página não serve (é um cartão com estrelas), então as 
 **Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** nenhuma linha saiu e entrou 1, no bloco de preço. O restante continua igual e na mesma ordem. Mesmo estilo das outras linhas (17px, mesma cor). Nenhuma palavra proibida.
 
 **Hash do script (SHA-256 do maior `<script>`):** `b13c3b0452893654b3c4b831b21eed35373cccb8515045302be5fd263105ad9c` (anterior: `9c1f567faacf6f5f46936c7ead475a62c93105888c858ff1208e55e5fb2bf2b1`).
+
+## Oferta: bloco de preço, terceira versão (2026-11-30, mais tarde)
+
+**O que mudou (igual nas 3 variantes):** `OFFER.price.text` passou a 6 linhas. Entrou "Why so much less? …" como 2ª linha; na linha do streaming saiu "there’s no excess. You" ("Here, you always know what’s next."); a última passou a "The Cost Audit, inside Groundwork, walks you through the math.". As linhas 1, 3 e 4 já estavam iguais. Título, garantia e botões não mudaram.
+
+**Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saíram 2 linhas e entraram 3, todas no bloco de preço, e o restante continua igual e na mesma ordem. Nenhuma das 4 frases proibidas sobra no bloco. Mesmo estilo (17px, mesma cor). Nenhuma palavra proibida.
+
+**Hash do script (SHA-256 do maior `<script>`):** `1ef5b0c37838c2316c24f42b0db5e1b882f91031c2875a4d0f4d97fa0d8aa080` (anterior: `b13c3b0452893654b3c4b831b21eed35373cccb8515045302be5fd263105ad9c`).
