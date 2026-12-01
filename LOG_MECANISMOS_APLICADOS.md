@@ -1408,3 +1408,15 @@ O estilo `.quote` da página não serve (é um cartão com estrelas), então as 
 **Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saíram 2 linhas e entraram 3, todas no bloco de preço, e o restante continua igual e na mesma ordem. Nenhuma das 4 frases proibidas sobra no bloco. Mesmo estilo (17px, mesma cor). Nenhuma palavra proibida.
 
 **Hash do script (SHA-256 do maior `<script>`):** `1ef5b0c37838c2316c24f42b0db5e1b882f91031c2875a4d0f4d97fa0d8aa080` (anterior: `b13c3b0452893654b3c4b831b21eed35373cccb8515045302be5fd263105ad9c`).
+
+## Oferta: fim do "What's inside" e garantia (2026-11-30)
+
+**O que mudou (igual nas 3 variantes):**
+- **Bloco A:** chave nova `OFFER.inside.outro` (lista de parágrafos), lida por `paras(I.outro)` em `offerHTML`, logo depois de "Also inside" e antes do primeiro botão. Mesmo estilo dos parágrafos de abertura do bloco (17px, cor do texto).
+- **Garantia:** "Run the first days." virou "If you don’t use it, I don’t want the money."; o resto da frase e o título não mudaram.
+
+**Código:** uma linha em `offerHTML` para ler `I.outro`. Nada de texto escrito direto no código.
+
+**Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saiu 1 linha e entraram 2, só nesses dois pontos; o restante continua igual e na mesma ordem. O parágrafo novo fica entre "Two companion audios…" e o botão "Start my … Track". Nenhuma palavra proibida.
+
+**Hash do script (SHA-256 do maior `<script>`):** `78e74076c589c9c0e52af8f542e99d3f3809dc048875dfaff2bb5c3469eab488` (anterior: `1ef5b0c37838c2316c24f42b0db5e1b882f91031c2875a4d0f4d97fa0d8aa080`).

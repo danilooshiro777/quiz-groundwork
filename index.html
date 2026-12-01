@@ -562,7 +562,8 @@ const OFFER = {
              "Five more briefings: The Cost Audit, The Handling, The Vehicle, The Landing, The Standing Practice.",
              "Two to close it out: The Pact and The Letter.",
              "Two companion audios: The Rehearsal and The Release."],
-      total:{enabled:false, text:"Total: 15 briefings, 8 audios."}}   /* desligado: so o usuario liga, depois de confirmar as 15 paginas e os 8 audios no app */
+      total:{enabled:false, text:"Total: 15 briefings, 8 audios."}},   /* desligado: so o usuario liga, depois de confirmar as 15 paginas e os 8 audios no app */
+    outro:["And you don’t finish with files on a phone. You finish with things in your hands: the sheet from the first night, a card you keep close, a calendar that shows every day you showed up, a page you signed, and a letter you’ll open a year from now."]
   },
   community:{enabled:false},   /* "A community section and a feed inside the app": so o usuario liga, depois da confirmacao do HuskyApp */
   cta:{label:"Start my {{TRACK_NAME}} — {{PRICE}}",
@@ -603,7 +604,7 @@ const OFFER = {
           "Now hold it next to what the {{MECHANISM}} has already cost you. The Cost Audit, inside Groundwork, walks you through the math."]},
   guarantee:{
     title:"14 days. Your money back if it’s not a fit.",
-    text:"Run the first days. If you decide to stop, you have 14 days from your order to ask for a refund, and support is inside the app."},
+    text:"If you don’t use it, I don’t want the money. If you decide to stop, you have 14 days from your order to ask for a refund, and support is inside the app."},
   leave:{
     title:"Two ways to leave this page.",
     text:["You answered ten questions and read all the way down here. You don’t do that for something that doesn’t matter.",
@@ -1417,6 +1418,7 @@ function offerHTML(vk){
     '<div class="rsec" data-ob="A"><div class="rlabel">'+e(I.eyebrow)+'</div><h2 class="of-big">'+e(I.title)+'</h2><p class="of-sub">'+e(I.sub)+'</p>'+paras(I.intro)+
       I.ops.map(o=>'<div class="of-op"><div class="k">'+e(o.op)+'</div><h3>'+e(o.title)+'</h3><p>'+e(o.text)+'</p></div>').join("")+
       '<div class="rsec"><div class="rlabel">'+e(I.also.title)+'</div><ul class="of-list">'+I.also.items.map(t=>'<li>'+e(t)+'</li>').join("")+'</ul>'+(I.also.total.enabled?'<p class="of-total">'+e(I.also.total.text)+'</p>':"")+'</div>'+
+      paras(I.outro)+
     '</div>'+
     cta(1,O.cta.micro1)+
     '<div class="rsec" data-ob="B"><h2>'+e(O.small.title)+'</h2>'+paras(O.small.text)+

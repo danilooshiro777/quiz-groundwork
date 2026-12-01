@@ -160,3 +160,10 @@ precisar re-derivar o texto do zero.
 | Linha "Why so much less?" (2026-11-30, terceira versão do bloco) | "Why so much less? No venue to rent, no catalog to keep filling, nothing added to look bigger. What’s here is what you’ll actually use." | (não existia) |
 | Linha do streaming (terceira versão) | "I know the streaming scroll. So many options, I’m tired before I press play. Here, you always know what’s next." | "…I’m tired before I press play. Here, there’s no excess. You always know what’s next." |
 | Linha do Cost Audit (terceira versão) | "Now hold it next to what the {{MECHANISM}} has already cost you. The Cost Audit, inside Groundwork, walks you through the math." | "Now hold it next to what the {{MECHANISM}} has already cost you. The Cost Audit measures it." |
+
+## Oferta: fim do "What's inside" e garantia (2026-11-30)
+
+| Trecho | Aplicado | Anterior (guardado) |
+|---|---|---|
+| Fim do bloco A, depois de "Also inside" (`OFFER.inside.outro`) | "And you don’t finish with files on a phone. You finish with things in your hands: the sheet from the first night, a card you keep close, a calendar that shows every day you showed up, a page you signed, and a letter you’ll open a year from now." | (não existia; o bloco terminava na lista) |
+| Texto da garantia | "If you don’t use it, I don’t want the money. If you decide to stop, you have 14 days from your order to ask for a refund, and support is inside the app." | "Run the first days. If you decide to stop, you have 14 days from your order to ask for a refund, and support is inside the app." |
