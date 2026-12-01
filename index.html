@@ -591,7 +591,7 @@ const OFFER = {
       {q:"“What if I miss a day?”", a:"You don’t restart the count. Day 9 missed is day 9 missed. Day 10 is still day 10."},
       {q:"“What if I do it and nothing changes?”", a:"I won’t promise you a date. What you’ll have is a count: an X for every day you did it. And for the day it feels like nothing is moving, there’s a briefing called The day it doesn’t work."},
       {q:"“Do I have to believe in this?”", a:"No. Everything inside is something you do, not something you have to believe."},
-      {q:"“How much time does it take?”", a:"About five minutes, once. About three more, once. Then ninety seconds, twice a day."},
+      {q:"“How much time does it take?”", a:"About five minutes, once. About three more, once. Then ninety seconds, twice a day. No 4 a.m. alarm, nothing to rearrange. It fits into the day you already have."},
       {q:"“Is this medical or mental-health care?”", a:"No. Groundwork is a practice you do. It doesn’t replace a doctor or a licensed professional, and if what you’re carrying is heavy, talk to one as well. If you already are, keep going. This is something you can do on your own, between one conversation and the next."}]},
   proof_slot:"",   /* vazio = nao renderiza. Nada de depoimento inventado. */
   price:{
@@ -604,7 +604,8 @@ const OFFER = {
           "Now hold it next to what the {{MECHANISM}} has already cost you. The Cost Audit, inside Groundwork, walks you through the math."]},
   guarantee:{
     title:"14 days. Your money back if it’s not a fit.",
-    text:"If you don’t use it, I don’t want the money. If you decide to stop, you have 14 days from your order to ask for a refund, and support is inside the app."},
+    text:["If you don’t use it, I don’t want the money. If you decide to stop, you have 14 days from your order to ask for a refund, and support is inside the app.",
+          "And if you do all 21 days and it still wasn’t worth it, I’ll refund you anyway, up to 45 days after your order. Just show me your 21 X’s. Whatever you made, the sheet, the card, the calendar, is yours to keep."]},
   leave:{
     title:"Two ways to leave this page.",
     text:["You answered ten questions and read all the way down here. You don’t do that for something that doesn’t matter.",
@@ -1428,7 +1429,7 @@ function offerHTML(vk){
       O.doubts.items.map(x=>'<div class="of-qa"><strong>'+e(x.q)+'</strong><p>'+e(x.a)+'</p></div>').join("")+
       (O.proof_slot?'<p>'+e(O.proof_slot)+'</p>':"")+'</div>'+
     '<div class="rsec" data-ob="D"><h2 class="of-big">'+e(O.price.title)+'</h2>'+paras(O.price.text)+'</div>'+
-    '<div class="rsec" data-ob="E"><h2>'+e(O.guarantee.title)+'</h2><p>'+e(O.guarantee.text)+'</p></div>'+
+    '<div class="rsec" data-ob="E"><h2>'+e(O.guarantee.title)+'</h2>'+paras(O.guarantee.text)+'</div>'+
     cta(2,O.cta.micro2)+
     '<div class="rsec" data-ob="F"><h2>'+e(O.leave.title)+'</h2>'+paras(O.leave.text)+'</div>'+
     cta(3,"",emailLink)+

@@ -1420,3 +1420,17 @@ O estilo `.quote` da página não serve (é um cartão com estrelas), então as 
 **Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saiu 1 linha e entraram 2, só nesses dois pontos; o restante continua igual e na mesma ordem. O parágrafo novo fica entre "Two companion audios…" e o botão "Start my … Track". Nenhuma palavra proibida.
 
 **Hash do script (SHA-256 do maior `<script>`):** `78e74076c589c9c0e52af8f542e99d3f3809dc048875dfaff2bb5c3469eab488` (anterior: `1ef5b0c37838c2316c24f42b0db5e1b882f91031c2875a4d0f4d97fa0d8aa080`).
+
+## Oferta: segundo parágrafo da garantia e resposta de tempo (2026-12-01)
+
+**O que mudou (igual nas 3 variantes):**
+- **Garantia:** `OFFER.guarantee.text` passou de string a lista de parágrafos e é renderizada com `paras()`. O parágrafo 1 (14 dias) não mudou; entrou o parágrafo 2 (reembolso até 45 dias depois de fazer os 21 dias, mostrando os 21 X). Mesmo estilo (17px, cor do texto). Título e microcopys ("One payment · 14-day guarantee", "14-day guarantee · One payment · No subscription") não mudaram.
+- **Dúvida “How much time does it take?”:** a resposta ganhou "No 4 a.m. alarm, nothing to rearrange. It fits into the day you already have.".
+
+**Código:** uma troca em `offerHTML`, de `'<p>'+e(O.guarantee.text)+'</p>'` para `paras(O.guarantee.text)`. Nada de texto escrito direto no código.
+
+**Rede de segurança (cópia local com `?debug=1`, 3 variantes, texto completo da tela):** saiu 1 linha e entraram 2, só nesses dois pontos; o restante continua igual e na mesma ordem. Nenhuma palavra proibida.
+
+**Em aberto:** gwork.vip/refund.html fala só de 14 dias; a garantia agora também promete reembolso até 45 dias para quem fizer os 21 dias.
+
+**Hash do script (SHA-256 do maior `<script>`):** `24f1fd358f24b0716b0883308a507a1252b04ef055bb35dbda4cd865ea359d00` (anterior: `78e74076c589c9c0e52af8f542e99d3f3809dc048875dfaff2bb5c3469eab488`).

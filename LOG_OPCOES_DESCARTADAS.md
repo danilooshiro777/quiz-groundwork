@@ -167,3 +167,10 @@ precisar re-derivar o texto do zero.
 |---|---|---|
 | Fim do bloco A, depois de "Also inside" (`OFFER.inside.outro`) | "And you don’t finish with files on a phone. You finish with things in your hands: the sheet from the first night, a card you keep close, a calendar that shows every day you showed up, a page you signed, and a letter you’ll open a year from now." | (não existia; o bloco terminava na lista) |
 | Texto da garantia | "If you don’t use it, I don’t want the money. If you decide to stop, you have 14 days from your order to ask for a refund, and support is inside the app." | "Run the first days. If you decide to stop, you have 14 days from your order to ask for a refund, and support is inside the app." |
+
+## Oferta: segundo parágrafo da garantia e resposta de tempo (2026-12-01)
+
+| Trecho | Aplicado | Anterior (guardado) |
+|---|---|---|
+| Garantia, parágrafo 2 (novo) | "And if you do all 21 days and it still wasn’t worth it, I’ll refund you anyway, up to 45 days after your order. Just show me your 21 X’s. Whatever you made, the sheet, the card, the calendar, is yours to keep." | (não existia; só o parágrafo dos 14 dias) |
+| Resposta de “How much time does it take?” | "About five minutes, once. About three more, once. Then ninety seconds, twice a day. No 4 a.m. alarm, nothing to rearrange. It fits into the day you already have." | "About five minutes, once. About three more, once. Then ninety seconds, twice a day." |
